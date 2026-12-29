@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>墨片 · 多 Agent 配对回归</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6fa;
+        color: #192436;
+        font:
+          15px/1.6 system-ui,
+          "PingFang SC",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1160px;
+        margin: auto;
+        padding: 38px 26px 60px;
+      }
+      header,
+      nav,
+      .group,
+      .metas,
+      .compare,
+      .cases,
+      .panes {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header {
+        justify-content: space-between;
+      }
+      strong {
+        font-weight: 650;
+      }
+      h1 {
+        letter-spacing: -0.04em;
+        font-size: clamp(25px, 4vw, 38px);
+        margin: 6px 0;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0;
+      }
+      p {
+        color: #55647a;
+        font-size: 14px;
+        margin: 6px 0 12px;
+      }
+      small {
+        font-size: 12px;
+        color: #627087;
+      }
+      label {
+        font-size: 14px;
+      }
+      .ink {
+        color: #2b4ed0;
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        font-weight: 700;
+      }
+      a {
+        color: #294fcd;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      button,
+      select {
+        border: 1px solid #d5dce9;
+        border-radius: 9px;
+        background: #fff;
+        font: inherit;
+        padding: 6px 11px;
+        color: inherit;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: #1b325e;
+        color: #fff;
+        border-color: transparent;
+      }
+      button:hover,
+      select:hover {
+        border-color: #4663be;
+      }
+      section,
+      .metric {
+        border: 1px solid #dee5ef;
+        border-radius: 16px;
+        background: white;
+        padding: 21px 24px;
+      }
+      section {
+        margin-top: 16px;
+      }
+      .metas {
+        margin-top: 16px;
+      }
+      .metric {
+        flex: 1;
+        min-width: 156px;
+      }
+      .metric b {
+        font-size: 27px;
+        display: block;
+        letter-spacing: -0.04em;
+      }
+      .metric:first-child {
+        background: #143d45;
+        color: white;
+      }
+      .metric:first-child small {
+        color: #b5dcd7;
+      }
+      .panes {
+        align-items: stretch;
+        gap: 16px;
+      }
+      .panes section {
+        flex: 1;
+        min-width: 300px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        text-align: right;
+      }
+      th {
+        text-align: right;
+        color: #667895;
+        font-weight: 500;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 7px 0;
+        border-bottom: 1px solid #eef0f6;
+      }
+      td:last-child {
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border: none;
+      }
+      .bar {
+        display: grid;
+        align-items: center;
+        gap: 12px;
+        grid-template-columns: 64px 1fr 54px;
+        margin: 14px 0;
+      }
+      .bar span:last-child {
+        text-align: right;
+      }
+      .track {
+        background: #ebeff6;
+        height: 10px;
+        border-radius: 10px;
+      }
+      .fill {
+        height: 100%;
+        border-radius: 10px;
+        background: #345dc5;
+      }
+      .bar:nth-child(odd) .fill {
+        background: #207d76;
+      }
+      .cases {
+        justify-content: space-between;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: 52px repeat(4, 1fr);
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .compare img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 1;
+        border-radius: 9px;
+        object-fit: contain;
+      }
+      .compare a {
+        border: 1px solid #edf0f6;
+        border-radius: 10px;
+      }
+      .compare span {
+        text-align: center;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .history {
+        padding-top: 10px;
+      }
+      .history div {
+        display: grid;
+        grid-template-columns: 95px minmax(80px, 1fr) auto;
+        gap: 10px;
+        font-size: 14px;
+        padding: 6px 0;
+        border-top: 1px solid #eef1f7;
+      }
+      .history div[data-status="repair"] {
+        color: #9b5608;
+      }
+      footer {
+        margin-top: 16px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 20px 12px;
+        }
+        section,
+        .metric {
+          padding: 14px;
+        }
+        .metric {
+          min-width: 42%;
+        }
+        .metric b {
+          font-size: 22px;
+        }
+        .compare {
+          gap: 4px;
+          grid-template-columns: 35px repeat(4, 1fr);
+          font-size: 12px;
+        }
+        .panes {
+          display: block;
+        }
+        nav {
+          gap: 5px;
+        }
+        button,
+        select {
+          font-size: 13px;
+        }
+        .panes section {
+          min-width: 0;
+        }
+        th,
+        td {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="ink" id="edition">墨片 AGENT　/　P12　·　离线评估</div>
+          <h1>五个角色，交付同一套商品图</h1>
+        </div>
+        <nav id="tabs" aria-label="选择评测分组">
+          <button data-key="all">全部 142</button
+          ><button data-key="normal">常规 100</button
+          ><button data-key="blind">盲测 42</button>
+        </nav>
+      </header>
+      <p id="intro">
+        与 P11
+        封存结果逐款配对，核对识别、检索、文案、成图和角色委派。未调用外部模型。
+      </p>
+      <div class="metas" id="metrics" aria-live="polite"></div>
+      <div class="panes">
+        <section>
+          <h2>同一批底图的交付表现</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>指标</th>
+                <th id="previous">P11</th>
+                <th id="current">P12</th>
+              </tr>
+            </thead>
+            <tbody id="values"></tbody>
+          </table>
+          <small
+            >Top 5 为同品类精确率，缺位按未命中计。审美由本地模型评分，满分 5
+            分。</small
+          >
+        </section>
+        <section>
+          <h2>主 Agent 如何分工</h2>
+          <div id="bars"></div>
+          <p id="flow"></p>
+          <p id="match"></p>
+          <p id="observations" hidden></p>
+          <small
+            >条形长度表示各角色的实际工具执行次数，一轮可多次委派给同一角色。角色执行次数与模型请求次数分别统计。</small
+          >
+        </section>
+      </div>
+      <section>
+        <div class="cases">
+          <h2>逐款核对</h2>
+          <div class="group">
+            <select id="filter" aria-label="筛选样本">
+              <option value="all">所有商品</option>
+              <option value="miss">识别错误</option>
+              <option value="repair">触发重排</option>
+              <option value="changed">成图有变化</option>
+            </select>
+            <select id="picker" aria-label="选择商品"></select>
+            <button id="next">下一款</button>
+          </div>
+        </div>
+        <div class="group">
+          <button id="source" aria-label="放大查看原始底图">
+            <img
+              id="original"
+              width="64"
+              height="64"
+              style="display: block; object-fit: contain"
+              alt="原始底图"
+            />
+          </button>
+          <p id="detail"></p>
+        </div>
+        <dialog id="zoom" style="border: 0; border-radius: 12px">
+          <form method="dialog"><button>关闭底图</button></form>
+          <img
+            id="large"
+            style="max-width: 80vw; max-height: 75vh"
+            alt="本次评测使用的商品底图"
+          />
+        </dialog>
+        <div id="images" class="compare"></div>
+        <details id="trace">
+          <summary>查看本款调度记录</summary>
+          <div id="switch" hidden>
+            <button id="oldSteps" aria-pressed="false">P12 角色规则</button>
+            <button id="newSteps" aria-pressed="true">
+              P13 独立 ReAct 循环
+            </button>
+            <p id="auditNotes"></p>
+          </div>
+          <div id="history" class="history"></div>
+        </details>
+      </section>
+      <footer>
+        <p>
+          <span id="boundary"
+            >P11 由评测器顺序调用业务工具，P12 从主 Agent 入口规划。</span
+          >双库检索统一取前五。两次运行的系统负载不同，耗时包含本地推理与合成，不包含评分与线上排队。不能单独归因于调度变化。图片按
+          SHA-256 校验，点击预览查看原尺寸。
+        </p>
+        <a href="cases.csv">逐款 CSV</a>　<a href="summary.json"
+          >完整指标 JSON</a
+        >
+      </footer>
+    </main>
+    <script>
+      const { groups, rows, labels, versions } = __REPORT__;
+      const $ = (id) => document.getElementById(id),
+        mk = (tag, text, parent) => {
+          const el = document.createElement(tag);
+          el.textContent = text;
+          parent.appendChild(el);
+          return el;
+        };
+      const react = versions[1] === "p13";
+      const probes = {
+        measure_source: "检查原片分辨率和对比度",
+        measure_coverage: "核对同类覆盖",
+        compare_evidence: "核对卖点依据和偏好",
+        read_composition: "读取优先画面和构图策略",
+        measure_legibility: "检查可读性和主体分布",
+      };
+      if (react) {
+        document.title = "墨片 · P12 与 P13 多 Agent 回归对比";
+        $("edition").textContent = "墨片 AGENT　/　P12 → P13　·　离线评估";
+        document.querySelector("h1").textContent = "五个独立角色，逐款验证交付";
+        $("intro").textContent =
+          "P12 按角色规则委派。P13 由五个 AgentScope 实例分别观察、选工具、执行并回传结果。两组均从主 Agent 入口运行，全程离线。";
+        $("previous").textContent = "P12";
+        $("current").textContent = "P13";
+        $("boundary").textContent =
+          "本次验证 SDK 循环、角色隔离和本地策略下的交付一致性。未衡量在线模型的创意增益、延迟或费用。";
+        $("observations").hidden = false;
+        document.querySelector("#trace summary").textContent =
+          "对比本款的执行步骤与决策依据";
+        $("switch").hidden = false;
+        $("filter").add(new Option("触发小图核验", "detailed"));
+      }
+      const fmt = (x) => x.toFixed(3),
+        pct = (x) => (100 * x).toFixed(2) + "%",
+        sec = (x) => x.toFixed(1) + " 秒";
+      const stats = [
+        ["品类准确率", "identified", pct],
+        ["主体库 Top 5", "subject", pct],
+        ["设计库 Top 5", "design", pct],
+        ["成图一致性", "consistency", fmt],
+        ["商业审美", "aesthetic", fmt],
+        ["单款耗时中位数", "elapsed_p50", sec],
+        ["单款耗时 P95", "elapsed_p95", sec],
+      ];
+      const frames = {
+        scene: "场景海报",
+        white: "白底主图",
+        feature: "卖点展示",
+        detail: "细节特写",
+      };
+      const tasks = {
+        inspect_product: "识别底图",
+        search_subjects: "检索商品主体",
+        search_designs: "检索设计参考",
+        analyze_references: "分析参考图",
+        draft_copy: "拟定初稿",
+        verify_source: "核验实物",
+        plan_campaign: "策划购买理由",
+        edit_campaign: "精修文案",
+        selling_copy: "评审卖点",
+        direct_shots: "规划分镜",
+        compose_candidates: "合成候选",
+        compose_white: "合成",
+        evaluate_layout: "评估版式",
+        repair_layout: "按需重排",
+        review_campaign: "整套择优",
+        check_delivery: "交付检查",
+      };
+      let subset = rows;
+      function show(key) {
+        for (const b of $("tabs").children)
+          b.setAttribute("aria-pressed", b.dataset.key === key);
+        subset = rows.filter(
+          (r) => key === "all" || r.id.startsWith(key === "normal" ? "P" : "B"),
+        );
+        const s = groups[key],
+          a = s.arms[1];
+        for (const id of ["metrics", "values", "bars"]) $(id).replaceChildren();
+        for (const [name, value, desc] of [
+          ["完成交付", a.success + " / " + a.n, "每款 4 张成图"],
+          [
+            "五角色均参与",
+            s.roles_per_task[5] + " 款",
+            s.steps + " 次工具委派",
+          ],
+          ["与原版逐字节相同", s.same_images + " / " + a.n * 4, "成品 JPG"],
+          ["局部重排", s.repairs + " 次", s.repaired_sets + " 款触发"],
+        ]) {
+          const cell = mk("div", name, $("metrics"));
+          cell.className = "metric";
+          mk("b", value, cell);
+          mk("small", desc, cell);
+        }
+        for (const [name, k, f] of stats) {
+          const tr = mk("tr", "", $("values"));
+          mk("td", name, tr);
+          for (const arm of s.arms) mk("td", f(arm[k]), tr);
+        }
+        for (const [k, n] of Object.entries(s.workers)) {
+          const el = mk("div", "", $("bars"));
+          el.className = "bar";
+          mk("span", labels[k], el);
+          const bar = mk("div", "", el);
+          bar.className = "track";
+          const v = mk("div", "", bar);
+          v.className = "fill";
+          v.style.width =
+            (n / Math.max(...Object.values(s.workers))) * 100 + "%";
+          mk("span", n, el);
+        }
+        $("flow").textContent =
+          "共 " +
+          s.routes +
+          " 种执行顺序。排版未达标时，质量评审将对应画面退回视觉设计，随后再做整套评审。";
+        $("match").textContent =
+          "双库前五顺序一致 " +
+          s.same_rank +
+          " 款，文案一致 " +
+          s.same_copy +
+          " 款。错误识别 " +
+          Object.keys(s.misses).length +
+          " 款。";
+        if (react) {
+          $("observations").textContent =
+            "业务工具执行 " +
+            s.before_steps +
+            " → " +
+            s.steps +
+            " 次。P13 另做 " +
+            s.observations +
+            " 次本地观察，其中 " +
+            s.detailed +
+            " 款触发小图核验。远程请求 0 次。";
+        }
+        $("filter").value = "all";
+        filter();
+      }
+      function filter() {
+        const f = $("filter").value,
+          p = $("picker");
+        p.replaceChildren();
+        for (const r of subset)
+          if (
+            f === "all" ||
+            (f === "miss" && r.category !== r.identified) ||
+            (f === "detailed" && r.detailed) ||
+            (f === "repair" && r.repairs) ||
+            (f === "changed" && r.same_images !== 4)
+          )
+            mk("option", r.id + " · " + r.category, p).value = r.id;
+        $("next").disabled = p.disabled = !p.options.length;
+        details();
+      }
+      function details() {
+        const r = rows.find((row) => row.id === $("picker").value),
+          imgs = $("images");
+        imgs.replaceChildren();
+        $("history").replaceChildren();
+        $("source").hidden = $("trace").hidden = !r;
+        if (!r) {
+          $("detail").textContent = "当前分组没有符合条件的商品。";
+          return;
+        }
+        $("original").src = "../../gallery/queries/" + r.id;
+        $("detail").textContent =
+          "标注 " +
+          r.category +
+          "　识别 " +
+          r.before +
+          " → " +
+          r.identified +
+          "　主体 " +
+          pct(r.subject) +
+          "　设计 " +
+          pct(r.design) +
+          "　相同成图 " +
+          r.same_images +
+          "/4　局部重排 " +
+          r.repairs +
+          " 次";
+        mk("span", "", imgs);
+        for (const title of Object.values(frames)) mk("span", title, imgs);
+        for (const arm of versions) {
+          mk("strong", arm.toUpperCase(), imgs);
+          for (const [shot, title] of Object.entries(frames)) {
+            const link = mk("a", "", imgs),
+              img = mk("img", "", link),
+              base = "../../" + arm + "/" + arm + "/" + r.id + "/" + shot;
+            img.alt = arm + " " + r.id + " " + title;
+            img.src = base + "-small.jpg";
+            link.href = base + ".jpg";
+            link.target = "_blank";
+            link.rel = "noopener";
+          }
+        }
+        const renderTrace = (current) => {
+          const events = current ? r.events : r.previous_events;
+          $("oldSteps").setAttribute("aria-pressed", !current);
+          $("newSteps").setAttribute("aria-pressed", current);
+          $("history").replaceChildren();
+          $("auditNotes").textContent = current
+            ? r.steps +
+              " 次业务工具执行，另有 " +
+              r.observations +
+              " 次本地观察。箭头前为角色决策依据，右侧仅统计业务工具用时。"
+            : r.before_steps +
+              " 次业务工具执行。P12 只记录角色分工和业务工具回执。";
+          events.forEach(
+            ([role, tool, shot, state, ms, probe, variant, turn], i) => {
+              const el = mk("div", "", $("history"));
+              el.dataset.status = state;
+              mk("span", i + 1 + " · " + labels[role], el);
+              mk(
+                "span",
+                (probe ? probes[probe] + " → " : "") +
+                  (frames[shot] ? frames[shot] + " · " : "") +
+                  (tasks[tool] || tool) +
+                  (variant === "detailed" ? " · 小图核验" : "") +
+                  (state === "repair" ? " · 需重排" : ""),
+                el,
+              );
+              if (turn) el.title = labels[role] + " · 角色内第 " + turn + " 步";
+              mk("span", ms + " ms", el);
+            },
+          );
+        };
+        $("oldSteps").onclick = () => renderTrace(false);
+        $("newSteps").onclick = () => renderTrace(true);
+        renderTrace(true);
+      }
+      $("source").onclick = () => {
+        $("large").src = $("original").src;
+        $("zoom").showModal();
+      };
+      $("picker").onchange = details;
+      $("filter").onchange = filter;
+      $("next").onclick = () => {
+        const p = $("picker");
+        p.selectedIndex = (p.selectedIndex + 1) % p.options.length;
+        details();
+      };
+      for (const button of $("tabs").children)
+        button.onclick = () => show(button.dataset.key);
+      show("all");
+    </script>
+  </body>
+</html>

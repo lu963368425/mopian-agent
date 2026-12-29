@@ -1,0 +1,396 @@
+{
+  "old": [
+    {
+      "returned": true,
+      "reviewed": true,
+      "status": null,
+      "writing": "候选未通过",
+      "id": "B001",
+      "category": "入耳式耳机",
+      "accepted": 0,
+      "finalists": 0,
+      "model": false,
+      "edited": false,
+      "choice": "消费场景",
+      "checked": {},
+      "review": "独立模型评审完成",
+      "copy": {
+        "headline": "耳边的圆弧",
+        "subtitle": "圆形耳塞，配上耳饰一起看"
+      }
+    },
+    {
+      "returned": true,
+      "reviewed": true,
+      "status": null,
+      "writing": "候选未通过",
+      "id": "B010",
+      "category": "充电宝",
+      "accepted": 0,
+      "finalists": 0,
+      "model": false,
+      "edited": false,
+      "choice": "消费场景",
+      "checked": {},
+      "review": "独立模型评审完成",
+      "copy": {
+        "headline": "出差少收一根线",
+        "subtitle": "自带充电线，和电源一起装包"
+      }
+    },
+    {
+      "returned": true,
+      "reviewed": true,
+      "status": null,
+      "writing": "候选未通过",
+      "id": "B013",
+      "category": "唇妆",
+      "accepted": 0,
+      "finalists": 0,
+      "model": false,
+      "edited": false,
+      "choice": "购买理由",
+      "checked": {},
+      "review": "独立模型评审完成",
+      "copy": {
+        "headline": "上唇是什么颜色？",
+        "subtitle": "对照唇部试色，再挑深浅"
+      }
+    }
+  ],
+  "new": [
+    {
+      "returned": false,
+      "reviewed": true,
+      "status": 429,
+      "writing": "请求失败",
+      "id": "B001",
+      "category": "入耳式耳机",
+      "accepted": 0,
+      "finalists": 0,
+      "model": false,
+      "edited": false,
+      "choice": "定向改写",
+      "checked": {},
+      "review": "独立模型评审完成",
+      "copy": {
+        "headline": "和耳钉凑一对",
+        "subtitle": "圆形耳塞，呼应耳饰的弧线"
+      },
+      "scores": [
+        {
+          "copy": {
+            "headline": "和耳钉凑一对",
+            "subtitle": "圆形耳塞，呼应耳饰的弧线"
+          },
+          "choice": "定向改写",
+          "grades": [
+            2,
+            2,
+            2
+          ],
+          "total": 32
+        },
+        {
+          "copy": {
+            "headline": "耳边的圆弧",
+            "subtitle": "圆形耳塞，配上耳饰一起看"
+          },
+          "choice": "消费场景",
+          "grades": [
+            2,
+            2,
+            2
+          ],
+          "total": 31
+        },
+        {
+          "copy": {
+            "headline": "圆润耳塞",
+            "subtitle": "打开盒盖，两枚圆弧左右呼应"
+          },
+          "choice": "原稿",
+          "grades": [
+            2,
+            2,
+            2
+          ],
+          "total": 29
+        },
+        {
+          "copy": {
+            "headline": "圆润耳塞",
+            "subtitle": "两枚并排，左右轮廓清楚"
+          },
+          "choice": "产品说明",
+          "grades": [
+            2,
+            2,
+            2
+          ],
+          "total": 27
+        },
+        {
+          "copy": {
+            "headline": "戴上耳饰再挑耳塞",
+            "subtitle": "圆形耳塞，呼应耳饰的弧线"
+          },
+          "choice": "购买理由",
+          "grades": [
+            2,
+            1,
+            1
+          ],
+          "total": 26
+        },
+        {
+          "copy": {
+            "headline": "一对圆润耳塞",
+            "subtitle": "并排时，两道弧线彼此呼应"
+          },
+          "choice": "设计叙事",
+          "grades": [
+            2,
+            1,
+            2
+          ],
+          "total": 25
+        },
+        {
+          "copy": {
+            "headline": "耳边怎么搭？",
+            "subtitle": "圆形耳塞和耳饰一起看"
+          },
+          "choice": "日常对话",
+          "grades": [
+            1,
+            1,
+            1
+          ],
+          "total": 24
+        }
+      ],
+      "fact": "圆形耳塞"
+    },
+    {
+      "returned": false,
+      "reviewed": true,
+      "status": 429,
+      "writing": "请求失败",
+      "id": "B010",
+      "category": "充电宝",
+      "accepted": 0,
+      "finalists": 0,
+      "model": false,
+      "edited": false,
+      "choice": "消费场景",
+      "checked": {},
+      "review": "独立模型评审完成",
+      "copy": {
+        "headline": "出差少收一根线",
+        "subtitle": "自带充电线，和电源一起装包"
+      },
+      "scores": [
+        {
+          "copy": {
+            "headline": "出差少收一根线",
+            "subtitle": "自带充电线，和电源一起装包"
+          },
+          "choice": "消费场景",
+          "grades": [
+            3,
+            3,
+            3
+          ],
+          "total": 44
+        },
+        {
+          "copy": {
+            "headline": "线又落在家里？",
+            "subtitle": "这次充电线自带，出门少找一样"
+          },
+          "choice": "日常对话",
+          "grades": [
+            3,
+            3,
+            2
+          ],
+          "total": 41
+        },
+        {
+          "copy": {
+            "headline": "少带一根线",
+            "subtitle": "自带充电线，出门少操心"
+          },
+          "choice": "原稿",
+          "grades": [
+            2,
+            2,
+            3
+          ],
+          "total": 39
+        },
+        {
+          "copy": {
+            "headline": "线跟电源一起走",
+            "subtitle": "自带充电线，行李少一件零散物"
+          },
+          "choice": "设计叙事",
+          "grades": [
+            2,
+            3,
+            3
+          ],
+          "total": 35
+        },
+        {
+          "copy": {
+            "headline": "自带充电线",
+            "subtitle": "电源和线，一次收进包里"
+          },
+          "choice": "产品说明",
+          "grades": [
+            2,
+            2,
+            3
+          ],
+          "total": 32
+        }
+      ],
+      "fact": "自带线"
+    },
+    {
+      "returned": false,
+      "reviewed": true,
+      "status": 429,
+      "writing": "请求失败",
+      "id": "B013",
+      "category": "唇妆",
+      "accepted": 0,
+      "finalists": 0,
+      "model": false,
+      "edited": false,
+      "choice": "消费场景",
+      "checked": {},
+      "review": "独立模型评审完成",
+      "copy": {
+        "headline": "挑唇色，别只看膏体",
+        "subtitle": "对照试色，选你想要的深浅"
+      },
+      "scores": [
+        {
+          "copy": {
+            "headline": "挑唇色，别只看膏体",
+            "subtitle": "对照试色，选你想要的深浅"
+          },
+          "choice": "消费场景",
+          "grades": [
+            1,
+            2,
+            2
+          ],
+          "total": 32
+        },
+        {
+          "copy": {
+            "headline": "唇色深浅对照",
+            "subtitle": "并排看试色，再选日常用色"
+          },
+          "choice": "产品说明",
+          "grades": [
+            1,
+            2,
+            2
+          ],
+          "total": 31
+        },
+        {
+          "copy": {
+            "headline": "试色对照",
+            "subtitle": "对照唇色深浅，挑日常用的那一支"
+          },
+          "choice": "原稿",
+          "grades": [
+            1,
+            2,
+            1
+          ],
+          "total": 29
+        },
+        {
+          "copy": {
+            "headline": "上唇是什么颜色？",
+            "subtitle": "对照唇部试色，再挑深浅"
+          },
+          "choice": "购买理由",
+          "grades": [
+            1,
+            2,
+            1
+          ],
+          "total": 29
+        },
+        {
+          "copy": {
+            "headline": "从浅到深看唇色",
+            "subtitle": "试色并排，差别更直观"
+          },
+          "choice": "设计叙事",
+          "grades": [
+            1,
+            1,
+            1
+          ],
+          "total": 21
+        },
+        {
+          "copy": {
+            "headline": "今天想涂哪一支？",
+            "subtitle": "对照唇妆试色，先挑深浅"
+          },
+          "choice": "日常对话",
+          "grades": [
+            1,
+            1,
+            0
+          ],
+          "total": 21
+        }
+      ],
+      "fact": "唇妆试色"
+    }
+  ],
+  "adoption": {
+    "old": {
+      "attempts": 3,
+      "returned": 3,
+      "reviewed": 3,
+      "eligible": 3,
+      "selected": 0,
+      "rate": 0.0
+    },
+    "new": {
+      "attempts": 3,
+      "returned": 0,
+      "reviewed": 3,
+      "eligible": 0,
+      "selected": 0,
+      "rate": null
+    }
+  },
+  "known_cost": "0.0028840",
+  "unpriced": 3,
+  "missing_usage": 3,
+  "calls": 6,
+  "success": 3,
+  "tokens": 1750,
+  "cost": null,
+  "artifacts": {
+    "p6-live/B001.json": "988c0bcc792401e096637dcaead39d035715b0fedcaad4a20b2a66555c4c0115",
+    "p6-live/B010.json": "8f444e7c07ecdf9b345f61e25aaebe49b6f2eadb1078055841fc8d23e1fcff6a",
+    "p6-live/B013.json": "b9b1077cb8feeed435bbdb4e13ed8377f38c72afaf2e096d18ce7c85964a7f4e",
+    "p7-live/B001.json": "1782ed643eec9a4f0d2a679a98109339fbc1c2bb00672aa44497fa121122faa9",
+    "p7-live/B010.json": "7ced4090445b5435de0e2cc60a6fd5e13e8213a6a5a55b359c4cfa1a719de711",
+    "p7-live/B013.json": "faa7f8211ed083157accde66d8e964a37d4c70efc7bd162c338e86584ab1ae3c"
+  }
+}

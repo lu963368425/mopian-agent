@@ -1,0 +1,1234 @@
+{
+  "batch": "d49b3082d899ea06c39a83ccd834a8058853c75506ef71e70187dc5bc28d772b",
+  "equal": {
+    "white": 42,
+    "scene": 42,
+    "detail": 42
+  },
+  "summary": {
+    "old": {
+      "ad": 3.73,
+      "identity": 0.8099,
+      "similarity": 0.2465,
+      "passed": 168,
+      "text": 110,
+      "unique": 106,
+      "roles": {
+        "scene": 3.786,
+        "feature": 3.741,
+        "detail": 3.6629
+      }
+    },
+    "new": {
+      "ad": 3.7311,
+      "identity": 0.8098,
+      "similarity": 0.2437,
+      "passed": 168,
+      "text": 110,
+      "unique": 106,
+      "roles": {
+        "scene": 3.786,
+        "feature": 3.7445,
+        "detail": 3.6629
+      }
+    },
+    "size": 42,
+    "improved": 3,
+    "declined": 3,
+    "changed": 6,
+    "revised_features": 6,
+    "omitted_features": [
+      "B003",
+      "B014",
+      "B022",
+      "B023",
+      "B029",
+      "B032",
+      "B036",
+      "B040",
+      "B041",
+      "B042"
+    ],
+    "feature_evidence": 32,
+    "white_equal": 42,
+    "pending": [
+      "B029",
+      "B036",
+      "B040"
+    ],
+    "brand": {
+      "runs": 42,
+      "trials": 27,
+      "switched": 12,
+      "choices": {
+        "日常对话": 9,
+        "消费场景": 4,
+        "未选稿": 10,
+        "原稿": 8,
+        "购买理由": 5,
+        "定向改写": 2,
+        "产品说明": 4
+      },
+      "three": 32,
+      "hits": 39,
+      "references": 78,
+      "unique_cases": 44,
+      "candidates": 168,
+      "filtered": 2
+    },
+    "buyer": {
+      "hits": 39,
+      "applied": 19,
+      "reviews": 72,
+      "old": 18,
+      "new": 18,
+      "specs": 17,
+      "details": 18,
+      "adopted": 4,
+      "changed": 6,
+      "unique_reviews": 38
+    },
+    "feed": {
+      "products": 15,
+      "reviews": 42,
+      "tagged": 15,
+      "auto_hits": 8,
+      "new_choice": 5,
+      "specs": 14,
+      "details": 14
+    }
+  },
+  "human": {
+    "sessions": 0,
+    "pairs": 6,
+    "responses": 0,
+    "axes": {
+      "buy": {},
+      "proof": {},
+      "voice": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "B001",
+      "category": "入耳式耳机",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": true,
+      "fact": "圆形耳塞",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "耳边怎么搭？",
+            "subtitle": "圆形耳塞和耳饰一起看"
+          },
+          "ad": 4.1673,
+          "hash": "2abe07516252b28272c9b9ec987deb9aee6c99a232c2a3527e2b7f79d327cf0e"
+        },
+        {
+          "text": {
+            "headline": "耳边怎么搭？",
+            "subtitle": "圆形耳塞和耳饰一起看"
+          },
+          "ad": 4.1673,
+          "hash": "2abe07516252b28272c9b9ec987deb9aee6c99a232c2a3527e2b7f79d327cf0e"
+        }
+      ]
+    },
+    {
+      "id": "B002",
+      "category": "手机壳",
+      "delta": 0.0,
+      "choice": "消费场景",
+      "edit": "",
+      "tried": false,
+      "fact": "镜头全包",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "看清镜头四周",
+            "subtitle": "镜头区全包，墨黑直边配细金纹"
+          },
+          "ad": 3.6872,
+          "hash": "51986a744d74c9dfd06e855f8cd08b4ffae12ec6afd25571749735fefbdb722e"
+        },
+        {
+          "text": {
+            "headline": "看清镜头四周",
+            "subtitle": "镜头区全包，墨黑直边配细金纹"
+          },
+          "ad": 3.6872,
+          "hash": "51986a744d74c9dfd06e855f8cd08b4ffae12ec6afd25571749735fefbdb722e"
+        }
+      ]
+    },
+    {
+      "id": "B003",
+      "category": "运动鞋",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 3.7365,
+          "hash": "e6227d3a7ab8ac6495235554dd86d6cef77f67df95717a6df6ef342eb4b10c84"
+        },
+        {
+          "text": null,
+          "ad": 3.7365,
+          "hash": "e6227d3a7ab8ac6495235554dd86d6cef77f67df95717a6df6ef342eb4b10c84"
+        }
+      ]
+    },
+    {
+      "id": "B004",
+      "category": "背包",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "深灰包面双侧红线",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "深灰包面，两笔红",
+            "subtitle": "一排深色背包里，认准两侧红线"
+          },
+          "ad": 3.4803,
+          "hash": "094ea7b9a744448c2e5c64b5d431249952ea6344c154e6ca65204bea17d257cc"
+        },
+        {
+          "text": {
+            "headline": "深灰包面，两笔红",
+            "subtitle": "一排深色背包里，认准两侧红线"
+          },
+          "ad": 3.4803,
+          "hash": "094ea7b9a744448c2e5c64b5d431249952ea6344c154e6ca65204bea17d257cc"
+        }
+      ]
+    },
+    {
+      "id": "B005",
+      "category": "游戏耳机",
+      "delta": 0.0,
+      "choice": "购买理由",
+      "edit": "",
+      "tried": false,
+      "fact": "猫耳轮廓",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "开播就有辨识度",
+            "subtitle": "镜头里，猫耳轮廓勾出两只小尖角"
+          },
+          "ad": 4.6251,
+          "hash": "79bb4c9f4baa30f3a2a8f0cc09b11d9868af09ddad8283ec8931c6fcaaa6e369"
+        },
+        {
+          "text": {
+            "headline": "开播就有辨识度",
+            "subtitle": "镜头里，猫耳轮廓勾出两只小尖角"
+          },
+          "ad": 4.6251,
+          "hash": "79bb4c9f4baa30f3a2a8f0cc09b11d9868af09ddad8283ec8931c6fcaaa6e369"
+        }
+      ]
+    },
+    {
+      "id": "B006",
+      "category": "手表",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "银灰指针表盘",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "指针下的银灰光泽",
+            "subtitle": "转动手腕，盘面明暗随角度变换"
+          },
+          "ad": 3.829,
+          "hash": "aee2f6f447770ee383ae9352e14948aae43b879d604dd02769c9ac2d25b2649c"
+        },
+        {
+          "text": {
+            "headline": "指针下的银灰光泽",
+            "subtitle": "转动手腕，盘面明暗随角度变换"
+          },
+          "ad": 3.829,
+          "hash": "aee2f6f447770ee383ae9352e14948aae43b879d604dd02769c9ac2d25b2649c"
+        }
+      ]
+    },
+    {
+      "id": "B007",
+      "category": "头戴式耳机",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "深调头梁",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "深色弧形头梁",
+            "subtitle": "从头顶到耳侧，线条一气呵成"
+          },
+          "ad": 4.4388,
+          "hash": "71e6165fac128aea2464f3d47a9395f64d2f718459346ac011f5e5ec135fc7f4"
+        },
+        {
+          "text": {
+            "headline": "深色弧形头梁",
+            "subtitle": "从头顶到耳侧，线条一气呵成"
+          },
+          "ad": 4.4388,
+          "hash": "71e6165fac128aea2464f3d47a9395f64d2f718459346ac011f5e5ec135fc7f4"
+        }
+      ]
+    },
+    {
+      "id": "B008",
+      "category": "键盘",
+      "delta": 0.0,
+      "choice": "购买理由",
+      "edit": "",
+      "tried": true,
+      "fact": "浅色键帽粉橙配色",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "桌面配色有了重点",
+            "subtitle": "浅色键帽间，粉与橙错落点缀"
+          },
+          "ad": 3.4424,
+          "hash": "9b6c4521438f10cb3155ade188703d8b7ebe0257f4f287bf6cc78d5347875b85"
+        },
+        {
+          "text": {
+            "headline": "桌面配色有了重点",
+            "subtitle": "浅色键帽间，粉与橙错落点缀"
+          },
+          "ad": 3.4424,
+          "hash": "9b6c4521438f10cb3155ade188703d8b7ebe0257f4f287bf6cc78d5347875b85"
+        }
+      ]
+    },
+    {
+      "id": "B009",
+      "category": "鼠标",
+      "delta": 0.03007,
+      "choice": "定向改写",
+      "edit": "补足使用场景与选择理由",
+      "tried": true,
+      "fact": "黑色鼠身蓝色点缀",
+      "changed": true,
+      "values": [
+        {
+          "text": {
+            "headline": "黑色鼠身，一点蓝",
+            "subtitle": "和笔记本摆在一起看配色"
+          },
+          "ad": 3.7444,
+          "hash": "976f72c263f8226b633b8573449fbfd780fae43d777db35dbac97d1cfa4ef9ce"
+        },
+        {
+          "text": {
+            "headline": "深色桌面，留一点蓝",
+            "subtitle": "黑色鼠身点缀蓝色，配深色键盘"
+          },
+          "ad": 3.8346,
+          "hash": "454458100f54cbe28e53e54be42398cd772c2ff690e58b392c0dae88f83fd6e4"
+        }
+      ]
+    },
+    {
+      "id": "B010",
+      "category": "充电宝",
+      "delta": 0.0,
+      "choice": "消费场景",
+      "edit": "",
+      "tried": false,
+      "fact": "自带线",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "出差少收一根线",
+            "subtitle": "自带充电线，和电源一起装包"
+          },
+          "ad": 3.302,
+          "hash": "c3490e659f989f0c3b6c7b36008d6e390862dce5ffe4d2d97a88397ae39d6fc6"
+        },
+        {
+          "text": {
+            "headline": "出差少收一根线",
+            "subtitle": "自带充电线，和电源一起装包"
+          },
+          "ad": 3.302,
+          "hash": "c3490e659f989f0c3b6c7b36008d6e390862dce5ffe4d2d97a88397ae39d6fc6"
+        }
+      ]
+    },
+    {
+      "id": "B011",
+      "category": "水瓶",
+      "delta": -0.01333,
+      "choice": "消费场景",
+      "edit": "",
+      "tried": true,
+      "fact": "安全锁扣",
+      "changed": true,
+      "values": [
+        {
+          "text": {
+            "headline": "杯盖安全锁扣",
+            "subtitle": "合盖后锁上，减少误开"
+          },
+          "ad": 3.1449,
+          "hash": "9b9aa20b8e0b3db58a6f482ae73f1d23fea793bba7d7643bbb66933504f7cdba"
+        },
+        {
+          "text": {
+            "headline": "装包前，再扣一下",
+            "subtitle": "杯盖安全锁扣，减少误开"
+          },
+          "ad": 3.1049,
+          "hash": "a39a879b0fb7a1bed6d5e69ba3120670f8aef26fe5a949042d4b2685f9e7fc07"
+        }
+      ]
+    },
+    {
+      "id": "B012",
+      "category": "护肤品",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": false,
+      "fact": "深蓝包装",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "洗漱台上那抹深蓝",
+            "subtitle": "一排白瓶间，深蓝包装好辨认"
+          },
+          "ad": 4.3886,
+          "hash": "113acee9f21f3132e18e857f5b47d18889605bfe1c8c2094633ef6ebd72cf8a7"
+        },
+        {
+          "text": {
+            "headline": "洗漱台上那抹深蓝",
+            "subtitle": "一排白瓶间，深蓝包装好辨认"
+          },
+          "ad": 4.3886,
+          "hash": "113acee9f21f3132e18e857f5b47d18889605bfe1c8c2094633ef6ebd72cf8a7"
+        }
+      ]
+    },
+    {
+      "id": "B013",
+      "category": "唇妆",
+      "delta": 0.0,
+      "choice": "购买理由",
+      "edit": "",
+      "tried": false,
+      "fact": "唇妆试色",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "上唇是什么颜色？",
+            "subtitle": "对照唇部试色，再挑深浅"
+          },
+          "ad": 4.2634,
+          "hash": "0e576fd44c1a17206adbf002b1edf0e601f7633a0754fa207e67f6b6a3b9e68a"
+        },
+        {
+          "text": {
+            "headline": "上唇是什么颜色？",
+            "subtitle": "对照唇部试色，再挑深浅"
+          },
+          "ad": 4.2634,
+          "hash": "0e576fd44c1a17206adbf002b1edf0e601f7633a0754fa207e67f6b6a3b9e68a"
+        }
+      ]
+    },
+    {
+      "id": "B014",
+      "category": "彩妆",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 4.0527,
+          "hash": "c76cd2fc92948e04a751664f18d9892421758f71e5e10a98b89bbef4939c81df"
+        },
+        {
+          "text": null,
+          "ad": 4.0527,
+          "hash": "c76cd2fc92948e04a751664f18d9892421758f71e5e10a98b89bbef4939c81df"
+        }
+      ]
+    },
+    {
+      "id": "B015",
+      "category": "随行杯",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": false,
+      "fact": "浅粉瓶身",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "开完会别拿错",
+            "subtitle": "一排水杯里，认准浅粉瓶身"
+          },
+          "ad": 3.936,
+          "hash": "1044fe4df2942b549503903047ed5322a0038364c08488c882602b58a5848109"
+        },
+        {
+          "text": {
+            "headline": "开完会别拿错",
+            "subtitle": "一排水杯里，认准浅粉瓶身"
+          },
+          "ad": 3.936,
+          "hash": "1044fe4df2942b549503903047ed5322a0038364c08488c882602b58a5848109"
+        }
+      ]
+    },
+    {
+      "id": "B016",
+      "category": "音箱",
+      "delta": -0.0474,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": true,
+      "fact": "USB一线通",
+      "changed": true,
+      "values": [
+        {
+          "text": {
+            "headline": "笔记本旁少绕线",
+            "subtitle": "一根 USB 线接好，桌面更清爽"
+          },
+          "ad": 4.264,
+          "hash": "bc440f50ca930a8dd6e2ea023a022c22642fb9fbb996de12f3b4de07c3f70d1b"
+        },
+        {
+          "text": {
+            "headline": "桌面少绕几道线",
+            "subtitle": "一根 USB 线接上电脑"
+          },
+          "ad": 4.1218,
+          "hash": "38efe7e973ab36559b58c95eb823d5a0dadc123a0e55523f38f42234ad3c6237"
+        }
+      ]
+    },
+    {
+      "id": "B017",
+      "category": "小零食",
+      "delta": 0.0,
+      "choice": "产品说明",
+      "edit": "",
+      "tried": false,
+      "fact": "紫米面包",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "紫米面包配热奶",
+            "subtitle": "赶早班，早餐就选这两样"
+          },
+          "ad": 4.1205,
+          "hash": "02cec11f03a37799d2a44da9cf4bbfcffb98e47097c1c5a165047cd785fa9401"
+        },
+        {
+          "text": {
+            "headline": "紫米面包配热奶",
+            "subtitle": "赶早班，早餐就选这两样"
+          },
+          "ad": 4.1205,
+          "hash": "02cec11f03a37799d2a44da9cf4bbfcffb98e47097c1c5a165047cd785fa9401"
+        }
+      ]
+    },
+    {
+      "id": "B018",
+      "category": "香水",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": false,
+      "fact": "莓紫渐变瓶身",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "放在窗边看一眼",
+            "subtitle": "莓紫渐变，越靠近瓶底越透亮"
+          },
+          "ad": 3.8023,
+          "hash": "e58fe7061d7eb5ee4e526d18efff87ab2c849ca25a012468b767e0b78944591e"
+        },
+        {
+          "text": {
+            "headline": "放在窗边看一眼",
+            "subtitle": "莓紫渐变，越靠近瓶底越透亮"
+          },
+          "ad": 3.8023,
+          "hash": "e58fe7061d7eb5ee4e526d18efff87ab2c849ca25a012468b767e0b78944591e"
+        }
+      ]
+    },
+    {
+      "id": "B019",
+      "category": "充电器",
+      "delta": 0.0,
+      "choice": "购买理由",
+      "edit": "",
+      "tried": true,
+      "fact": "浅粉外壳",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "出门记得拔哪只？",
+            "subtitle": "共用插排，浅粉外壳一眼分清"
+          },
+          "ad": 3.6595,
+          "hash": "175d835e7a99950d7500365a57bc6855e85a3cc3828f7bb8767a96c2427c479b"
+        },
+        {
+          "text": {
+            "headline": "出门记得拔哪只？",
+            "subtitle": "共用插排，浅粉外壳一眼分清"
+          },
+          "ad": 3.6595,
+          "hash": "175d835e7a99950d7500365a57bc6855e85a3cc3828f7bb8767a96c2427c479b"
+        }
+      ]
+    },
+    {
+      "id": "B020",
+      "category": "手提包",
+      "delta": -0.0087,
+      "choice": "定向改写",
+      "edit": "补足使用场景与选择理由",
+      "tried": true,
+      "fact": "上肩效果",
+      "changed": true,
+      "values": [
+        {
+          "text": {
+            "headline": "上肩后的长度",
+            "subtitle": "从肩头到包底，对照穿搭比例"
+          },
+          "ad": 3.6639,
+          "hash": "0c4affb181ea724260c3a3762ae3b77d43f2597890d3f06760d4c67a831aafa7"
+        },
+        {
+          "text": {
+            "headline": "包底落在腰还是胯？",
+            "subtitle": "上肩看包身落点，再挑长度"
+          },
+          "ad": 3.6378,
+          "hash": "1fff2535f0986d94c856c83d2667d62e1197530332222486de6950f632c8ea2d"
+        }
+      ]
+    },
+    {
+      "id": "B021",
+      "category": "运动裤",
+      "delta": 0.0,
+      "choice": "产品说明",
+      "edit": "",
+      "tried": true,
+      "fact": "宽松裤型",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "宽松裤型",
+            "subtitle": "顺着裤腿，看到裤脚落在鞋面哪里"
+          },
+          "ad": 3.1787,
+          "hash": "b304b3d649cbda506848f2dcb5c85eb6acca50e3fce76fa9f747fa9b3e0813fd"
+        },
+        {
+          "text": {
+            "headline": "宽松裤型",
+            "subtitle": "顺着裤腿，看到裤脚落在鞋面哪里"
+          },
+          "ad": 3.1787,
+          "hash": "b304b3d649cbda506848f2dcb5c85eb6acca50e3fce76fa9f747fa9b3e0813fd"
+        }
+      ]
+    },
+    {
+      "id": "B022",
+      "category": "入耳式耳机",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 3.5637,
+          "hash": "d78659a5306cbfcee579fe08f2efefacc90b7a6bb4e0987c6eb00016f2709653"
+        },
+        {
+          "text": null,
+          "ad": 3.5637,
+          "hash": "d78659a5306cbfcee579fe08f2efefacc90b7a6bb4e0987c6eb00016f2709653"
+        }
+      ]
+    },
+    {
+      "id": "B023",
+      "category": "手机壳",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 4.4405,
+          "hash": "53c3d123f1129b3d80e83459f2efc2458a98773c13ebbd29c1d8b9ef87685ddb"
+        },
+        {
+          "text": null,
+          "ad": 4.4405,
+          "hash": "53c3d123f1129b3d80e83459f2efc2458a98773c13ebbd29c1d8b9ef87685ddb"
+        }
+      ]
+    },
+    {
+      "id": "B024",
+      "category": "运动鞋",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "浅色鞋底",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "浅底勾边",
+            "subtitle": "配深色裤脚，鞋底的线条更鲜明"
+          },
+          "ad": 3.9627,
+          "hash": "5901190c054a471d76c0c25117720282212c12a67c85d4c808734ec8d87b99f8"
+        },
+        {
+          "text": {
+            "headline": "浅底勾边",
+            "subtitle": "配深色裤脚，鞋底的线条更鲜明"
+          },
+          "ad": 3.9627,
+          "hash": "5901190c054a471d76c0c25117720282212c12a67c85d4c808734ec8d87b99f8"
+        }
+      ]
+    },
+    {
+      "id": "B025",
+      "category": "背包",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": false,
+      "fact": "深色包面",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "衬衫换成卫衣",
+            "subtitle": "深色包面，两套衣服都好配"
+          },
+          "ad": 3.3473,
+          "hash": "1cff68a7317a06351793878d502246f6dc2eb0c333703ae796e6cf4da8b18f7a"
+        },
+        {
+          "text": {
+            "headline": "衬衫换成卫衣",
+            "subtitle": "深色包面，两套衣服都好配"
+          },
+          "ad": 3.3473,
+          "hash": "1cff68a7317a06351793878d502246f6dc2eb0c333703ae796e6cf4da8b18f7a"
+        }
+      ]
+    },
+    {
+      "id": "B026",
+      "category": "游戏耳机",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "深色配蓝",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "深色里露出一抹蓝",
+            "subtitle": "让蓝色点缀呼应桌面配色"
+          },
+          "ad": 4.3245,
+          "hash": "49c41244ff9e01f81e42ee786fd39e0d5d883db15afe3cda896991bb94dd5021"
+        },
+        {
+          "text": {
+            "headline": "深色里露出一抹蓝",
+            "subtitle": "让蓝色点缀呼应桌面配色"
+          },
+          "ad": 4.3245,
+          "hash": "49c41244ff9e01f81e42ee786fd39e0d5d883db15afe3cda896991bb94dd5021"
+        }
+      ]
+    },
+    {
+      "id": "B027",
+      "category": "手表",
+      "delta": 0.0,
+      "choice": "产品说明",
+      "edit": "",
+      "tried": true,
+      "fact": "蓝牙通话",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "支持蓝牙通话",
+            "subtitle": "手表接来电，手机留在包里"
+          },
+          "ad": 3.6,
+          "hash": "ef5689bb9b763d1a9f58524555531226dbe28fda1cf1721bac11619253480ef4"
+        },
+        {
+          "text": {
+            "headline": "支持蓝牙通话",
+            "subtitle": "手表接来电，手机留在包里"
+          },
+          "ad": 3.6,
+          "hash": "ef5689bb9b763d1a9f58524555531226dbe28fda1cf1721bac11619253480ef4"
+        }
+      ]
+    },
+    {
+      "id": "B028",
+      "category": "头戴式耳机",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "撞色耳罩",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "撞色落在耳罩上",
+            "subtitle": "一身素色，也有鲜明的侧面轮廓"
+          },
+          "ad": 3.9927,
+          "hash": "2c32b972f23903b351de6fd19a969e82e8437b23932d2179a62e5139c8064c49"
+        },
+        {
+          "text": {
+            "headline": "撞色落在耳罩上",
+            "subtitle": "一身素色，也有鲜明的侧面轮廓"
+          },
+          "ad": 3.9927,
+          "hash": "2c32b972f23903b351de6fd19a969e82e8437b23932d2179a62e5139c8064c49"
+        }
+      ]
+    },
+    {
+      "id": "B029",
+      "category": "键盘",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 2.7796,
+          "hash": "347c261e89932e602523688cd6d30a1230b3aa45eb16aebeeed5a9e8546aff65"
+        },
+        {
+          "text": null,
+          "ad": 2.7796,
+          "hash": "347c261e89932e602523688cd6d30a1230b3aa45eb16aebeeed5a9e8546aff65"
+        }
+      ]
+    },
+    {
+      "id": "B030",
+      "category": "鼠标",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": false,
+      "fact": "黑色鼠身",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "键盘已经选了黑色？",
+            "subtitle": "配黑色鼠身，桌面少一种杂色"
+          },
+          "ad": 3.9175,
+          "hash": "c46d068a08ea8b3e5f3685d377a659596b4010c92a661f975d2870996fc2a7b6"
+        },
+        {
+          "text": {
+            "headline": "键盘已经选了黑色？",
+            "subtitle": "配黑色鼠身，桌面少一种杂色"
+          },
+          "ad": 3.9175,
+          "hash": "c46d068a08ea8b3e5f3685d377a659596b4010c92a661f975d2870996fc2a7b6"
+        }
+      ]
+    },
+    {
+      "id": "B031",
+      "category": "充电宝",
+      "delta": 0.0,
+      "choice": "购买理由",
+      "edit": "",
+      "tried": false,
+      "fact": "自带线",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "出门少带一根线",
+            "subtitle": "自带 USB-C 充电线，装包少一件"
+          },
+          "ad": 2.9572,
+          "hash": "a9e6767a7548afc8e57dc0f5aa4a329831516a22b1963f8dc1ae312dc2a52542"
+        },
+        {
+          "text": {
+            "headline": "出门少带一根线",
+            "subtitle": "自带 USB-C 充电线，装包少一件"
+          },
+          "ad": 2.9572,
+          "hash": "a9e6767a7548afc8e57dc0f5aa4a329831516a22b1963f8dc1ae312dc2a52542"
+        }
+      ]
+    },
+    {
+      "id": "B032",
+      "category": "水瓶",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 3.5193,
+          "hash": "9d534df7741eff7d9ba61978bb0281da1fdffdf98e58895093944692fb1d8e34"
+        },
+        {
+          "text": null,
+          "ad": 3.5193,
+          "hash": "9d534df7741eff7d9ba61978bb0281da1fdffdf98e58895093944692fb1d8e34"
+        }
+      ]
+    },
+    {
+      "id": "B033",
+      "category": "护肤品",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": false,
+      "fact": "浅粉包装",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "化妆台配什么色？",
+            "subtitle": "浅粉包装搭白瓷，深浅刚好"
+          },
+          "ad": 3.8314,
+          "hash": "16de7027356322add0880358d90eef03e4456781355b4fdf4df6bd0498fe882b"
+        },
+        {
+          "text": {
+            "headline": "化妆台配什么色？",
+            "subtitle": "浅粉包装搭白瓷，深浅刚好"
+          },
+          "ad": 3.8314,
+          "hash": "16de7027356322add0880358d90eef03e4456781355b4fdf4df6bd0498fe882b"
+        }
+      ]
+    },
+    {
+      "id": "B034",
+      "category": "唇妆",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "礼盒外观",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "唇色入礼盒",
+            "subtitle": "把挑给她的颜色，留到开盒时揭晓"
+          },
+          "ad": 4.372,
+          "hash": "61d29fd05f86eec44e64d334d643182c5618739559af75ef38f01c344a871037"
+        },
+        {
+          "text": {
+            "headline": "唇色入礼盒",
+            "subtitle": "把挑给她的颜色，留到开盒时揭晓"
+          },
+          "ad": 4.372,
+          "hash": "61d29fd05f86eec44e64d334d643182c5618739559af75ef38f01c344a871037"
+        }
+      ]
+    },
+    {
+      "id": "B035",
+      "category": "彩妆",
+      "delta": 0.02677,
+      "choice": "产品说明",
+      "edit": "",
+      "tried": true,
+      "fact": "长柄刷头",
+      "changed": true,
+      "values": [
+        {
+          "text": {
+            "headline": "握点往后移",
+            "subtitle": "长柄刷头，镜中更好看清落笔处"
+          },
+          "ad": 4.0109,
+          "hash": "671dc332c29d660248a6a546bf75cbffb24fd5b51df82d2fd20fc83a7f29cd89"
+        },
+        {
+          "text": {
+            "headline": "长柄刷头",
+            "subtitle": "握点往后移，镜中看清刷尖"
+          },
+          "ad": 4.0912,
+          "hash": "be60809aeaea7cd67d1b567f0046da16264eb8464deb6812bfe0316190e18b39"
+        }
+      ]
+    },
+    {
+      "id": "B036",
+      "category": "随行杯",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 3.4116,
+          "hash": "0b4ecc3f21b8dead812f843872d2781fc243e8b552221c0e12a52477ad615f4b"
+        },
+        {
+          "text": null,
+          "ad": 3.4116,
+          "hash": "0b4ecc3f21b8dead812f843872d2781fc243e8b552221c0e12a52477ad615f4b"
+        }
+      ]
+    },
+    {
+      "id": "B037",
+      "category": "音箱",
+      "delta": 0.0,
+      "choice": "日常对话",
+      "edit": "",
+      "tried": false,
+      "fact": "圆形箱体",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "书架也能放音乐",
+            "subtitle": "方正书格，配圆形箱体"
+          },
+          "ad": 4.0273,
+          "hash": "852fd0c792b7b989f00cc00b0406a77fce56a7e35e5cad11d6a6bec9fb94cf17"
+        },
+        {
+          "text": {
+            "headline": "书架也能放音乐",
+            "subtitle": "方正书格，配圆形箱体"
+          },
+          "ad": 4.0273,
+          "hash": "852fd0c792b7b989f00cc00b0406a77fce56a7e35e5cad11d6a6bec9fb94cf17"
+        }
+      ]
+    },
+    {
+      "id": "B038",
+      "category": "小零食",
+      "delta": 0.06147,
+      "choice": "消费场景",
+      "edit": "",
+      "tried": true,
+      "fact": "多种口味可选",
+      "changed": true,
+      "values": [
+        {
+          "text": {
+            "headline": "多种口味，同桌分享",
+            "subtitle": "每个人都挑一份喜欢的"
+          },
+          "ad": 2.8112,
+          "hash": "a7f761bfd1f05d559324afd122ba14f1e042bb27d4c079ce9b7b81c681a2e33c"
+        },
+        {
+          "text": {
+            "headline": "一桌人，几种喜好",
+            "subtitle": "多种口味可选，各挑各的"
+          },
+          "ad": 2.9956,
+          "hash": "ce29ab7c70bbe8a4106b4256014b04297acc90fd88b8bfdfea20d86a4258f440"
+        }
+      ]
+    },
+    {
+      "id": "B039",
+      "category": "香水",
+      "delta": 0.0,
+      "choice": "原稿",
+      "edit": "",
+      "tried": false,
+      "fact": "蝴蝶结",
+      "changed": false,
+      "values": [
+        {
+          "text": {
+            "headline": "瓶颈上的蝴蝶结",
+            "subtitle": "连同瓶身一起，送出一份心意"
+          },
+          "ad": 4.0745,
+          "hash": "a56c83767376c9991f05fff9d6b58396ba6664b469ed062d8c5bb81c5abda2dc"
+        },
+        {
+          "text": {
+            "headline": "瓶颈上的蝴蝶结",
+            "subtitle": "连同瓶身一起，送出一份心意"
+          },
+          "ad": 4.0745,
+          "hash": "a56c83767376c9991f05fff9d6b58396ba6664b469ed062d8c5bb81c5abda2dc"
+        }
+      ]
+    },
+    {
+      "id": "B040",
+      "category": "充电器",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 3.4875,
+          "hash": "b95480e6eff7389c1d7abf59ec58543fa4c4e04a2b2b941c25049e01f27d264b"
+        },
+        {
+          "text": null,
+          "ad": 3.4875,
+          "hash": "b95480e6eff7389c1d7abf59ec58543fa4c4e04a2b2b941c25049e01f27d264b"
+        }
+      ]
+    },
+    {
+      "id": "B041",
+      "category": "手提包",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 2.8614,
+          "hash": "8e83e02f93cc0e5f4752e5a03379049073971a9cf712974077c2b55d6dea9c8f"
+        },
+        {
+          "text": null,
+          "ad": 2.8614,
+          "hash": "8e83e02f93cc0e5f4752e5a03379049073971a9cf712974077c2b55d6dea9c8f"
+        }
+      ]
+    },
+    {
+      "id": "B042",
+      "category": "运动裤",
+      "delta": 0.0,
+      "choice": "",
+      "edit": "",
+      "tried": false,
+      "fact": "",
+      "changed": false,
+      "values": [
+        {
+          "text": null,
+          "ad": 2.9029,
+          "hash": "b5edc6f9322f8e04d94fac977a8df6de48eb335b21808352b584db1047dfb2cb"
+        },
+        {
+          "text": null,
+          "ad": 2.9029,
+          "hash": "b5edc6f9322f8e04d94fac977a8df6de48eb335b21808352b584db1047dfb2cb"
+        }
+      ]
+    }
+  ],
+  "live": null,
+  "run": "p7-final",
+  "base": "p6-consumer",
+  "manifest_sha256": "a4d3fc25865003be028eef89f2858ffaed0ba90fef8d82498eeb7d6b95cb171d",
+  "prompt": "请参考本地双库，帮我制作一套商品展示图。"
+}

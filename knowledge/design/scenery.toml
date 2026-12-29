@@ -1,0 +1,119 @@
+version = "v2"
+
+[[card]]
+id = "amber-arc"
+affinity = ["snack"]
+role = "scenery"
+prefer = "scene"
+title = "琥珀拱廊"
+tags = "暖金 橙色 侧光 层次 零食 坚果 暖阳 蜂蜜色 拱廊"
+guidance = "琥珀色拱形纸雕在商品背后逐层退远，柔亮石台承托包装。"
+stage = { pattern = "arch", surface = "stone", palette = "amber", angle = 32, horizon = 77, layers = 4 }
+
+[[card]]
+id = "daylight-oak"
+affinity = ["living"]
+role = "scenery"
+prefer = "scene"
+title = "午后窗影"
+tags = "黄昏 午后 百叶窗 阳光 木纹 家居 木桌 生活 竹影"
+guidance = "光穿过窗棂，暖色条状光影落在浅木台面上，安静的居家氛围。"
+stage = { pattern = "lattice", surface = "oak", palette = "oat", angle = 27, horizon = 73, layers = 5 }
+
+[[card]]
+id = "blush-fold"
+affinity = ["beauty"]
+role = "scenery"
+prefer = "scene"
+title = "珠光绸缎"
+tags = "轻奢 丝滑 柔粉 玫瑰 香氛 护肤 柔光 丝绸"
+guidance = "柔粉色丝缎的垂褶和珠光反光衬托柔润的瓶身轮廓。"
+stage = { pattern = "folds", surface = "satin", palette = "rose", angle = -25, horizon = 72, layers = 4 }
+
+[[card]]
+id = "glacier"
+affinity = ["digital"]
+role = "scenery"
+prefer = "scene"
+title = "冰蓝棱台"
+tags = "冰川 冷冽 水晶 几何 极简 科技 数码 未来 清冷 金属"
+guidance = "冰蓝玻璃折射的阶梯向内收束，冷调棱线衬托科技产品。"
+stage = { pattern = "terrace", surface = "glass", palette = "cobalt", angle = -33, horizon = 81, layers = 3 }
+
+[[card]]
+id = "paper-burst"
+affinity = ["snack"]
+role = "scenery"
+prefer = "feature"
+title = "复古放射"
+tags = "复古 漫画 波普 俏皮 撞色 活力 零食 趣味 胶印"
+guidance = "奶黄与深青撞色，放射线聚焦包装，粗体短句带来轻快节奏。"
+stage = { pattern = "rays", surface = "paper", palette = "citrus", angle = -18, horizon = 67, layers = 6 }
+
+[[card]]
+id = "tide"
+affinity = ["digital"]
+role = "scenery"
+prefer = "feature"
+title = "海湾曲线"
+tags = "夏日 海滩 海洋 波浪 清爽 流动 海风 蓝绿 清新"
+guidance = "海湾弧线分隔背景和台面，曲线为标题让出安静区域。"
+stage = { pattern = "wave", surface = "paper", palette = "lagoon", angle = 24, horizon = 66, layers = 3 }
+
+[[card]]
+id = "celadon"
+affinity = ["living","beauty"]
+role = "scenery"
+prefer = "feature"
+title = "青瓷涟漪"
+tags = "水波 清洁 水润 清透 薄荷 补水 涟漪 水面"
+guidance = "青瓷色水纹在光洁表面反射，边缘的波光引向商品。"
+stage = { pattern = "ripple", surface = "glass", palette = "jade", angle = -15, horizon = 78, layers = 5 }
+
+[[card]]
+id = "gallery"
+affinity = ["beauty","living"]
+role = "scenery"
+prefer = "detail"
+title = "留白画廊"
+tags = "极简 米白 建筑 博物馆 画廊 美术馆 高级 空间"
+guidance = "石材和米色错层形成展厅，稀疏的结构线突出实拍材质。"
+stage = { pattern = "terrace", surface = "stone", palette = "oat", angle = 45, horizon = 74, layers = 3 }
+
+[[card]]
+id = "jade-orbit"
+affinity = ["snack"]
+role = "scenery"
+prefer = "detail"
+title = "翠色环廊"
+tags = "植物 绿色 森林 自然 花生 颗粒 果实 观察窗 特写 局部 纹理"
+guidance = "淡绿环线强调圆形实拍取景窗，旁边保留完整商品。"
+stage = { pattern = "orbit", surface = "paper", palette = "jade", angle = -42, horizon = 81, layers = 3 }
+
+[[card]]
+id = "neon"
+affinity = ["digital"]
+role = "scenery"
+prefer = "detail"
+title = "霓虹光轨"
+tags = "电竞 赛博 霓虹 光轨 电子 耳机 速度 运动 能量"
+guidance = "倾斜的冷蓝光轨环绕轮廓，光面保留局部反光。"
+stage = { pattern = "orbit", surface = "glass", palette = "cobalt", angle = 57, horizon = 63, layers = 5 }
+
+[[card]]
+id = "gold-cut"
+role = "scenery"
+prefer = "feature"
+title = "鎏金折纸"
+tags = "年节 金色 礼盒 橘红 剪纸 喜庆 折纸 中国风"
+guidance = "暖橙纸张的明暗折面叠出节庆氛围，保留大字区。"
+stage = { pattern = "folds", surface = "paper", palette = "amber", angle = 48, horizon = 66, layers = 5 }
+
+[[card]]
+id = "zen"
+role = "scenery"
+prefer = "scene"
+title = "砂岩微澜"
+tags = "侘寂 砂岩 奶油 沙漠 暖沙 宁静 裸色 细沙"
+guidance = "低饱和沙色起伏如沙丘，石面带微弱磨砂质感。"
+stage = { pattern = "wave", surface = "stone", palette = "oat", angle = -38, horizon = 75, layers = 4 }

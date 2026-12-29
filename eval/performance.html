@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>墨片 Agent · 并发与恢复评测</title>
+    <style>
+      :root {
+        --ink: #142e44;
+        --dim: #556e80;
+        --teal: #007969;
+        --mint: #dff5ec;
+        --line: #dbe6ec;
+        --navy: #203d58;
+        --pale: #eff5f8;
+        --orange: #ad4d18;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #eff3f5;
+        font:
+          15px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      nav {
+        max-width: 1088px;
+        margin: auto;
+        padding: 0 16px;
+      }
+      nav,
+      .row,
+      .top,
+      .steps,
+      .controls,
+      .numbers {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      nav {
+        padding-block: 21px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 680;
+        letter-spacing: 0.5px;
+      }
+      .logo i {
+        background: var(--teal);
+        width: 27px;
+        height: 27px;
+        display: grid;
+        place-items: center;
+        color: white;
+        border-radius: 7px;
+        font-style: normal;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        border: 1px solid #c7d6df;
+        background: white;
+        cursor: pointer;
+        padding: 6px 13px;
+        border-radius: 7px;
+        font-size: 14px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--teal);
+      }
+      button[aria-pressed="true"] {
+        background: var(--navy);
+        color: white;
+        border-color: var(--navy);
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #ef9f67;
+        outline-offset: 2px;
+      }
+      section {
+        background: white;
+        border-radius: 19px;
+        border: 1px solid var(--line);
+        padding: 35px 40px;
+        margin-bottom: 23px;
+      }
+      .top {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+        color: var(--dim);
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+      }
+      .top b {
+        color: var(--teal);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 35px;
+        line-height: 1.25;
+        letter-spacing: -1.2px;
+        margin: 23px 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.4;
+        margin: 24px 0 11px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p {
+        color: var(--dim);
+      }
+      .numbers {
+        margin: 24px 0;
+        align-items: stretch;
+        gap: 1px;
+        border-radius: 13px;
+        overflow: hidden;
+        background: #3d576e;
+      }
+      .numbers > div {
+        flex: 1;
+        background: #173650;
+        color: #cedfe8;
+        padding: 17px 20px;
+        font-size: 13px;
+      }
+      .numbers strong {
+        display: block;
+        font-size: 33px;
+        font-weight: 650;
+        line-height: 1.55;
+        color: white;
+        letter-spacing: -0.6px;
+      }
+      .numbers > div:nth-child(2) strong {
+        color: #79e8c6;
+      }
+      .tag {
+        display: inline-block;
+        color: var(--teal);
+        background: var(--mint);
+        border-radius: 6px;
+        font-size: 13px;
+        padding: 3px 8px;
+        font-weight: 600;
+      }
+      .small,
+      small {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .controls {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .row {
+        margin: 20px 0 11px;
+      }
+      .row h2 {
+        margin: 0;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .plot {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 15px 18px;
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: 85px 1fr 71px;
+        gap: 12px;
+        margin-top: 11px;
+        align-items: center;
+        font-size: 14px;
+      }
+      .bar > span {
+        color: var(--dim);
+      }
+      .bar b {
+        text-align: right;
+        font-weight: 630;
+      }
+      .bar div {
+        height: 13px;
+        border-radius: 3px;
+        background: var(--pale);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: #6594ae;
+        border-radius: 3px;
+      }
+      .bar.max i {
+        background: var(--teal);
+      }
+      .table {
+        overflow: auto;
+      }
+      table {
+        white-space: nowrap;
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        font-size: 14px;
+      }
+      td,
+      th {
+        padding: 9px 9px;
+        border-bottom: 1px solid var(--line);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        font-weight: 500;
+        color: var(--dim);
+        background: #f2f6f8;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      tr.accent {
+        background: #edfaf6;
+        color: #015f53;
+        font-weight: 620;
+      }
+      .tip {
+        border-left: 3px solid #29967e;
+        background: #eef8f4;
+        color: #234d45;
+        padding: 12px 16px;
+        margin: 16px 0;
+        border-radius: 0 7px 7px 0;
+      }
+      .detail {
+        border-radius: 12px;
+        background: #f5f8fa;
+        padding: 14px 18px;
+        margin: 14px 0;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 25px 1fr 66px;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      .line > span:last-child {
+        text-align: right;
+      }
+      .line > div {
+        height: 10px;
+        border-radius: 2px;
+        overflow: hidden;
+        display: flex;
+      }
+      .line i {
+        display: block;
+        height: 100%;
+      }
+      .wait {
+        background: #bbcedb;
+      }
+      .run {
+        background: var(--teal);
+      }
+      .key {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        margin: 0 6px 0 10px;
+        border-radius: 2px;
+      }
+      .steps {
+        align-items: stretch;
+        gap: 8px;
+        margin: 13px 0;
+        flex-wrap: wrap;
+      }
+      .steps > div {
+        background: var(--pale);
+        border-radius: 9px;
+        padding: 12px 14px;
+        flex: 1;
+        min-width: 126px;
+      }
+      .steps strong {
+        display: block;
+        font-size: 21px;
+        color: var(--ink);
+        margin: 5px 0 0;
+        line-height: 1.3;
+      }
+      .steps .current {
+        background: #e2f5ed;
+        color: var(--teal);
+      }
+      .fault {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 17px;
+        margin: 12px 0 8px;
+      }
+      .fault article {
+        padding: 16px 19px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+      }
+      .fault strong {
+        display: block;
+        font-size: 26px;
+        color: var(--teal);
+        margin: 6px 0;
+      }
+      .fault p {
+        font-size: 14px;
+      }
+      .bill {
+        background: #fef3e8;
+        border-radius: 10px;
+        padding: 13px 17px;
+        margin: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap;
+        color: #763913;
+      }
+      .bill b {
+        font-size: 22px;
+      }
+      .bill small {
+        color: #81441d;
+      }
+      input {
+        max-width: 85px;
+        border: 1px solid #c1d1da;
+        border-radius: 5px;
+        padding: 2px 6px;
+      }
+      .print {
+        display: none;
+      }
+      .diagram {
+        width: 100%;
+        margin: 20px 0 5px;
+      }
+      ol {
+        margin: 10px 0;
+        padding-left: 22px;
+      }
+      li {
+        padding: 4px 0;
+      }
+      code {
+        font-size: 0.93em;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        margin-top: 19px;
+        color: var(--dim);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      @media screen and (max-width: 740px) {
+        main,
+        nav {
+          padding-inline: 9px;
+        }
+        nav {
+          padding-block: 10px;
+        }
+        section {
+          padding: 18px 14px;
+          border-radius: 12px;
+          margin-bottom: 12px;
+        }
+        h1 {
+          font-size: 26px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        .logo {
+          font-size: 13px;
+          gap: 6px;
+        }
+        button,
+        select {
+          font-size: 13px;
+          padding: 6px 9px;
+        }
+        .compare,
+        .fault {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+        .row,
+        .top {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .top {
+          font-size: 12px;
+          letter-spacing: 0.6px;
+        }
+        .numbers {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .numbers > div {
+          padding: 12px;
+          font-size: 12px;
+        }
+        .numbers strong {
+          font-size: 24px;
+        }
+        .steps > div {
+          min-width: 110px;
+        }
+        .plot {
+          padding: 12px;
+        }
+        .detail {
+          padding: 11px;
+        }
+        .diagram {
+          margin: 12px 0;
+        }
+        td,
+        th {
+          padding: 8px;
+        }
+        .bar {
+          gap: 6px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 13mm 13mm 12mm;
+      }
+      @media print {
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        body {
+          background: white;
+          font-size: 12.5px;
+          line-height: 1.53;
+        }
+        main {
+          padding: 0;
+        }
+        nav,
+        .screen {
+          display: none !important;
+        }
+        .print {
+          display: block;
+        }
+        section {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          break-after: page;
+        }
+        section:last-child {
+          break-after: auto;
+        }
+        h1 {
+          font-size: 27px;
+          margin: 16px 0 7px;
+        }
+        h2 {
+          font-size: 17px;
+          margin: 15px 0 7px;
+        }
+        h3 {
+          font-size: 14px;
+        }
+        .numbers {
+          margin: 11px 0;
+        }
+        .numbers > div {
+          font-size: 11px;
+          padding: 12px 13px;
+        }
+        .numbers strong {
+          font-size: 26px;
+        }
+        .compare {
+          gap: 12px;
+        }
+        .plot {
+          padding: 12px;
+        }
+        .bar {
+          font-size: 12px;
+          grid-template-columns: 66px 1fr 56px;
+          gap: 5px;
+          margin-top: 8px;
+        }
+        .row {
+          margin: 14px 0 8px;
+        }
+        .bar div {
+          height: 11px;
+        }
+        .steps {
+          margin: 9px 0;
+          gap: 6px;
+        }
+        .steps > div {
+          min-width: 100px;
+          padding: 10px 9px;
+          font-size: 12px;
+        }
+        .steps strong {
+          font-size: 17px;
+        }
+        .small,
+        small,
+        .tag,
+        footer {
+          font-size: 11.5px;
+        }
+        td,
+        th {
+          padding: 4px 7px;
+          font-size: 12px;
+        }
+        .tip {
+          margin: 11px 0;
+          padding: 10px 12px;
+        }
+        .fault {
+          gap: 10px;
+        }
+        .fault article {
+          padding: 11px;
+        }
+        .fault strong {
+          font-size: 21px;
+        }
+        .fault p {
+          font-size: 12px;
+        }
+        .bill {
+          padding: 9px 12px;
+        }
+        .bill b {
+          font-size: 17px;
+        }
+        .diagram {
+          margin: 16px 0 0;
+        }
+        .detail {
+          padding: 10px 12px;
+        }
+        .top {
+          font-size: 12px;
+        }
+        footer {
+          margin-top: 14px;
+        }
+        .table {
+          overflow: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span class="logo"><i>墨</i> 墨片 Agent</span>
+      <div class="controls">
+        <button id="csv">下载 CSV</button><button id="print">打印 / PDF</button>
+      </div>
+    </nav>
+    <main>
+      <section>
+        <div class="top"><b>墨片 AGENT　/　P0 性能评测</b><span id="stamp"></span></div>
+        <h1>增加 Worker，套图能快多少？</h1>
+        <p id="intro"></p>
+        <div class="numbers" id="numbers"></div>
+        <div class="row">
+          <h2>同一负载下的并行收益</h2>
+          <div class="controls screen">
+            <button id="set" aria-pressed="true">本地四图套图</button
+            ><button id="chat" aria-pressed="false">轻量对话</button>
+          </div>
+          <span class="print tag">本地四图套图</span>
+        </div>
+        <div class="compare">
+          <div class="plot">
+            <h3 id="rate"></h3>
+            <div id="rates"></div>
+          </div>
+          <div class="plot">
+            <h3>端到端 P95 · 秒 ↓</h3>
+            <div id="p95"></div>
+          </div>
+        </div>
+        <p id="insight" class="tip"></p>
+        <h2>各档位的时间花在哪里</h2>
+        <div id="metrics" class="table"></div>
+        <p class="small">
+          提交从 ASGI 客户端发起请求计至收到
+          202。执行前时间从创建账本任务计至子进程加载任务，含排队和进程启动。执行取
+          queue.execute，含工具调用。各窗口可能重叠，请勿相加。
+        </p>
+        <div class="screen">
+          <div class="row">
+            <h2>每个请求的时间线</h2>
+            <div class="controls">
+              <select aria-label="Worker 数" id="workers"></select
+              ><select aria-label="批次" id="repeat"></select>
+            </div>
+          </div>
+          <div class="detail">
+            <div class="row" style="margin-top: 0">
+              <b id="batchLabel"></b
+              ><span class="small"
+                ><i class="key wait"></i>提交至执行前<i class="key run"></i>任务执行</span
+              >
+            </div>
+            <div id="timeline"></div>
+          </div>
+          <p class="small">
+            每行从该请求发起时刻开始，末列为发起到任务结算的实际用时。横轴按当前批次总耗时缩放，下载校验单独计时。
+          </p>
+        </div>
+        <h2>对照负载与复测结果</h2>
+        <div id="rounds" class="table"></div>
+        <p class="small" id="method"></p>
+        <footer id="foot1"></footer>
+      </section>
+      <section>
+        <div class="top"><b>墨片 AGENT　/　工具、恢复与模型用量</b><span>证据 02 / 03</span></div>
+        <h1>定位耗时，再验证中断恢复</h1>
+        <div class="row">
+          <h2>单套工具耗时均值</h2>
+          <span class="tag" id="stepLabel"></span>
+        </div>
+        <div class="steps" id="stages"></div>
+        <p id="bottleneck"></p>
+        <h2>两次故障实验</h2>
+        <div class="fault">
+          <article>
+            <h3>强制终止 Worker</h3>
+            <strong id="claim"></strong>
+            <p id="crash"></p>
+          </article>
+          <article>
+            <h3>有消息时正常重启 Redis</h3>
+            <strong id="reload"></strong>
+            <p id="restart"></p>
+          </article>
+        </div>
+        <p class="small">
+          强制中断只针对隔离的
+          Worker。恢复以任务账本和有效断点为准。两次实验均未调用外部模型，无法覆盖供应商已收费但回执丢失的情形。
+        </p>
+        <h2>真实模型费用拆解　<span class="tag">独立历史样本 · n = 1</span></h2>
+        <p id="case"></p>
+        <div class="bill">
+          <div><small>单套模型费估算</small>　<b id="cost"></b></div>
+          <span id="tokens"></span><span id="paidTime"></span>
+        </div>
+        <div class="table" id="calls"></div>
+        <div class="detail screen">
+          <label
+            >按相同调用结构与当次单价估算　<input
+              type="number"
+              min="1"
+              max="1000000"
+              step="1"
+              value="100"
+              id="volume"
+            />
+            套</label
+          >　<b id="budget"></b>
+        </div>
+        <p id="billNote" class="small"></p>
+        <footer id="foot2"></footer>
+      </section>
+      <section>
+        <div class="top"><b>墨片 AGENT　/　系统与复现</b><span>证据 03 / 03</span></div>
+        <h1>从上传底图到提交作品</h1>
+        <p>
+          以商品实拍为主体，按需检索参考图、安排分镜和渲染。执行过程由任务账本、工具断点与调用回执共同记录。
+        </p>
+        <img
+          class="diagram"
+          alt="墨片系统架构与异步调度示意图"
+          src="data:image/svg+xml;base64,<!--SYSTEM-->"
+        />
+        <h2>面试时可以展示的结果</h2>
+        <div class="tip" id="pitch"></div>
+        <h2>实验范围与复现条件</h2>
+        <ol id="limits"></ol>
+        <footer id="foot3"></footer>
+      </section>
+    </main>
+    <script>
+      const data = "__P0_MEASUREMENTS__";
+
+      const { report: r, summary: s, receipt: c } = data;
+      const $ = (id) => document.getElementById(id);
+      const text = (id, value) => {
+        $(id).textContent = value;
+      };
+      const ws = [1, 2, 4],
+        rows = r.batches,
+        rounds = rows.filter((b) => b.profile === "set" && b.workers === 1).length;
+      const samples = (p) => rows.filter((b) => b.profile === p).flatMap((b) => b.samples);
+      const count = (p) => samples(p).length,
+        nSet = count("set"),
+        nChat = count("chat");
+      const f = (n, d = 2) => Number(n).toFixed(d),
+        sec = (ms) => f(ms / 1000),
+        unit = (p) => (p === "set" ? "套" : "条");
+      const best = (p) => ws.reduce((a, b) => (s[p][a].per_min >= s[p][b].per_min ? a : b));
+      const boost = (p, w) => s[p][w].per_min / s[p][1].per_min;
+      const winner = best("set"),
+        faster = boost("set", winner);
+      function el(tag, content, cls) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (content != null) node.textContent = content;
+        return node;
+      }
+      function table(id, headers, body, highlight = -1) {
+        const t = el("table"),
+          head = t.createTHead().insertRow(),
+          base = t.createTBody();
+        headers.forEach((v) => head.append(el("th", v)));
+        body.forEach((a, i) => {
+          const tr = base.insertRow();
+          if (i === highlight) tr.className = "accent";
+          a.forEach((v) => {
+            tr.insertCell().textContent = v;
+          });
+        });
+        $(id).replaceChildren(t);
+      }
+      function bars(id, points, preferHigh) {
+        const max = Math.max(...points),
+          picked = preferHigh ? max : Math.min(...points);
+        $(id).replaceChildren();
+        points.forEach((v, i) => {
+          const item = el("div", null, "bar" + (v === picked ? " max" : ""));
+          const rail = el("div"),
+            fill = el("i");
+          fill.style.width = (100 * v) / max + "%";
+          rail.append(fill);
+          item.append(el("span", ws[i] + " Worker"), rail, el("b", f(v)));
+          $(id).append(item);
+        });
+      }
+      text("stamp", r.started.slice(0, 10) + "　·　单机实测　01 / 03");
+      text(
+        "intro",
+        "固定耳机底图和图库，用 1、2、4 个 Worker 完成 " +
+          nSet +
+          " 套图与 " +
+          nChat +
+          " 条轻量对话。每组 " +
+          rounds +
+          " 轮，故障实验另计。",
+      );
+      const metrics = [
+        ["完成请求", nSet + nChat, "均在首次尝试完成"],
+        ["最高套图吞吐量", f(s.set[winner].per_min), winner + " Worker · 套/分钟"],
+        ["相对单 Worker", f(faster) + "×", "按各轮总墙钟时间计算"],
+        ["验收成图", nSet * 4, "JPG · 每张 1600 × 1600"],
+      ];
+      for (const [k, v, q] of metrics) {
+        const node = el("div", k);
+        node.append(el("strong", v), document.createTextNode(q));
+        $("numbers").append(node);
+      }
+      let profile = "set";
+      for (const n of ws) $("workers").add(new Option(n + " Worker", n));
+      for (let i = 1; i <= rounds; i++) $("repeat").add(new Option("第 " + i + " 轮", i));
+      function timeline() {
+        const b = rows.find(
+          (b) =>
+            b.profile === profile &&
+            b.workers === +$("workers").value &&
+            b.repeat === +$("repeat").value,
+        );
+        text("batchLabel", b.samples.length + " 个请求 · " + f(b.seconds) + " 秒完成");
+        $("timeline").replaceChildren();
+        for (const [idx, x] of [...b.samples]
+          .sort((a, b) => a.execute_at_ms - b.execute_at_ms)
+          .entries()) {
+          const row = el("div", null, "line"),
+            rail = el("div"),
+            delay = el("i", null, "wait"),
+            exec = el("i", null, "run");
+          const width = (n) => n / (10 * b.seconds) + "%";
+          delay.style.marginLeft = width(x.offset_ms);
+          delay.style.width = width(x.execute_at_ms - x.offset_ms);
+          exec.style.width = width(x.execute_ms);
+          rail.append(delay, exec);
+          row.title =
+            "提交至执行前 " +
+            sec(x.execute_at_ms - x.offset_ms) +
+            " 秒，执行 " +
+            f(x.execute_ms, 1) +
+            " ms";
+          row.append(
+            el("span", String(idx + 1).padStart(2, "0")),
+            rail,
+            el("span", sec(x.total_ms) + " 秒"),
+          );
+          $("timeline").append(row);
+        }
+      }
+      const tools = [
+        "inspect_product",
+        "search_subjects",
+        "search_designs",
+        "analyze_references",
+        "create_product_set",
+      ];
+      const names = ["底图识别", "主体检索", "设计检索", "参考分析", "套图生成"];
+      function steps() {
+        const w = +$("workers").value,
+          x = s.set[w],
+          ms = Object.values(x.steps),
+          peak = Math.max(...ms),
+          k = ms.indexOf(peak);
+        text("stepLabel", "本地四图 · " + w + " Worker · n = " + x.count);
+        $("stages").replaceChildren();
+        names.forEach((label, i) => {
+          const box = el("div", label, ms[i] === peak ? "current" : "");
+          box.append(el("strong", sec(ms[i]) + " 秒"));
+          $("stages").append(box);
+        });
+        text(
+          "bottleneck",
+          names[k] +
+            "耗时最长，约占执行时长的 " +
+            f((100 * peak) / x.execution, 1) +
+            "%。工具以外还包括工作流调度等开销。任务结算后另测 ZIP 下载，平均 " +
+            f(x.download, 1) +
+            " ms。",
+        );
+      }
+      function change(p) {
+        profile = p;
+        for (const id of ["set", "chat"]) $(id).setAttribute("aria-pressed", id === p);
+        const m = s[p],
+          w = best(p),
+          u = unit(p),
+          by = rows.find((b) => b.profile === p).samples.length;
+        text("rate", "吞吐量 · " + u + "/分钟 ↑");
+        bars(
+          "rates",
+          ws.map((v) => m[v].per_min),
+          true,
+        );
+        bars(
+          "p95",
+          ws.map((v) => m[v].p95 / 1000),
+          false,
+        );
+        text(
+          "insight",
+          "每轮突发提交 " +
+            by +
+            " " +
+            u +
+            "，吞吐量最高的是 " +
+            w +
+            " Worker。吞吐量从每分钟 " +
+            f(m[1].per_min) +
+            " " +
+            u +
+            " 到 " +
+            f(m[w].per_min) +
+            " " +
+            u +
+            "，执行阶段均值从 " +
+            sec(m[1].execution) +
+            " 秒到 " +
+            sec(m[w].execution) +
+            " 秒。平均端到端时间最低的是 " +
+            ws.reduce((a, b) => (m[a].ms <= m[b].ms ? a : b)) +
+            " Worker。",
+        );
+        table(
+          "metrics",
+          [
+            "Worker",
+            "样本",
+            "提交均值 ms",
+            "执行前均值 s",
+            "执行均值 s",
+            "端到端均值 s",
+            "P50 s",
+            "P95 s",
+          ],
+          ws.map((v) => {
+            const x = m[v];
+            return [
+              v,
+              x.count,
+              f(x.submit, 1),
+              sec(x.age),
+              sec(x.execution),
+              sec(x.ms),
+              sec(x.p50),
+              sec(x.p95),
+            ];
+          }),
+          ws.indexOf(w),
+        );
+        $("workers").value = w;
+        timeline();
+        steps();
+      }
+      $("workers").onchange = () => {
+        timeline();
+        steps();
+      };
+      $("repeat").onchange = timeline;
+      $("set").onclick = () => change("set");
+      $("chat").onclick = () => change("chat");
+      change("set");
+      const matrix = ["set", "chat"].flatMap((p) =>
+        ws.map((w) => {
+          const list = rows.filter((b) => b.profile === p && b.workers === w),
+            x = s[p][w];
+          return [
+            p === "set" ? "四图套图" : "轻量对话",
+            w,
+            list[0].samples.length,
+            ...list.map((b) => f(b.seconds)),
+            f(x.per_min),
+            f(boost(p, w)) + "×",
+          ];
+        }),
+      );
+      table(
+        "rounds",
+        [
+          "负载",
+          "Worker",
+          "每轮请求",
+          ...Array.from({ length: rounds }, (_, i) => "第 " + (i + 1) + " 轮 s"),
+          "完成量/分",
+          "相对单 Worker",
+        ],
+        matrix,
+      );
+      text(
+        "method",
+        "单个批次从最早一次请求发起至最后一个任务结算。吞吐量按各档总完成数除以该档各批总时长计算。P50、P95 按合并样本最近秩计算。小样本下 P95 可能是最大值。每批结束后未确认消息均为零。",
+      );
+      text(
+        "foot1",
+        "墨片 Agent · 单机 Redis Streams　/　Python " +
+          r.python +
+          "　·　Redis " +
+          r.redis +
+          "　·　" +
+          r.system +
+          " " +
+          r.arch +
+          "　·　" +
+          r.cpus +
+          " 逻辑核",
+      );
+      const a = r.takeover;
+      text("claim", sec(a.claim_ms) + " 秒接管");
+      text(
+        "crash",
+        "「" +
+          a.checkpoint +
+          "」断点写入后发送 SIGKILL。中断后 " +
+          sec(a.recovery_ms) +
+          " 秒完成，含接管等待。识别、主体与设计检索、参考分析、分镜各一次。四个角色分别合成一次，待确认消息由 1 降至 0。",
+      );
+      text("reload", f(r.restart.reload_ms, 0) + " ms 恢复消息");
+      text(
+        "restart",
+        "无消费者时保留一条消息，关闭后重启私有 Redis。启动消费者前已核对 AOF 恢复的原始消息 ID 和任务 ID。消费一次后队列排空。",
+      );
+      text(
+        "case",
+        c.case +
+          " 音箱 · " +
+          c.models.join(" / ") +
+          "。历史固定工具顺序，含一次对话决策和一次背景生成。",
+      );
+      text("cost", "¥" + f(c.cost, 6));
+      text("tokens", c.tokens.toLocaleString("en-US") + " tokens");
+      text("paidTime", f(c.seconds) + " 秒 / 套");
+      const labels = {
+        reference: "参考分析",
+        chat: "对话决策",
+        image: "场景生图",
+        screen: "背景检查",
+        review: "成品复核",
+      };
+      table(
+        "calls",
+        ["调用环节", "耗时 s", "输入 tokens", "输出 tokens", "生成图数", "估算费用 ¥"],
+        c.calls.map((x) => [
+          labels[x.operation],
+          sec(x.elapsed_ms),
+          x.input_tokens ?? "—",
+          x.output_tokens ?? "—",
+          x.images || "—",
+          f(x.cost_cny, 6),
+        ]),
+      );
+      function price() {
+        const x = $("volume");
+        text(
+          "budget",
+          x.value && x.validity.valid
+            ? "约 ¥" + f(x.valueAsNumber * c.cost)
+            : "请输入 1 至 1,000,000 的整数",
+        );
+      }
+      $("volume").oninput = price;
+      price();
+      text(
+        "billNote",
+        "场景生图占该样本模型费用的 " +
+          f(
+            (100 * c.calls.filter((x) => x.images > 0).reduce((a, x) => a + Number(x.cost_cny), 0)) /
+              c.cost,
+            1,
+          ) +
+          "%。本轮压测使用本地合成，外部模型费用为 0。上表按历史计价规则估算，仅含模型调用，未计硬件、人力、存储和网络。生图行按请求计价。历史单例不代表当前报价、平均成本或服务承诺。",
+      );
+      text(
+        "foot2",
+        "历史来源　" +
+          c.date +
+          "　·　eval/baselines/p20-live.json　·　业务版本 " +
+          c.git.slice(0, 7) +
+          "　·　工具链耗时不含本轮队列",
+      );
+      text(
+        "pitch",
+        "在单机 Redis Streams 环境下，用 " +
+          nSet +
+          " 次本地套图请求对比 1、2、4 个 Worker。" +
+          winner +
+          " Worker 吞吐量为单 Worker 的 " +
+          f(faster) +
+          " 倍。一次中断实测中，替补进程在 " +
+          sec(a.claim_ms) +
+          " 秒后接管，并从设计断点恢复，已完成的两路检索均未重复执行。",
+      );
+      const proof = r.verification;
+      const sampleText = Object.entries(proof.sample_histogram)
+        .map(([n, sets]) => sets + " 套各选 " + n + " 张")
+        .join("，");
+      const limits = [
+        "单机 FastAPI TestClient 调用实际 ASGI 路由，最多 8 路并发提交。Worker 就绪后计时，每次任务均由新子进程执行。未计浏览器渲染、公网往返及 ZIP 下载。",
+        "图库快照包含 " +
+          r.gallery.counts.subject +
+          " 张主体图与 " +
+          r.gallery.counts.design +
+          " 张设计图。反复使用同一耳机样图，测量吞吐和时延，不能据此评价其他品类的质量。",
+        "含中断样本，共核对 " +
+          proof.distinct_traces +
+          " 条套图链路。执行 SigLIP 2 与 DINOv2 图像编码的有 " +
+          proof.observed["local.siglip2_dinov2.images"] +
+          " 条。按成品方案统计参考图，" +
+          sampleText +
+          "。",
+        "故障注入时实验租约为 " +
+          r.lease +
+          " 秒。AOF 每秒刷盘，正常重启的恢复结果不代表突然断电零损失。本次未测跨服务器或线上用户流量。",
+        "从仓库根目录执行 make performance-report 重建报告。按文档准备私有图库及模型后，执行 make performance 重测。",
+      ];
+      for (const line of limits) $("limits").append(el("li", line));
+      text(
+        "foot3",
+        "业务快照 " +
+          r.git.slice(0, 7) +
+          "　·　app 树 " +
+          r.app_tree.slice(0, 12) +
+          "　·　评测脚本 SHA-256 " +
+          r.runner.slice(0, 16) +
+          "　/　eval/baselines/p0-performance.json",
+      );
+      $("print").onclick = () => window.print();
+      let previous;
+      window.addEventListener("beforeprint", () => {
+        previous = [profile, $("workers").value];
+        change("set");
+      });
+      window.addEventListener("afterprint", () => {
+        if (previous) {
+          change(previous[0]);
+          $("workers").value = previous[1];
+          timeline();
+          steps();
+        }
+      });
+      $("csv").onclick = () => {
+        const csv = [
+          [
+            "profile",
+            "workers",
+            "round",
+            "sample",
+            "batch_s",
+            "submit_ms",
+            "age_ms",
+            "execute_ms",
+            "total_ms",
+            "download_ms",
+            "attempts",
+            "requests",
+            "tokens",
+            "jpg",
+            "inspect_ms",
+            "subject_ms",
+            "design_ms",
+            "references_ms",
+            "generate_ms",
+          ],
+        ];
+        for (const b of rows)
+          b.samples.forEach((x, i) =>
+            csv.push([
+              b.profile,
+              b.workers,
+              b.repeat,
+              i + 1,
+              b.seconds,
+              x.submit_ms,
+              x.age_ms,
+              x.execute_ms,
+              x.total_ms,
+              x.download_ms ?? "",
+              x.attempt,
+              x.requests,
+              x.tokens,
+              x.jpg || 0,
+              ...tools.map((k) => x.tools["tool." + k] ?? ""),
+            ]),
+          );
+        const a = el("a");
+        a.href = URL.createObjectURL(
+          new Blob([csv.map((row) => row.join(",")).join("\r\n")], { type: "text/csv" }),
+        );
+        a.download = "mopian-p0.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+    </script>
+  </body>
+</html>

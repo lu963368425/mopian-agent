@@ -1,0 +1,694 @@
+{
+  "base": "p3-release",
+  "run": "p3-product",
+  "prompt": "请参考本地双库，帮我制作一套商品展示图。",
+  "summary": {
+    "old": {
+      "ad": 3.7254,
+      "identity": 0.8141,
+      "similarity": 0.2478,
+      "passed": 168,
+      "text": 117,
+      "unique": 106,
+      "roles": {
+        "scene": 3.7962,
+        "feature": 3.7154,
+        "detail": 3.6645
+      }
+    },
+    "new": {
+      "ad": 3.7167,
+      "identity": 0.8097,
+      "similarity": 0.2288,
+      "passed": 168,
+      "text": 110,
+      "unique": 105,
+      "roles": {
+        "scene": 3.786,
+        "feature": 3.7044,
+        "detail": 3.6596
+      }
+    },
+    "size": 42,
+    "improved": 18,
+    "declined": 19,
+    "changed": 66,
+    "revised_features": 30,
+    "omitted_features": [
+      "B003",
+      "B014",
+      "B022",
+      "B023",
+      "B029",
+      "B032",
+      "B036",
+      "B040",
+      "B041",
+      "B042"
+    ],
+    "feature_evidence": 32,
+    "white_equal": 42,
+    "pending": [
+      "B029",
+      "B036",
+      "B040"
+    ]
+  },
+  "method": "同批回归样本，离线生成。卖点图文字和依据为实际出图记录。依据由程序判断，未测量人工偏好与转化率。",
+  "calls": 0,
+  "cases": [
+    {
+      "id": "B001",
+      "category": "入耳式耳机",
+      "source_sha256": "7423753361bcaad8ef52025b5409342e562927e0dcb3d4711bebcffa14d77cee",
+      "old": {
+        "headline": "路上也有听书角",
+        "subtitle": "戴上这一对，接着听下一章"
+      },
+      "new": {
+        "headline": "圆润耳塞",
+        "subtitle": "打开盒盖，两枚圆弧左右呼应"
+      },
+      "source": "圆形耳塞",
+      "combinations": 8,
+      "delta": -0.00367
+    },
+    {
+      "id": "B002",
+      "category": "手机壳",
+      "source_sha256": "bd5dae4130f584f247478b79dfb03f096bf11eb957c4de15280ecf6a1aa89411",
+      "old": {
+        "headline": "把光藏在背面",
+        "subtitle": "举起手机，金纹也跟着入镜"
+      },
+      "new": {
+        "headline": "墨黑底，细金纹",
+        "subtitle": "直边轮廓，镜头区全包设计"
+      },
+      "source": "底图文字 · 镜头全包、直边　外观 · 墨黑底细金纹",
+      "combinations": 9,
+      "delta": -0.0335
+    },
+    {
+      "id": "B003",
+      "category": "运动鞋",
+      "source_sha256": "1037e31736404b42b0bb2251195d09e9e3fee77ea0f133664b97f665bcb4a0b7",
+      "old": {
+        "headline": "从跑道走上街头",
+        "subtitle": "配一条日常长裤，跑完就去见朋友"
+      },
+      "new": null,
+      "source": null,
+      "combinations": 8,
+      "delta": 0.0951
+    },
+    {
+      "id": "B004",
+      "category": "背包",
+      "source_sha256": "21dc2c9ad4fe8baeef69a93f571d4dfe4d79ea9e5c8a2073451b8efba3bf22d3",
+      "old": {
+        "headline": "双手留给沿途",
+        "subtitle": "一手刷卡，一手还能接过咖啡"
+      },
+      "new": {
+        "headline": "深灰包面，两笔红",
+        "subtitle": "一排深色背包里，认准两侧红线"
+      },
+      "source": "深灰包面双侧红线",
+      "combinations": 8,
+      "delta": 0.084
+    },
+    {
+      "id": "B005",
+      "category": "游戏耳机",
+      "source_sha256": "283b4e8b84f01a2566451a31b49205c8b3989a8f0552f373b57f72542b01de49",
+      "old": {
+        "headline": "镜头里多点戏",
+        "subtitle": "露出两只尖耳，给直播加个表情"
+      },
+      "new": {
+        "headline": "猫耳造型",
+        "subtitle": "直播画面里，头顶露出两只尖耳"
+      },
+      "source": "猫耳轮廓",
+      "combinations": 8,
+      "delta": 0.01337
+    },
+    {
+      "id": "B006",
+      "category": "手表",
+      "source_sha256": "5071cfa7caf3e787ea8f3b2702acdceb4a427ca280922f91ebb5af0fe314f530",
+      "old": {
+        "headline": "抬腕就能读时",
+        "subtitle": "匆忙过闸，不用再翻找手机"
+      },
+      "new": {
+        "headline": "指针下的银灰光泽",
+        "subtitle": "转动手腕，盘面明暗随角度变换"
+      },
+      "source": "银灰指针表盘",
+      "combinations": 18,
+      "delta": -0.09843
+    },
+    {
+      "id": "B007",
+      "category": "头戴式耳机",
+      "source_sha256": "0b7bfe874a436c6dc1f990a75935d5beadb45c9bb4bfa6542082c719cc272853",
+      "old": {
+        "headline": "让深色衬一件浅衫",
+        "subtitle": "戴上它，头梁的弧线也成了配饰"
+      },
+      "new": {
+        "headline": "深色弧形头梁",
+        "subtitle": "从头顶到耳侧，线条一气呵成"
+      },
+      "source": "深调头梁",
+      "combinations": 8,
+      "delta": 0.02807
+    },
+    {
+      "id": "B008",
+      "category": "键盘",
+      "source_sha256": "1625030db44a735aebe8d90c688f68ceb5e2c8f02356b3651cdc31388b6a518d",
+      "old": {
+        "headline": "给工位换一组颜色",
+        "subtitle": "让键位和桌面配出自己的节奏"
+      },
+      "new": {
+        "headline": "浅色键帽，粉橙点缀",
+        "subtitle": "键与键之间，透出一层暖色"
+      },
+      "source": "浅色键帽粉橙配色",
+      "combinations": 27,
+      "delta": -0.00437
+    },
+    {
+      "id": "B009",
+      "category": "鼠标",
+      "source_sha256": "fb25c636692e25b1035b4f3ae99540b82dacae9a53aa1c880b0bc2d35894e729",
+      "old": {
+        "headline": "一拖，排好顺序",
+        "subtitle": "把最要紧的事放到前面"
+      },
+      "new": {
+        "headline": "黑色鼠身，一点蓝",
+        "subtitle": "小面积点色，呼应蓝色桌搭"
+      },
+      "source": "黑色鼠身蓝色点缀",
+      "combinations": 8,
+      "delta": -0.13537
+    },
+    {
+      "id": "B010",
+      "category": "充电宝",
+      "source_sha256": "83c6449bb6e521301705aaa6362240be02feacfa10b0bbafe13cc66eaede6d91",
+      "old": {
+        "headline": "少带一根线",
+        "subtitle": "自带充电线，出门少操心"
+      },
+      "new": {
+        "headline": "少带一根线",
+        "subtitle": "自带充电线，出门少操心"
+      },
+      "source": "底图文字 · 自带线",
+      "combinations": 4,
+      "delta": 0.0
+    },
+    {
+      "id": "B011",
+      "category": "水瓶",
+      "source_sha256": "cdbdb904ee2aa47bcc7b1c215f9f2b266c1d8bcbcdeb37024f2c5298ff93e13c",
+      "old": {
+        "headline": "让喝水有个提醒",
+        "subtitle": "放在手边，每次抬眼都能看见"
+      },
+      "new": {
+        "headline": "装进包前，扣上锁",
+        "subtitle": "杯盖带安全锁扣，多一步防误开"
+      },
+      "source": "底图文字 · 安全锁扣",
+      "combinations": 4,
+      "delta": 0.00767
+    },
+    {
+      "id": "B012",
+      "category": "护肤品",
+      "source_sha256": "d864904ba8d0b95de902c721f8ea0b6b18e4db2e782a62e91e32a0fae05eca45",
+      "old": {
+        "headline": "让护肤更顺手",
+        "subtitle": "按使用顺序，把它摆在镜前"
+      },
+      "new": {
+        "headline": "深蓝包装",
+        "subtitle": "摆在浅色洗漱台上，一眼可辨"
+      },
+      "source": "深蓝包装",
+      "combinations": 8,
+      "delta": 0.0387
+    },
+    {
+      "id": "B013",
+      "category": "唇妆",
+      "source_sha256": "e6d39af31cf52b30da08f3d45a3dc65046cf7cb4533e1a2e39c8fc68c635e591",
+      "old": {
+        "headline": "出门前少点纠结",
+        "subtitle": "照着试色，挑好今天这一抹"
+      },
+      "new": {
+        "headline": "试色对照",
+        "subtitle": "对照唇色深浅，挑日常用的那一支"
+      },
+      "source": "唇妆试色",
+      "combinations": 8,
+      "delta": 0.014
+    },
+    {
+      "id": "B014",
+      "category": "彩妆",
+      "source_sha256": "31b30733bf8d895506d38405f562f20bf4ca40635ca97fad17fa2cc3a6652b28",
+      "old": {
+        "headline": "衣服不用换",
+        "subtitle": "妆容改一笔，换种心情出门"
+      },
+      "new": null,
+      "source": null,
+      "combinations": 8,
+      "delta": -0.0076
+    },
+    {
+      "id": "B015",
+      "category": "随行杯",
+      "source_sha256": "0e540ead85cf13b37002273de59409b72311b274c38da06b62a3676f029c9ccd",
+      "old": {
+        "headline": "喝水有了提示",
+        "subtitle": "看见这一抹粉，顺手喝一口"
+      },
+      "new": {
+        "headline": "浅粉瓶身",
+        "subtitle": "放在深色桌面，柔和的粉更显眼"
+      },
+      "source": "浅粉瓶身",
+      "combinations": 8,
+      "delta": 0.02953
+    },
+    {
+      "id": "B016",
+      "category": "音箱",
+      "source_sha256": "41a8285117bc00e16804c715788971ecf62fe5470938a78bcad3b1816b96e29f",
+      "old": {
+        "headline": "让一桌人共享歌单",
+        "subtitle": "把喜欢的歌放出来，轮流点唱"
+      },
+      "new": {
+        "headline": "USB 一线连接",
+        "subtitle": "沿屏幕后方收线，桌面更清爽"
+      },
+      "source": "底图文字 · USB一线通",
+      "combinations": 4,
+      "delta": -0.15567
+    },
+    {
+      "id": "B017",
+      "category": "小零食",
+      "source_sha256": "20158b30272ae39de34485e2b8ce9a53c42f553973778d9b005930d41b0970a6",
+      "old": {
+        "headline": "配牛奶还是咖啡？",
+        "subtitle": "给明早的早餐找个伴"
+      },
+      "new": {
+        "headline": "早餐换个紫米口味",
+        "subtitle": "一口面包，一口热牛奶"
+      },
+      "source": "底图文字 · 紫米面包",
+      "combinations": 4,
+      "delta": -0.0107
+    },
+    {
+      "id": "B018",
+      "category": "香水",
+      "source_sha256": "291f5e6ec0783b6dbcbd9c2aa10f032a03b550c6907b5f1d274b59206d235218",
+      "old": {
+        "headline": "穿搭的最后一道香",
+        "subtitle": "扣好衬衫，出门前再添一缕香气"
+      },
+      "new": {
+        "headline": "莓紫渐变",
+        "subtitle": "迎光看，浓紫从瓶肩淡到瓶底"
+      },
+      "source": "莓紫渐变瓶身",
+      "combinations": 8,
+      "delta": -0.0927
+    },
+    {
+      "id": "B019",
+      "category": "充电器",
+      "source_sha256": "bd314cfd4617f502c4250a2dca72da9cc74fa29d8637f4eb58999b7640c6afb3",
+      "old": {
+        "headline": "睡前留个充电位",
+        "subtitle": "床头接上电，闹钟就放在手边"
+      },
+      "new": {
+        "headline": "浅粉外壳",
+        "subtitle": "和白色充电头放在一起，颜色好分辨"
+      },
+      "source": "浅粉外壳",
+      "combinations": 8,
+      "delta": 0.03447
+    },
+    {
+      "id": "B020",
+      "category": "手提包",
+      "source_sha256": "57a2e70b032334ae106695c145cba8439cc817a1d646c17b55cf1c9b3bbd5cf5",
+      "old": {
+        "headline": "空出手来挑花",
+        "subtitle": "提带往肩上一搭，双手各有打算"
+      },
+      "new": {
+        "headline": "上肩后的长度",
+        "subtitle": "从肩头到包底，对照穿搭比例"
+      },
+      "source": "上肩效果",
+      "combinations": 8,
+      "delta": -0.0147
+    },
+    {
+      "id": "B021",
+      "category": "运动裤",
+      "source_sha256": "2d2f85ff6e33b69dd4d12f59cb579c1c026d462268d821a30554716a53c4e246",
+      "old": {
+        "headline": "裤脚留给鞋出场",
+        "subtitle": "搭双亮鞋，给下半身添点跳色"
+      },
+      "new": {
+        "headline": "宽松裤腿",
+        "subtitle": "上衣收短，裤脚自然垂到鞋面"
+      },
+      "source": "宽松裤型",
+      "combinations": 8,
+      "delta": 0.07387
+    },
+    {
+      "id": "B022",
+      "category": "入耳式耳机",
+      "source_sha256": "940ea6a4e98507ff4c0999664406776e822406e2990ff0b763d52d024fd00afa",
+      "old": {
+        "headline": "把书听进通勤里",
+        "subtitle": "双手忙着提东西，耳朵接着读"
+      },
+      "new": null,
+      "source": null,
+      "combinations": 8,
+      "delta": -0.13273
+    },
+    {
+      "id": "B023",
+      "category": "手机壳",
+      "source_sha256": "a0db639fb8aedd8b426ec8ee9991df96b6ef53e0546f4c660b87a2e15e0d8ac2",
+      "old": {
+        "headline": "不换衣也换风格",
+        "subtitle": "今天的配饰，拿在手上"
+      },
+      "new": null,
+      "source": null,
+      "combinations": 8,
+      "delta": 0.07737
+    },
+    {
+      "id": "B024",
+      "category": "运动鞋",
+      "source_sha256": "1c80aaae9ba7e98d8274402e8a662e3c05b5b75455b892fe3309347a2485493f",
+      "old": {
+        "headline": "长裤也能搭出层次",
+        "subtitle": "让浅底从深裤脚下露出来"
+      },
+      "new": {
+        "headline": "浅底勾边",
+        "subtitle": "配深色裤脚，鞋底的线条更鲜明"
+      },
+      "source": "浅色鞋底",
+      "combinations": 8,
+      "delta": 0.03007
+    },
+    {
+      "id": "B025",
+      "category": "背包",
+      "source_sha256": "ffba20beae63b6afd53620525ec3d25af85a2f721885a42249b8849325ee61c6",
+      "old": {
+        "headline": "白衫搭出户外感",
+        "subtitle": "把背后的层次交给带子"
+      },
+      "new": {
+        "headline": "深色包面",
+        "subtitle": "配一件浅衬衫，肩背轮廓更分明"
+      },
+      "source": "深色包面",
+      "combinations": 6,
+      "delta": -0.0368
+    },
+    {
+      "id": "B026",
+      "category": "游戏耳机",
+      "source_sha256": "777c4cfdee38c9fc9533a041888b59c78904da884c162f7fef1b748851af915b",
+      "old": {
+        "headline": "隔着屏幕也能并肩",
+        "subtitle": "戴上它，听队友报出下一个位置"
+      },
+      "new": {
+        "headline": "深色里露出一抹蓝",
+        "subtitle": "让蓝色点缀呼应桌面配色"
+      },
+      "source": "深色配蓝",
+      "combinations": 8,
+      "delta": -0.00973
+    },
+    {
+      "id": "B027",
+      "category": "手表",
+      "source_sha256": "34ec08066bdb034a1ddbcd7736efe0d50b23eebcb86fd22fd23700824d348d31",
+      "old": {
+        "headline": "给衬衫配一笔圆",
+        "subtitle": "抬起手，圆形表面从袖口露出来"
+      },
+      "new": {
+        "headline": "来电，手腕上接",
+        "subtitle": "支持蓝牙通话，手机留在包里"
+      },
+      "source": "底图文字 · 蓝牙通话",
+      "combinations": 4,
+      "delta": 0.0115
+    },
+    {
+      "id": "B028",
+      "category": "头戴式耳机",
+      "source_sha256": "abdf7e4a606959f3173cf7dc04da07483545be2bb505e12f17f1106a45432459",
+      "old": {
+        "headline": "穿素一点也出彩",
+        "subtitle": "把搭配的亮点留给双耳"
+      },
+      "new": {
+        "headline": "撞色落在耳罩上",
+        "subtitle": "一身素色，也有鲜明的侧面轮廓"
+      },
+      "source": "撞色耳罩",
+      "combinations": 8,
+      "delta": 0.0121
+    },
+    {
+      "id": "B029",
+      "category": "键盘",
+      "source_sha256": "671ddb2d46772cf373a8a336b6926ef76c04fd43755db7d960029a4b5337daa8",
+      "old": null,
+      "new": null,
+      "source": null,
+      "combinations": 0,
+      "delta": 0.0
+    },
+    {
+      "id": "B030",
+      "category": "鼠标",
+      "source_sha256": "c4b133bba3371d8e2764d82db48a08682201512847be329861026ee3573802bd",
+      "old": {
+        "headline": "一拖，排好顺序",
+        "subtitle": "把最要紧的事放到前面"
+      },
+      "new": {
+        "headline": "黑色鼠身",
+        "subtitle": "和深色键盘并排，桌面配色更统一"
+      },
+      "source": "黑色鼠身",
+      "combinations": 8,
+      "delta": -0.1434
+    },
+    {
+      "id": "B031",
+      "category": "充电宝",
+      "source_sha256": "b943ee52ae08bd9dda1711da9f1b553d79c141e8ac61c5cc4e0bfc396396b72f",
+      "old": {
+        "headline": "少带一根线",
+        "subtitle": "自带充电线，出门少操心"
+      },
+      "new": {
+        "headline": "少带一根线",
+        "subtitle": "自带充电线，出门少操心"
+      },
+      "source": "底图文字 · 自带线",
+      "combinations": 4,
+      "delta": 0.0
+    },
+    {
+      "id": "B032",
+      "category": "水瓶",
+      "source_sha256": "5755d596016d34a7ac6461afb83f1bfe2d7a3469c82b16eaab5bf77e7d05ac2a",
+      "old": {
+        "headline": "把茶歇带在身边",
+        "subtitle": "赶路的间隙，也能停下来喝一口"
+      },
+      "new": null,
+      "source": null,
+      "combinations": 8,
+      "delta": 0.01333
+    },
+    {
+      "id": "B033",
+      "category": "护肤品",
+      "source_sha256": "2a110e810cfc0627d8863f51ad521ce83529a8cc8e3460dc45c87dd20ba6ae4c",
+      "old": {
+        "headline": "把护肤变成睡前习惯",
+        "subtitle": "放在镜前，洗完脸就能想起来"
+      },
+      "new": {
+        "headline": "浅粉包装",
+        "subtitle": "一抹低饱和的粉，衬白色台面"
+      },
+      "source": "浅粉包装",
+      "combinations": 8,
+      "delta": 0.1036
+    },
+    {
+      "id": "B034",
+      "category": "唇妆",
+      "source_sha256": "ec28bfde8049228fb2909357ac003f841ca10bba82c4a8e1ba46ecb0c816c6a1",
+      "old": {
+        "headline": "白衬衫换个表情",
+        "subtitle": "唇间换一笔，晚上就去约会"
+      },
+      "new": {
+        "headline": "唇色入礼盒",
+        "subtitle": "把挑给她的颜色，留到开盒时揭晓"
+      },
+      "source": "礼盒外观",
+      "combinations": 8,
+      "delta": -0.01257
+    },
+    {
+      "id": "B035",
+      "category": "彩妆",
+      "source_sha256": "5f8c5780a3cbcdbb147eec488da204408f0a6d1dd20206e75b5737037b1bf927",
+      "old": {
+        "headline": "一身衣服两种心情",
+        "subtitle": "换个妆容，让通勤装也能赴约"
+      },
+      "new": {
+        "headline": "长柄刷头",
+        "subtitle": "手握靠后一点，镜中也能看见刷尖"
+      },
+      "source": "长柄刷头",
+      "combinations": 8,
+      "delta": 0.1041
+    },
+    {
+      "id": "B036",
+      "category": "随行杯",
+      "source_sha256": "317eeaf7e64296bbaf1a7fd1341e0aae15fe40e378edd48dbec91327110b4326",
+      "old": null,
+      "new": null,
+      "source": null,
+      "combinations": 0,
+      "delta": 0.0
+    },
+    {
+      "id": "B037",
+      "category": "音箱",
+      "source_sha256": "77922dca3c2b35c2987716278d01c7af7c729242b81c76f1d547b6457fa71ea6",
+      "old": {
+        "headline": "换个地方聚一聚",
+        "subtitle": "把圆圆的它放在餐桌中间"
+      },
+      "new": {
+        "headline": "圆形箱体",
+        "subtitle": "放在方正的书架上，添一条柔和的弧"
+      },
+      "source": "圆形箱体",
+      "combinations": 8,
+      "delta": -0.03287
+    },
+    {
+      "id": "B038",
+      "category": "小零食",
+      "source_sha256": "65cd64a6894cb260ea63460e2534ce5ea4b0cdb850128d727efa3a9c41dfea5d",
+      "old": {
+        "headline": "看剧多一个盼头",
+        "subtitle": "等下一集，顺手分一圈"
+      },
+      "new": {
+        "headline": "爱吃哪一味？",
+        "subtitle": "多种口味可选，给每个人挑一份"
+      },
+      "source": "底图文字 · 多种口味可选",
+      "combinations": 4,
+      "delta": 0.0366
+    },
+    {
+      "id": "B039",
+      "category": "香水",
+      "source_sha256": "ceb66b920dd70603377fb902b5c33ed9843ea06ea091908f1062ddfecd7d9966",
+      "old": {
+        "headline": "穿搭的最后一道香",
+        "subtitle": "扣好衬衫，出门前再添一缕香气"
+      },
+      "new": {
+        "headline": "瓶颈上的蝴蝶结",
+        "subtitle": "连同瓶身一起，送出一份心意"
+      },
+      "source": "蝴蝶结",
+      "combinations": 8,
+      "delta": -0.02793
+    },
+    {
+      "id": "B040",
+      "category": "充电器",
+      "source_sha256": "6f14d18b3caf5112d50b63eaa570663edcc8c2ff4071836bb9aab7ca5e3accca",
+      "old": null,
+      "new": null,
+      "source": null,
+      "combinations": 0,
+      "delta": 0.0
+    },
+    {
+      "id": "B041",
+      "category": "手提包",
+      "source_sha256": "88761e37c75414dd072ecd6f463b6ffcdd3495299fc560e665cd76372be04922",
+      "old": {
+        "headline": "给素衣添一笔",
+        "subtitle": "手边的配色，和鞋子遥相呼应"
+      },
+      "new": null,
+      "source": null,
+      "combinations": 8,
+      "delta": -0.09603
+    },
+    {
+      "id": "B042",
+      "category": "运动裤",
+      "source_sha256": "5e8a377966e4929b82306a05ad3af74de78964b187bd1af5db7e1dfd469cc3c3",
+      "old": {
+        "headline": "训练结束直接出街",
+        "subtitle": "换件上衣，接着去赴周末的约"
+      },
+      "new": null,
+      "source": null,
+      "combinations": 8,
+      "delta": -0.12343
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "receipt_sha256": "1c08d2894efbef61a1947a731013daf563549191d1d74125cfdfcace97cea219",
+  "suite": "f75dbe05f7e4067ae4744cee4335869639b3b038bd52bb759a4167b3ac8d9589",
+  "git": "1f8c979b0bb6f66a10b2450cd3058ce6658db274",
+  "models_sha256": "da01ddcf1679430ed33d150e922e7d025dd182dc738f1e70ddd2cd85c92528d4",
+  "gallery": {
+    "visual-library.sqlite3": "152d7721b820775b0edb704ee512da68a403800768389419a15c680e779b5c82",
+    "semantic-v1.npz": "d563c1ebb4138faaab54e67d27779b0502d7ee89a17428a1297420c49c44e266",
+    "design-ocr-v1.json": "1309ab112cd7827813e7b580745e9632c4c1c751134c4527481bc9b8461f4656"
+  },
+  "pricing_sha256": "7196816185edbf87eeca0a0b55b24202f482612c82e944e236222b6087de8128",
+  "measures": {
+    "subject": 1.0,
+    "design": 1.0,
+    "consistency": 0.8516845,
+    "aesthetic": 4.174733333333333,
+    "render": 69.0158,
+    "elapsed": 79.1849
+  },
+  "notes": "海报采用了模型空景，主体仍保留原图网罩和品牌字样。卖点图和细节图都使用正面视角，局部放大较小。文案偏泛，不能据此判断实际音效。",
+  "tokens": 5996,
+  "calls": [
+    {
+      "operation": "reference",
+      "elapsed_ms": 4756,
+      "error": "",
+      "http_status": null,
+      "input_tokens": 1667,
+      "output_tokens": 180,
+      "cached_tokens": 0,
+      "total_tokens": 1847,
+      "images": 0,
+      "cost_cny": "0",
+      "rate": "request"
+    },
+    {
+      "operation": "chat",
+      "elapsed_ms": 1502,
+      "error": "",
+      "http_status": null,
+      "input_tokens": 664,
+      "output_tokens": 245,
+      "cached_tokens": 0,
+      "total_tokens": 909,
+      "images": 0,
+      "cost_cny": "0.0016440",
+      "rate": "offpeak"
+    },
+    {
+      "operation": "image",
+      "elapsed_ms": 56364,
+      "error": "",
+      "http_status": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_tokens": null,
+      "total_tokens": null,
+      "images": 1,
+      "cost_cny": "0.10",
+      "rate": "request"
+    },
+    {
+      "operation": "screen",
+      "elapsed_ms": 1039,
+      "error": "",
+      "http_status": null,
+      "input_tokens": 1126,
+      "output_tokens": 6,
+      "cached_tokens": 0,
+      "total_tokens": 1132,
+      "images": 0,
+      "cost_cny": "0",
+      "rate": "request"
+    },
+    {
+      "operation": "review",
+      "elapsed_ms": 1986,
+      "error": "",
+      "http_status": null,
+      "input_tokens": 2081,
+      "output_tokens": 27,
+      "cached_tokens": 0,
+      "total_tokens": 2108,
+      "images": 0,
+      "cost_cny": "0",
+      "rate": "request"
+    }
+  ],
+  "case": {
+    "id": "P056",
+    "key": "jd:100122174267",
+    "category": "音箱",
+    "sha256": "f1b3a677ebca36124c79e399e41306ca6269eb11e59611c70ebe1d6af96e9cf3"
+  },
+  "ok": true,
+  "started": "2026-12-26T04:24:29.812293+00:00",
+  "models": [
+    "deepseek-flash",
+    "glm-4.6v-flash",
+    "glm-image"
+  ],
+  "steps": {
+    "inspect_product": 1.5032,
+    "search_subjects": 0.205,
+    "search_designs": 0.0128,
+    "analyze_references": 6.9414,
+    "direction": 1.504,
+    "create_product_set": 69.0158
+  },
+  "identified": "音箱",
+  "direction": "create",
+  "elapsed": 79.1849,
+  "shots": {
+    "scene": {
+      "cosine": 0.827207,
+      "ad": 4.2957,
+      "sha256": "b8b86d82278ad3c719ddb9cd9109136daeadbe517df1908047451f7344095489"
+    },
+    "white": {
+      "cosine": 0.965633,
+      "ad": null,
+      "sha256": "6b865a9cef2c85ee062a40c4f49d51bfbe047b1dd80c6e25b5262a2897bf2c5d"
+    },
+    "feature": {
+      "cosine": 0.812276,
+      "ad": 4.1378,
+      "sha256": "78424123f588a7b222d2379bb5fa57b771efb5e21353e0572614b8cb84749b3e"
+    },
+    "detail": {
+      "cosine": 0.801622,
+      "ad": 4.0907,
+      "sha256": "9f9dd08ad5bf42514fda459ac7dd02c17ef184d2b5ceadc5e9a4350c66ab7665"
+    }
+  },
+  "background": "已复核模型空景 · 原图实物合成",
+  "usage": "photo",
+  "review": "passed",
+  "art": "vision",
+  "checks": {
+    "scene": {
+      "accepted": true,
+      "reasons": [],
+      "expected": "实物",
+      "observed": "空景",
+      "watermark_enabled": false,
+      "mark_region": "none",
+      "response_sha256": "d73552df76ac65db5899b4ab1ac3b130eea30d5085a9eb2d90e27361e586e6ab"
+    }
+  },
+  "commercial": {
+    "white_occupancy": 0.31712,
+    "white_extent": 0.93359,
+    "border_clean": 1.0,
+    "center_offset": 0.00391,
+    "minimum_difference": 0.23015,
+    "flags": [],
+    "layout_flags": []
+  },
+  "counts": {
+    "chat": 1,
+    "reference": 3,
+    "image": 1
+  },
+  "cost": "0.1016440",
+  "plate_sha256": "1201940ae4d400148b1eaac1022c9100b30f944a8344caa7a12b07d4c29e8048"
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>墨片 · 同图对照实验 P09 / P10</title>
+<style>
+:root{--bg:#f5f3ee;--paper:#fffefa;--ink:#1f2b2a;--muted:#586764;--stroke:#d8dcd6;--a:#853c3e;--b:#08635b;--tint:#e0eeea}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94vw);margin:auto;padding:28px 0 68px}
+header,.line,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.line{justify-content:space-between}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.03em;line-height:1.3;margin:13px 0 8px}
+h2{font-size:22px;margin:18px 0 12px}h3{font-size:17px}
+label,small,.muted,figcaption{font-size:14px;color:var(--muted)}
+nav{margin:24px 0 26px;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);padding:12px 0}
+button,select,input{font:inherit;color:var(--ink);max-width:100%}
+button,select{cursor:pointer;background:var(--paper);border:1px solid var(--stroke);border-radius:10px;padding:8px 13px}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--b)}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+img{display:block;max-width:100%;border-radius:12px}
+#upload{width:68px;height:78px;object-fit:contain;background:var(--paper)}
+.eyebrow{font-size:12px;letter-spacing:.11em;color:var(--b);font-weight:700}
+.panel,.shot{padding:20px;background:var(--paper);border:1px solid var(--stroke);border-radius:18px;min-width:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.shot img{width:100%;aspect-ratio:1;object-fit:contain}
+.shot .line{margin:0 0 12px}
+figcaption{margin-top:12px;min-height:54px}figcaption strong{display:block;color:var(--ink);font-size:18px}
+#livePics .shot img{cursor:zoom-in}
+.side{color:var(--a);font-weight:700}.shot:nth-child(2) .side{color:var(--b)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{padding:10px 7px;text-align:left;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid var(--stroke)}
+th{color:var(--muted);font-size:13px}td:last-child{color:var(--b)}td:first-child,th:first-child{width:30%}
+.stat{font-weight:600;margin:10px 0 4px}
+.hint{padding:14px 16px;background:var(--tint);color:#194a42;margin:16px 0;border-radius:12px}
+.refs{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:9px}
+.refs img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600}
+#pick{min-width:172px}
+.track{display:flex;height:6px;overflow:hidden;border-radius:8px;background:#e9e8e3;max-width:200px;margin:4px 0}
+.track span{background:var(--a)}td:last-child span{background:var(--b)}
+[hidden]{display:none!important}dialog{width:min(94vw,1100px);border:0;border-radius:12px;background:var(--paper);padding:12px}
+dialog::backdrop{background:#15221fba}
+dialog img{width:100%;max-height:78vh;object-fit:contain;margin:10px 0}
+a{color:var(--b)}.navitem{background:none;border-color:transparent;font-weight:550}
+@media(max-width:680px){main{width:92vw;padding-top:18px}.pair{grid-template-columns:1fr}.panel,.shot{padding:12px}button,select{padding:8px;font-size:14px}
+th,td{padding:8px 4px;font-size:13px}#upload{display:none}h2{font-size:20px}}
+</style>
+<main>
+<header><b class="eyebrow">墨片 AGENT　/　DESIGN LAB　 09 → 10</b><small>同一底图 · 两版交付</small></header>
+<h1>口红实测与 142 款回归</h1>
+<p class="muted">商品原片核对、营销文案与多模态分镜</p>
+<nav aria-label="报告章节">
+<button class="navitem" data-page="live" aria-pressed="true">口红实测</button>
+<button class="navitem" data-page="bench" aria-pressed="false">离线回归</button>
+<button class="navitem" data-page="gallery" aria-pressed="false">逐款对照</button>
+<button class="navitem" data-page="stress" aria-pressed="false">原图与分镜测试</button>
+</nav>
+<section id="live">
+<div class="line"><div><h3>DeepSeek Flash　×　GLM-Image　·　自动检索</h3>
+<p id="brief"></p><small>视觉分析用 GLM-4.6V-Flash。两轮均以同一份 167 × 205 像素底图启动。</small></div><img id="upload" alt="口红原始上传图"></div>
+<div id="liveRoles" class="tools" style="margin-top:16px"></div>
+<div id="livePics" class="pair" aria-live="polite"></div>
+<div class="hint" id="clarity"></div>
+<h2>从取证到交付</h2>
+<div class="panel" id="liveTable"></div>
+<div class="pair" id="references"></div>
+<h2>同一流程的实际耗时</h2>
+<div class="panel" id="timing"></div>
+<p class="muted">以主 Agent 开始执行到收到成品为止。各工具用时包含内部等待，模型调用可能并行。网络、限流和排队波动都会影响单次结果。费用为可定价调用的估算，未计价记录单列。</p>
+</section>
+<section id="bench" hidden>
+<div class="tools" id="sets"><button data-set="P" aria-pressed="true">常规集 · 100 款</button><button data-set="B" aria-pressed="false">盲测集 · 42 款</button></div>
+<div class="hint" id="changed"></div>
+<div id="metrics" class="panel"></div>
+<h2>识别偏差与文案复用</h2><div id="mistakes" class="panel"></div>
+<details open><summary>评测口径</summary>
+<p>两版均在同一冻结图库上执行本地识别、主体检索、设计检索、参考分析和四图合成。固定 Top 5 分母，空位按未命中计。剔除自身和重复图，盲测额外排除整组测试商品及近重复。两组都已用于历史回归，未引入全新盲样。</p>
+<p>标题按组汇总所有实际印出的主海报、卖点图和细节图标题，去标点和空白后比较。重复率为超出首次的出现次数除以标题总数。改字率与去重率无法衡量消费者喜好。审美分沿用本地广告评分器，白底图不计分。主体一致性是四张图和底图之间的视觉向量余弦均值。</p>
+<p>每版每款只生成一次。后台负载存在差异，耗时仅供定位问题。离线回归不请求在线模型，不包含商业转化率或人工打分。实测和故障回放分开统计。</p></details>
+</section>
+<section id="gallery" hidden>
+<div class="tools"><label>样本集 <select id="setSelect"><option value="P">100 款常规集</option><option value="B">42 款盲测集</option></select></label>
+<label>商品 <select id="pick"></select></label><button id="previous">上一款</button><button id="next">下一款</button></div>
+<div class="tools" id="moreRoles" style="margin:16px 0"></div>
+<p id="difference" class="muted"></p><div id="offlinePics" class="pair" aria-live="polite"></div>
+<div class="panel" id="oneTable" style="margin-top:16px"></div>
+</section>
+<section id="stress" hidden>
+<h2>高清原图核对</h2><div class="panel" id="original"></div>
+<p class="muted">从同一批 142 款原片分别制作半宽、半高的预览，再与对应原片、同品类其他商品和双三次插值放大图比较。此项独立运行，正式回归未获得额外高清图。未覆盖所有压缩、裁切、修图或伪造手段。平台商品图只作参考。</p>
+<h2>分镜协议容错</h2><div id="replay" class="panel"></div>
+<p class="muted">每行是人工构造的一条协议输入。统计位置、叙事焦点和布局方向与预期相符的镜头数，满分三镜。异常用例刻意集中在格式变化上，不能据此推算线上成功率。</p>
+</section>
+<dialog id="zoom"><div class="line"><b id="caption"></b><button id="close">关闭</button></div><img alt="成品大图" id="big"><a id="download">保存原尺寸图片</a></dialog>
+</main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id);
+const labels={scene:'场景海报',white:'白底主图',feature:'卖点展示',detail:'细节特写'};
+const arms=['P9','P10'];
+const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const pct=v=>(v*100).toFixed(2)+'%';
+const seconds=v=>v==null?'—':v.toFixed(2)+' 秒';
+const table=(rows,cols=['指标','P9','P10'])=>'<table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,a,b,bar])=>'<tr><td>'+esc(k)+'</td>'+[a,b].map(x=>'<td>'+esc(x)+(bar?'<div class="track"><span style="width:'+Math.max(0,Math.min(100,parseFloat(x)))+'%"></span></div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function mark(items,cur){items.forEach(x=>x.setAttribute('aria-pressed',String(x===cur)))}
+const pages=[...document.querySelectorAll('nav button')];
+pages.forEach(p=>p.onclick=()=>{mark(pages,p);pages.forEach(b=>$(b.dataset.page).hidden=b!==p)});
+function display(node,data,role,live){
+ $(node).innerHTML=data.map((o,i)=>{
+ let t=o.copy[role];
+ return '<figure class="shot"><div class="line"><span class="side">'+arms[i]+'</span><small>'+esc(live?seconds(o.elapsed):'识别为 '+o.identified)+'</small></div><img src="'+o.images[role]+'" alt="'+arms[i]+labels[role]+'"><figcaption><strong>'+esc(t?.headline||(role==='white'?'保留商品原貌':'未添加标题'))+'</strong>'+esc(t?.subtitle||'')+'</figcaption></figure>'}).join('');
+ if(live)$(node).querySelectorAll('img').forEach((img,i)=>{
+   function open(){ $('big').src=img.src;$('caption').textContent=img.alt+' · 1600 × 1600';$('download').href=img.src;$('download').download=arms[i]+'-'+role+'.jpg';$('zoom').showModal()}
+   img.tabIndex=0;img.setAttribute('role','button');img.onclick=open;img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+}
+$('close').onclick=()=>$('zoom').close();
+function roles(id,select){
+ const items=Object.keys(labels).map(k=>{const b=document.createElement('button');b.textContent=labels[k];b.onclick=()=>{mark(items,b);select(k)};$(id).append(b);return b});
+ return k=>items[Object.keys(labels).indexOf(k)].click()
+}
+$('brief').textContent='「'+D.prompt+'」';$('upload').src=D.photo;
+roles('liveRoles',k=>display('livePics',D.models,k,true))('feature');
+$('clarity').textContent=(D.whiteEqual?'两版白底图解码后逐像素一致。':'两版白底成图存在差异。')+'本次没有用户提供的高清原片。超分放大无法证明恢复了缺失的真实细节。';
+const M=D.models, row=(name,fn)=>[name,...M.map(fn)];
+const origin={vision:'视觉模型',reviewed:'模型复核',local:'本地',fallback:'本地回退'};
+$('liveTable').innerHTML=table([
+row('识别',x=>x.category+' · '+x.votes.length+' 路一致'),
+row('主体处理',x=>x.enhance||'原始分辨率'),
+row('检索参考',x=>x.references+' 张'),
+row('参考版式',x=>origin[x.layout]||x.layout),
+row('套图分镜',x=>x.story==='vision'?'视觉模型 '+(3-x.fill.length)+' 镜 · 本地补齐 '+x.fill.length+' 镜':'本地策划 3 镜'),
+row('实拍证据',x=>x.facts.join(' · ')),
+row('创作与筛选',x=>x.process?x.process.returned+' 稿 · '+x.process.passed+' 稿过事实校验':'无模型稿'),
+row('卖点图采用',x=>x.choice||'未选择新稿'),
+row('评审',x=>x.reviewer),row('背景',x=>x.background),row('成品复核',x=>x.review),
+row('实物来源通过',x=>Object.values(x.checks).filter(Boolean).length+' / 4')
+]);
+$('references').innerHTML=M.map((m,i)=>'<div class="panel"><h3>'+arms[i]+' 参考图</h3><div class="refs">'+m.refs.map((s,n)=>'<img alt="参考图 '+(n+1)+'" src="'+s+'">').join('')+'</div></div>').join('');
+$('timing').innerHTML=table([
+...Array.from(new Set(M.flatMap(m=>m.steps.map(s=>s[0])))).map(k=>row(k,m=>seconds(m.steps.filter(s=>s[0]===k).reduce((v,t)=>v+t[1],0)))),
+row('总耗时',x=>seconds(x.elapsed)),row('HTTP 429',x=>x.busy+' 次'),
+row('外部请求',x=>'对话 '+x.calls.chat+' · 视觉 '+x.calls.reference+' · 生图 '+x.calls.image),
+row('可计价部分',x=>'¥'+x.cost.toFixed(6)+' · '+x.unpriced+' 条未定价')]);
+function bench(t){
+ const group=D.stats[t], pair=(name,fn,bar=false)=>[name,...group.map(fn),bar];
+ $('changed').textContent=group[1].n+' 款商品中有 '+D.changed[t]+' 款的成品文案发生变化。每款均保留两版四张图片，可在逐款对照中查看。';
+ $('metrics').innerHTML=table([pair('完整交付',s=>s.success+' / '+s.n),pair('四图来源核验',s=>s.verified+' / '+s.n),
+ pair('品类准确率',s=>pct(s.identified),true),pair('主体库 P@5',s=>pct(s.subject),true),pair('设计库 P@5',s=>pct(s.design),true),
+ pair('不同标题 / 总标题',s=>s.distinct+' / '+s.titles),pair('标题重复率',s=>pct(s.repeat_rate),true),
+ pair('含卖点文案',s=>s.feature_count+' 款'),pair('商品一致性',s=>s.consistency.toFixed(4)),
+ pair('审美均分',s=>s.aesthetic.toFixed(4)+' / 5'),pair('任务耗时中位数',s=>seconds(s.elapsed_p50)),pair('任务耗时 P95',s=>seconds(s.elapsed_p95))]);
+ $('mistakes').innerHTML=table([['错分样本',...[0,1].map(i=>D.rows.filter(x=>x.id[0]===t&&x.cat!==x.sides[i].identified).map(x=>x.id+' '+x.cat+' → '+x.sides[i].identified).join('，')||'无')],pair('常出现的标题',s=>s.common.slice(0,3).map(([k,n])=>k+' × '+n).join('，'))])
+}
+const sets=[...$('sets').children];sets.forEach(b=>b.onclick=()=>{mark(sets,b);bench(b.dataset.set)});bench('P');
+let selected,items;
+const showRole=roles('moreRoles',k=>display('offlinePics',selected.sides,k,false));
+function update(){
+ selected=items[$('pick').selectedIndex];
+ $('difference').textContent=selected.id+' · '+(selected.changed.length?'文案变化见'+selected.changed.map(k=>labels[k]).join('、'):'两版文案一致');
+ showRole(selected.changed[0]||'scene');
+ $('oneTable').innerHTML=table([['本品线索',...selected.sides.map(s=>s.facts.join('、')||'无已确认卖点')],...['subject','design','aesthetic','consistency','elapsed'].map((k,i)=>[['主体库 P@5','设计库 P@5','审美均分','商品一致性','总耗时'][i],...selected.sides.map(s=>i<2?pct(s.values[k]):i===4?seconds(s.values[k]):s.values[k].toFixed(4))])])
+}
+function fill(){
+ items=D.rows.filter(x=>x.id[0]===$('setSelect').value);
+ $('pick').replaceChildren(...items.map(r=>new Option(r.id+' · '+r.cat+(r.changed.length?' · 有改字':''),r.id)));
+ $('pick').selectedIndex=Math.max(0,items.findIndex(r=>r.changed.length));update()
+}
+$('setSelect').onchange=fill;$('pick').onchange=update;fill();
+for(const [id,dir] of [['previous',-1],['next',1]])$(id).onclick=()=>{$('pick').selectedIndex=($('pick').selectedIndex+dir+items.length)%items.length;update()};
+const tests=Object.values(D.checks.origin),count=k=>tests.filter(x=>x[k]).length;
+$('original').innerHTML=table([['同照原片',tests.length,count('same')],['同类错图',tests.length,count('wrong')],['普通插值图',tests.length,count('upscaled')]],['输入类型','测试数','接受数']);
+const replay=[D.checks.before,D.checks.after];
+$('replay').innerHTML=table([['三镜全部保留',...replay.map(p=>Object.values(p.normal).filter(v=>v.length===3).length+' / '+Object.keys(p.normal).length)],['危险或无效镜头拦截',...replay.map(p=>Object.values(p.blocked).filter(Boolean).length+' / '+Object.keys(p.blocked).length)],...Object.keys(replay[0].normal).map(n=>[n,...replay.map(p=>p.normal[n].length+' 镜')])]);
+</script>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>墨片 · 营销文案回归</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5f2;
+        color: #142f2b;
+        font:
+          16px/1.5 -apple-system,
+          "PingFang SC",
+          sans-serif;
+      }
+      main {
+        max-width: 1420px;
+        margin: auto;
+        padding: 32px 42px;
+      }
+      header,
+      nav,
+      .split {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header {
+        border-bottom: 1px solid #bdccc6;
+        padding-bottom: 18px;
+      }
+      h1 {
+        font-size: 34px;
+        margin: 6px 0 4px;
+        letter-spacing: -0.5px;
+      }
+      p {
+        margin: 5px 0 9px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .eyebrow {
+        font-weight: 650;
+        letter-spacing: 2px;
+        font-size: 13px;
+        color: #147562;
+      }
+      .link {
+        background: #143e35;
+        color: white;
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-weight: 600;
+      }
+      nav {
+        margin: 18px 0;
+      }
+      small,
+      .muted {
+        font-size: 14px;
+        color: #536962;
+      }
+      button {
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+        background: none;
+        min-height: 40px;
+        color: #254c41;
+        padding: 7px 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+      }
+      button:hover {
+        border-color: #39866a;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: #146852;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      article {
+        background: white;
+        border: 1px solid #dae0d9;
+        border-radius: 16px;
+        padding: 15px 18px;
+      }
+      article a {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+      }
+      article:hover {
+        border-color: #62aa8a;
+      }
+      article b {
+        font-size: 19px;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        border-radius: 9px;
+        display: block;
+        aspect-ratio: 1;
+        object-fit: contain;
+      }
+      figcaption {
+        font-size: 14px;
+        line-height: 1.55;
+        margin: 6px 0;
+        color: #63756f;
+      }
+      figure:last-child figcaption,
+      .green {
+        color: #077051;
+      }
+      strong {
+        display: block;
+        font-size: 18px;
+        line-height: 1.4;
+        font-weight: 650;
+        margin-top: 9px;
+      }
+      section {
+        background: white;
+        border-radius: 15px;
+        padding: 22px;
+        margin: 20px 0;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #e0e6de;
+      }
+      th {
+        font-size: 14px;
+        color: #596f68;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 18px 0 14px;
+      }
+      .metrics div {
+        padding: 9px 12px;
+        border-left: 3px solid #7ca897;
+      }
+      .metrics b {
+        display: block;
+        font-size: 23px;
+        letter-spacing: 0.2px;
+        font-variant-numeric: tabular-nums;
+      }
+      #live {
+        overflow: auto;
+      }
+      #live table {
+        min-width: 700px;
+      }
+      footer {
+        color: #546b63;
+        margin: 18px 0;
+      }
+      @media (max-width: 910px) {
+        main {
+          padding: 22px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+        .metrics b {
+          font-size: 18px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+      }
+      @media (max-width: 520px) {
+        main {
+          padding: 12px;
+        }
+        .metrics div {
+          padding: 4px 7px;
+        }
+        .metrics b {
+          font-size: 15px;
+        }
+        .metrics small,
+        small,
+        figcaption {
+          font-size: 12px;
+        }
+        strong,
+        article b {
+          font-size: 15px;
+        }
+        article,
+        section {
+          padding: 12px;
+        }
+        article a {
+          gap: 9px;
+        }
+        figure small {
+          display: block;
+        }
+        nav {
+          gap: 5px;
+        }
+        button {
+          padding: 6px 9px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">墨片　 /　商品文案评测　　 P5　→　P6</div>
+          <h1>买家选购时，这句话能帮上忙吗？</h1>
+          <span class="muted"
+            >同一批 42 款商品 · 相同底图与需求 · 离线生成 168 张图 ·
+            未注入偏好</span
+          >
+        </div>
+        <a class="link" href="report.html">逐款核对与盲选 ↗</a>
+      </header>
+      <div class="metrics" id="metrics"></div>
+      <nav>
+        <div id="choose"></div>
+        <a href="#live" class="green">查看三款真实模型验证 ↓</a>
+      </nav>
+      <div id="grid" class="grid"></div>
+      <section>
+        <h2>公开页面与评价检索</h2>
+        <p id="feed"></p>
+        <p id="comparison"></p>
+        <small
+          >未提供测试商品
+          SKU。自动采集的同类资料只提供选购问题，不作为测试商品的性能证明。对同款的精确识别和个性化效果还需要独立验证。</small
+        >
+      </section>
+      <section id="live">
+        <h2>真实模型验证 · 另测三款文案</h2>
+        <p id="cost"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>品类</th>
+              <th>视觉卖点通过数</th>
+              <th>DeepSeek 评审</th>
+              <th>采用稿件</th>
+              <th>主标题</th>
+            </tr>
+          </thead>
+          <tbody id="examples"></tbody>
+        </table>
+        <p class="muted">
+          三款调用均使用智谱 GLM-4.6V-Flash 与 DeepSeek
+          Flash。视觉稿未入选时，评审只在通过规则的本地候选中选择。此轮没有调用生图模型，也没有将在线成绩混入离线对照。
+        </p>
+      </section>
+      <section>
+        <h2>偏好反馈 · 模拟复排</h2>
+        <p id="weights"></p>
+        <small
+          >只改变候选顺序，没有重新绘图。结果仅用于验证反馈能影响选择，不能推算真实顾客喜好或成交率。</small
+        >
+      </section>
+      <footer>
+        图下列出实际排版使用的卖点文案。点击任意一组可核对底图、文案证据和其他画面。内部审美分范围为
+        0 到 5 分。
+      </footer>
+    </main>
+    <script>
+      const data = __DATA__,
+        m = data.summary,
+        f = m.feed,
+        l = data.live,
+        w = data.feedback;
+      const el = (id) => document.getElementById(id),
+        make = (parent, tag, text) => {
+          const e = document.createElement(tag);
+          if (text != null) e.textContent = text;
+          parent.append(e);
+          return e;
+        };
+      const changed = (r) =>
+        r.new && JSON.stringify(r.old) !== JSON.stringify(r.new);
+      for (const [label, value] of [
+        ["卖点图审美均分", m.old.roles.feature + " → " + m.new.roles.feature],
+        ["宣传图均分", m.old.ad + " → " + m.new.ad],
+        [
+          "套图升 / 平 / 降",
+          m.improved +
+            " / " +
+            (42 - m.improved - m.declined) +
+            " / " +
+            m.declined,
+        ],
+        ["实物来源检查", m.new.passed + " / 168"],
+      ]) {
+        let d = make(el("metrics"), "div");
+        make(d, "small", label);
+        make(d, "b", value);
+      }
+      const groups = [
+        ["文案改写", data.rows.filter(changed)],
+        ["保留原稿", data.rows.filter((r) => r.new && !changed(r))],
+        ["不叠文字", data.rows.filter((r) => !r.new)],
+      ];
+      for (const [title, rows] of groups) {
+        let btn = make(el("choose"), "button", title + " " + rows.length);
+        btn.onclick = () => {
+          for (const b of el("choose").children)
+            b.setAttribute("aria-pressed", String(b === btn));
+          el("grid").replaceChildren();
+          for (const r of rows) {
+            const card = make(el("grid"), "article");
+            let header = make(card, "div");
+            header.className = "split";
+            make(header, "b", r.id + "　" + r.category);
+            make(
+              header,
+              "small",
+              "套图均分变化　" + (r.delta > 0 ? "+" : "") + r.delta.toFixed(4),
+            );
+            const link = make(card, "a");
+            link.href = "report.html#" + r.id + "/feature";
+            for (const side of ["old", "new"]) {
+              const fig = make(link, "figure"),
+                v = side === "new" ? "P6 · 本次" : "P5 · 上次";
+              make(fig, "figcaption", v);
+              const img = make(fig, "img");
+              img.alt = r.category + " " + v;
+              img.src =
+                (side === "new" ? "" : "../p5-evidence/") +
+                r.id +
+                "/feature.jpg";
+              make(fig, "strong", r[side]?.headline || "未叠加卖点");
+              make(fig, "small", r[side]?.subtitle || "");
+            }
+          }
+        };
+      }
+      el("choose").firstChild.click();
+      el("feed").textContent =
+        "本次同步 " +
+        f.products +
+        " 个商品页，提取 " +
+        f.specs +
+        " 份规格、" +
+        f.details +
+        " 份详情标签。" +
+        f.reviews +
+        " 条单评指纹去重后有 " +
+        f.tagged +
+        " 条关联到消费主题。测试集中 " +
+        f.auto_hits +
+        " 款召回了本次自动采集的评价。";
+      el("comparison").textContent =
+        "合并前期资料后，" +
+        m.buyer.hits +
+        " 款检索到评价，" +
+        m.buyer.applied +
+        " 款的商品证据足以参与评价辅助评审。顾虑关键词覆盖由 " +
+        m.buyer.old +
+        " 款变为 " +
+        m.buyer.new +
+        " 款。关键词也参与选稿。";
+      el("cost").textContent =
+        l.successful +
+        " / " +
+        l.calls +
+        " 次模型调用成功，共 " +
+        l.tokens +
+        " tokens。" +
+        (l.cost
+          ? "按本机价表估算 ¥" + l.cost + "，以供应商账单为准。"
+          : "未取得完整的计价信息。");
+      for (const c of l.cases) {
+        const tr = make(el("examples"), "tr");
+        for (const val of [
+          c.category,
+          c.eligible_visual,
+          c.panel,
+          c.choice,
+          c.copy?.headline || "未叠字",
+        ])
+          make(tr, "td", val);
+      }
+      el("weights").textContent =
+        "对 " +
+        w.eligible +
+        " 款存在多个合格候选的商品，分别模拟一次对首选语气的负反馈。在保持原有事实核验的情况下，" +
+        w.changed +
+        " 款更换了首选文案。";
+    </script>
+  </body>
+</html>

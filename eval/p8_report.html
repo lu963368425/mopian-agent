@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>墨片 · 商品文案实测 P7 / P8</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #f2f5f6;
+        --ink: #172d35;
+        --faint: #516770;
+        --teal: #007064;
+        --light: #e4f5ed;
+        --line: #dbe4e3;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.65 system-ui,
+          "PingFang SC",
+          sans-serif;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 48px 24px;
+      }
+      header,
+      section {
+        margin-bottom: 22px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 20px 0 6px;
+      }
+      button {
+        font: inherit;
+        color: var(--ink);
+        padding: 9px 17px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: white;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(25px, 4.2vw, 38px);
+        line-height: 1.4;
+        margin: 6px 0;
+      }
+      header > strong,
+      small {
+        color: var(--teal);
+        letter-spacing: 0.05em;
+        font-weight: 650;
+      }
+      .hint,
+      footer,
+      summary {
+        color: var(--faint);
+        font-size: 14px;
+      }
+      .flow,
+      .two,
+      .three {
+        display: grid;
+        gap: 16px;
+      }
+      .flow {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 20px;
+      }
+      .two {
+        grid-template-columns: 1fr 1fr;
+      }
+      .three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .block,
+      article {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 24px;
+        border-radius: 18px;
+      }
+      .flow div {
+        display: flex;
+        flex-direction: column;
+        background: white;
+        padding: 16px 20px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+      }
+      .flow strong {
+        font-size: 27px;
+        line-height: 1.35;
+        font-variant-numeric: tabular-nums;
+      }
+      .flow div:last-child {
+        background: var(--ink);
+        color: white;
+      }
+      .flow div:last-child small {
+        color: #a7ead9;
+      }
+      .flow span {
+        font-size: 13px;
+      }
+      #results {
+        display: grid;
+        gap: 18px;
+      }
+      .product {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+      .product img {
+        object-fit: contain;
+        width: 92px;
+        height: 92px;
+      }
+      .copy {
+        background: #f4f6f8;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      .copy:nth-child(2) {
+        background: var(--light);
+      }
+      .copy h2 {
+        line-height: 1.45;
+        letter-spacing: 0.01em;
+        margin: 5px 0;
+        font-size: clamp(20px, 3vw, 26px);
+      }
+      .three {
+        padding: 20px 0 14px;
+      }
+      .grade {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        margin-top: 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        flex: 1;
+        background: #e6edef;
+        border-radius: 3px;
+        height: 8px;
+      }
+      .fill {
+        display: block;
+        height: 100%;
+        border-radius: 3px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        margin-top: 15px;
+        padding-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-weight: 600;
+      }
+      .row {
+        display: grid;
+        gap: 6px 14px;
+        grid-template-columns: 135px 1fr 120px;
+        align-items: start;
+        border-bottom: 1px solid var(--line);
+        padding: 9px 0;
+        font-size: 14px;
+      }
+      .row span:first-child {
+        color: var(--faint);
+      }
+      .row span:last-child {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .row.pick {
+        background: var(--light);
+        font-weight: 600;
+      }
+      .block p {
+        margin-top: 9px;
+      }
+      @media (max-width: 670px) {
+        main {
+          padding: 18px 12px;
+        }
+        .flow,
+        .two,
+        .three {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .flow div {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+        }
+        .flow span {
+          grid-column: span 2;
+        }
+        article,
+        .block,
+        .copy {
+          padding: 16px;
+        }
+        .row {
+          grid-template-columns: 1fr auto;
+        }
+        .row span:nth-child(2) {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+        .product img {
+          width: 68px;
+          height: 75px;
+        }
+        button {
+          padding: 8px 13px;
+        }
+        .product {
+          gap: 10px;
+        }
+      }
+      @media print {
+        nav {
+          display: none;
+        }
+        main {
+          padding: 0;
+        }
+        article {
+          break-inside: avoid;
+        }
+        body {
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>墨片 AGENT　 /　文案评测　 P7 → P8</strong>
+        <h1>同一张底图，哪句文案入选？</h1>
+        <p class="hint">
+          同批三款 · 智谱 GLM-4.6V-Flash 识图 · DeepSeek Flash
+          分开创作与匿名评审
+        </p>
+        <div id="stats" class="flow"></div>
+      </header>
+      <section class="block">
+        <h3>如何读这组数字</h3>
+        <p id="counts"></p>
+        <p class="hint" id="footnote"></p>
+        <p class="hint">
+          有效采用按商品计。分母要求解析出模型文案且完成独立评审。保留至少一整句的改写稿可计入，完全本地稿与重复稿不计入。P7
+          由智谱写稿，P8 由 DeepSeek 写稿。未进行成图试排或消费者投票。
+        </p>
+      </section>
+      <nav aria-label="按商品查看" id="tabs"></nav>
+      <section id="results" aria-live="polite"></section>
+      <section class="block">
+        <h3>调用记录与评估边界</h3>
+        <p id="usage"></p>
+        <p class="hint">
+          每款只向智谱发送一次商品缩略图。续跑从前次取证记录开始。DeepSeek
+          的两个请求使用同一模型、独立上下文。评审只看受控商品线索与匿名候选。柱条仅比较本次同一张评分表中的两条文案，顺序为辨识度、购买理由和自然度。未同评的项目不补分。模型分数不能推算购买转化。
+        </p>
+        <details id="ledger">
+          <summary>逐次查看模型调用及预估费用</summary>
+        </details>
+      </section>
+      <footer>
+        墨片 · 本地自动评测　
+        /　每轮保留底图、画像及调用记录的校验值。分数同分时还会考虑信息增量、阅读节奏和标题长度。费用以服务商最终账单为准。
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      __P8__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        d = JSON.parse($("data").textContent);
+      function put(parent, tag, text, style) {
+        const node = document.createElement(tag);
+        if (text != null) node.textContent = text;
+        if (style) node.className = style;
+        parent.append(node);
+        return node;
+      }
+      const rate = (s) =>
+        s.eligible
+          ? s.selected +
+            " / " +
+            s.eligible +
+            "　" +
+            ((100 * s.selected) / s.eligible).toFixed(0) +
+            "%"
+          : "暂无分母";
+      const extra = d.cases.filter((c) => c.supplement).length;
+      for (const [key, m, foot] of [
+        ["P7 · 有效采用", d.baseline, "历史复测，按三款中有效样本计"],
+        extra
+          ? ["P8 · 首次创作", d.round, "含断点续跑，未替换已发送的创作"]
+          : [
+              "P8 · 全部商品",
+              { eligible: d.final.attempts, selected: d.final.selected },
+              "包括未能解析出文案的商品",
+            ],
+        [
+          "P8 · " + (extra ? "修复后" : "本轮") + "有效采用",
+          d.final,
+          "三款中最终 " + d.final.selected + " 款采用模型稿",
+        ],
+      ]) {
+        const n = put($("stats"), "div");
+        put(n, "small", key);
+        put(n, "strong", rate(m));
+        put(n, "span", foot);
+      }
+      const f = d.final;
+      $("counts").textContent =
+        "最终记录中，共解析 " +
+        f.drafts +
+        " 条创作稿，" +
+        f.passed +
+        " 条通过事实初筛，" +
+        f.reviewed +
+        " 条进入匿名评审，" +
+        f.finalists +
+        " 条保留在候选池，最终采用 " +
+        f.selected +
+        " 条，其中局部改写 " +
+        f.edits +
+        " 条。";
+      $("footnote").textContent =
+        "最初三款中有 " +
+        d.initial.eligible +
+        " 款可评估。充电宝结合底图文字与已识别的线缆特征续跑，未重复创作。" +
+        (extra
+          ? "另有 " +
+            extra +
+            " 款补测，末列保留各款最新一次结果，首轮分列展示。"
+          : "未追加创作。");
+      const row = (parent, name, content, detail, pick = false) => {
+        const r = put(parent, "div", null, "row" + (pick ? " pick" : ""));
+        [name, content, detail].forEach((x) => put(r, "span", x));
+      };
+      const wording = (v) => (v ? v.headline + " · " + v.subtitle : "未选稿");
+      const fmt = (p) =>
+        p.returned +
+        " 稿，" +
+        p.passed +
+        " 稿通过初筛" +
+        Object.entries(p.reasons)
+          .map(([k, n]) => "，" + k + " " + n + " 稿")
+          .join("");
+      function product(c) {
+        const a = put($("results"), "article"),
+          p = c.after.process;
+        const head = put(a, "div", null, "product");
+        const photo = put(head, "img");
+        photo.src = d.pictures[c.id];
+        photo.alt = c.category + "商品底图";
+        const txt = put(head, "div");
+        put(txt, "small", c.id + "　·　" + c.fact + "　/　" + p.observation);
+        put(txt, "h2", c.category);
+        put(txt, "p", "图中可见　" + (p.seen.join("、") || "未提取"), "hint");
+        const pair = put(a, "div", null, "two");
+        [c.before, c.after].forEach((v, i) => {
+          const box = put(pair, "div", null, "copy");
+          put(
+            box,
+            "small",
+            "P" +
+              (7 + i) +
+              "　/　" +
+              (v.model ? "" : "本地 · ") +
+              v.choice +
+              (v.edited ? " · 局部改写" : ""),
+          );
+          put(box, "h2", v.copy?.headline || "未选稿");
+          put(box, "p", v.copy?.subtitle || "");
+        });
+        if (c.before.grades && c.after.grades) {
+          const grid = put(a, "div", null, "three");
+          ["辨识度", "购买理由", "自然度"].forEach((axis, i) => {
+            const col = put(grid, "div");
+            put(col, "b", axis);
+            [c.before, c.after].forEach((v, j) => {
+              const item = put(col, "div", null, "grade");
+              put(item, "span", "P" + (j + 7));
+              const bar = put(
+                put(item, "div", null, "track"),
+                "i",
+                null,
+                "fill",
+              );
+              bar.style.width = (v.grades[i] / 3) * 100 + "%";
+              bar.style.background = j ? "#007064" : "#73879b";
+              put(item, "span", v.grades[i] + " / 3");
+            });
+          });
+        } else put(a, "p", "本款没有两版同时通过的模型评分。", "hint");
+        put(
+          a,
+          "p",
+          "创作" + p.writing + "　·　" + fmt(p) + "　·　" + c.after.review,
+          "hint",
+        );
+        if (c.supplement || c.continued) {
+          const note = put(a, "details");
+          put(
+            note,
+            "summary",
+            c.supplement ? "查看修复前记录" : "查看断点续跑依据",
+          );
+          put(
+            note,
+            "p",
+            c.first.process.observation +
+              " · 创作" +
+              c.first.process.writing +
+              " · " +
+              fmt(c.first.process),
+          );
+          put(note, "p", "初次选稿　" + wording(c.first.copy));
+          if (c.continued)
+            put(
+              note,
+              "p",
+              "底图文字命中自带线，视觉识别出顶部线缆成环。两项依据同时成立后才发送创作及评审。",
+            );
+          for (const v of c.first.lines) row(note, v.angle, wording(v), "首轮");
+        }
+        if (c.after.lines.length) {
+          const sub = put(a, "details");
+          put(
+            sub,
+            "summary",
+            "查看 DeepSeek 创作稿 · " + c.after.lines.length + " 条",
+          );
+          for (const v of c.after.lines) {
+            const match = c.after.scores.find(
+              (s) => s.choice === "DeepSeek · " + v.angle,
+            );
+            const pick = match && match.choice === c.after.choice;
+            row(
+              sub,
+              v.angle,
+              wording(v),
+              pick ? "入选" : match ? "候选" : "未入围",
+              pick,
+            );
+          }
+        }
+        if (c.after.scores.length) {
+          const pool = put(a, "details");
+          put(pool, "summary", "候选评分 · " + c.after.scores.length + " 条");
+          put(
+            pool,
+            "p",
+            "各项依次为辨识度、购买理由和自然度，满分均为 3。",
+            "hint",
+          );
+          for (const v of c.after.scores)
+            row(
+              pool,
+              v.choice,
+              wording(v.copy),
+              v.grades.join(" · "),
+              v.choice === c.after.choice,
+            );
+        }
+      }
+      const buttons = [];
+      for (const [key, title] of [
+        ["all", "全部"],
+        ...d.cases.map((c) => [c.id, c.category]),
+      ]) {
+        const b = put($("tabs"), "button", title);
+        b.type = "button";
+        buttons.push(b);
+        b.onclick = () => {
+          for (const btn of buttons)
+            btn.setAttribute("aria-pressed", String(b === btn));
+          $("results").replaceChildren();
+          d.cases.filter((c) => key === "all" || key === c.id).forEach(product);
+        };
+      }
+      buttons[0].onclick();
+      $("usage").textContent =
+        d.success +
+        " / " +
+        d.calls +
+        " 次接口成功，合计 " +
+        d.tokens.toLocaleString("zh-CN") +
+        " token，已记录费用估算 ¥" +
+        Number(d.cost).toFixed(6) +
+        (d.unpriced ? "，另有未定价请求" : "") +
+        "。没有调用生图。";
+      for (const receipt of d.receipts)
+        for (const call of receipt.calls) {
+          const name = {
+            copy_facts: "视觉取证",
+            copy_angles: "文案创作",
+            copy_judge: "独立评审",
+          }[call.operation];
+          row(
+            $("ledger"),
+            receipt.sample + " · " + name,
+            (receipt.stage === "p8-live" ? "首次" : "复用取证") +
+              "　" +
+              (call.total_tokens ?? "—") +
+              " token　" +
+              (call.elapsed_ms / 1000).toFixed(2) +
+              " 秒",
+            call.cost_cny ? "¥" + Number(call.cost_cny).toFixed(6) : "未知",
+          );
+        }
+    </script>
+  </body>
+</html>

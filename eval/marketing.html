@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨片 · 营销文案对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2928;--muted:#596766;--line:#dadfda;--accent:#086654;--tint:#e1f1ea;--paper:#f6f6f2}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+main{margin:auto;max-width:1500px;padding:30px 4vw 40px}
+h1,h2,h3,p,figure,dl,dd{margin:0}h1{font-size:clamp(25px,3.2vw,40px);letter-spacing:-.04em}h2{font-size:23px;letter-spacing:-.02em}
+small,.fine,dt{font-size:14px;color:var(--muted)}.brand{letter-spacing:.14em;font-weight:700;font-size:13px;color:var(--accent)}
+.flex,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.row{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.metrics{display:flex;flex-wrap:wrap;gap:10px 42px;margin:16px 0 24px}
+.metrics div{display:flex;align-items:baseline;gap:12px}.metrics strong{font-weight:650;letter-spacing:-.04em;font-size:22px;font-variant-numeric:tabular-nums}
+.panel{background:white;border-radius:20px;border:1px solid var(--line);padding:22px}
+button,select{font:inherit;color:var(--ink);border:1px solid #c8d3d0;border-radius:10px;background:#fff;cursor:pointer;padding:8px 14px;min-height:44px;max-width:100%}
+button:hover,.example:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #e69952;outline-offset:2px}a{cursor:zoom-in;color:inherit}
+select{min-width:215px}#navigation{margin-bottom:18px}#views{gap:6px}
+.layout{display:grid;grid-template-columns:1fr 1fr .82fr;gap:22px;align-items:start}
+figure,.layout>*{min-width:0}img{width:100%;height:auto;aspect-ratio:1;background:#ededeb;object-fit:contain;display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{margin-top:12px;overflow-wrap:anywhere}figcaption strong{display:block;font-size:21px;letter-spacing:-.01em;margin:7px 0 1px}
+p{color:var(--muted)}.tag{font-size:13px;font-weight:600;color:#4d5b59;background:#f0f1ee;display:inline-flex;padding:3px 9px;border-radius:7px}
+.green{background:var(--tint);color:var(--accent)}
+aside{padding:0 0 0 21px;border-left:1px solid var(--line)}aside h2{margin:6px 0 14px}
+dd{font-size:17px;font-weight:500;line-height:1.5;margin:2px 0 15px}
+#proof{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+#warning{color:#8e470b;background:#fff0db;border-radius:10px;padding:12px;margin-top:16px}#warning:empty{display:none}
+section{padding-top:28px}section>.fine{margin:4px 0 16px}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:15px}
+.option{display:flex;flex-direction:column;gap:10px;border-radius:14px;background:white;border:1px solid var(--line);padding:16px;min-width:0}.option.selected{border-color:#62a994}
+.option strong{font-size:18px}.option h3{font-size:17px}.option footer{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.option p{font-size:14px}.option .line{padding:9px 0 0;border-top:1px solid #e7eae6}
+.option .line div{font-size:16px;font-weight:600}.option .line small{font-size:13px}
+details{margin:20px 0 0;color:var(--muted);font-size:15px}summary{cursor:pointer;color:var(--ink);font-weight:600}details p{margin-top:7px}
+#examples{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:14px}
+.example{text-align:left;display:block;padding:14px;min-width:0}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mini div{min-width:0}.mini b{display:block;font-size:16px;line-height:1.4;margin:6px 0 3px}.mini small{display:block;line-height:1.5;font-size:14px}
+.mini .tag{margin-top:10px}.end{padding:18px 0 5px}
+@media(max-width:1020px){.layout{grid-template-columns:repeat(2,minmax(0,1fr))}aside{grid-column:1/-1;padding:15px 0 0;border:0;border-top:1px solid var(--line)}#examples{grid-template-columns:1fr 1fr}dl{display:flex;gap:20px}dl div{flex:1}#navigation{gap:14px}}
+@media(max-width:690px){main{padding:20px 12px}.panel{padding:13px}.layout{gap:11px}.row{gap:8px}.metrics{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.metrics div{display:block}.metrics small{display:block;font-size:13px}.metrics strong{font-size:19px}#examples{grid-template-columns:1fr}figcaption strong{font-size:17px}p,dd{font-size:14px}dl{display:block}button,select{font-size:15px;padding:8px 10px}#navigation>.flex{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto}select{width:100%;min-width:0}#navigation #views{grid-template-columns:repeat(2,minmax(0,1fr))}aside h2{font-size:19px}.fine{font-size:13px}}
+#directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px;margin:16px 0}
+#directory button{text-align:left;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px}
+#directory small{grid-column:1/-1;overflow-wrap:anywhere}
+#directory button[data-active=true]{border-color:var(--accent);background:var(--tint)}
+#sources,#receipts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:14px;margin:14px 0}
+.source{border-radius:14px;background:#fff;border:1px solid var(--line);padding:16px}
+.source a{cursor:pointer;color:var(--accent);text-underline-offset:.2em;overflow-wrap:anywhere}
+.source p{margin-top:5px;font-size:15px}
+#judgement:not(:empty){background:var(--tint);color:#1e5849;font-size:14px;padding:10px 12px;border-radius:10px;margin-top:12px}
+#liveNote{background:#ffefdc;color:#79491e;border-radius:10px;margin:16px 0 0;padding:12px;font-size:15px}
+@media(min-width:1021px){main.overview{max-width:1550px;padding-top:22px}.overview>section#gallery{padding-top:0}.overview>section#gallery .fine{display:none}.overview header{padding-bottom:14px}.overview h1{font-size:30px}.overview #examples{gap:14px}.overview .mini small{font-size:15px}.overview .mini b{font-size:18px}.overview #examples button{cursor:default}}
+</style>
+<main>
+<header class="row"><div><div class="brand">墨片　/　文案策划回归</div><h1>同一款商品，换个购买理由</h1></div><p class="fine">21 个品类　·　42 款商品　·　同一批底图与检索库</p></header>
+<div class="metrics" id="numbers"></div>
+<div class="panel">
+<div class="row" id="navigation">
+<div class="flex"><button id="prev" aria-label="上一款">←</button><select id="item" aria-label="选择商品"></select><button id="next" aria-label="下一款">→</button></div>
+<div id="views" class="flex"></div>
+</div>
+<div class="layout" aria-live="polite">
+<figure id="before"></figure><figure id="after"></figure>
+<aside><span class="brand" id="status"></span><h2 id="heading"></h2>
+<dl><div><dt>目标人群</dt><dd id="audience"></dd></div><div><dt>购买顾虑</dt><dd id="pain"></dd></div><div><dt>希望传递的感受</dt><dd id="emotion"></dd></div></dl><p id="proof"></p><p id="judgement"></p></aside>
+</div>
+<p id="warning"></p>
+</div>
+<details hidden id="indexPanel"><summary>全部 42 款 · 快速定位文案改动</summary>
+<p>点击商品查看改动。优先展示卖点图，其次是海报和细节图。保留原稿的商品也在这里。</p><div id="directory"></div></details>
+<section id="sourcePanel" hidden><div class="row"><h2>参考了哪些广告写法</h2><button id="allSources" aria-expanded="false">查看全部案例</button></div>
+<p class="fine" id="sourceNote"></p><div id="sources"></div></section>
+<section><h2 id="candidateTitle">备选文案</h2>
+<p class="fine">人群与顾虑是策划假设。展开组内分数可查看本地筛选依据，分数只用于本款排序。</p>
+<div id="choices"></div>
+</section>
+<section id="targets" hidden><h2>只换人群，顾客会看到什么？</h2>
+<p class="fine">这 4 款在新版额外试跑，未计入上方汇总。每款使用相同底图，两个库返回的图片及顺序均一致。</p>
+<div class="panel">
+<div class="flex" id="buyers" aria-label="选择对照商品"></div>
+<div class="layout" style="margin-top:18px" aria-live="polite">
+<figure id="ordinary"></figure><figure id="targeted"></figure>
+<aside><span class="brand">补充需求</span><h2 id="brief"></h2>
+<dl><div><dt>目标人群</dt><dd id="buyer"></dd></div><div><dt>购买顾虑</dt><dd id="obstacle"></dd></div><div><dt>希望传递的感受</dt><dd id="feeling"></dd></div></dl></aside>
+</div></div></section>
+<section id="gallery"><h2>六款商品的文案对照</h2><p class="fine">选择样例可查看整套策划。点击上方图片可打开原尺寸文件。</p><div id="examples"></div></section>
+<section hidden id="livePanel"><h2>额外验证 · 智谱 GLM-4.6V-Flash</h2>
+<p class="fine">与上方 42 款离线回归分开统计。每款只调用一次视觉文案接口，无付费生图和重试。仅展示服务回执与实际选稿。</p>
+<div id="receipts"></div><p id="liveNote"></p></section>
+<details open><summary>核验方式与局限</summary><div id="method"></div></details>
+</main>
+<script>
+const {stats,rows,extra,ads,baseline}=/*DATA*/;
+const campaign=Object.keys(ads).length>0;
+const by=id=>document.getElementById(id);
+const roles={scene:"场景海报",feature:"卖点展示",detail:"细节特写",white:"白底主图"};
+const versions={old:"上一版",new:"营销版",normal:"未指定人群",target:"指定人群"};
+if(campaign){
+ document.querySelector("h1").textContent="从商品细节，到购买理由";
+ document.querySelector("header .brand").textContent="墨片　/　广告案例检索与文案评审";
+ document.querySelector("header .fine").textContent="42 款离线对照　·　"+stats.cases+" 个品牌案例"+(stats.live.length?"　·　3 次独立视觉验证":"");
+ versions.old="上一版";versions.new="案例与评审版";
+}
+const src=(row,v,k)=>(v==="old"?"../"+baseline+"/":v==="target"?"./contexts/":"./")+row.id+"/"+k+".jpg";
+const el=(tag,text="",cls="")=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+function label(v){return el("span",versions[v],(v==="new"||v==="target")?"tag green":"tag")}
+for(const [name,count] of [
+ ["不同主标题",stats.old.unique_headlines+" → "+stats.new.unique_headlines],
+ campaign?["不同卖点标题",stats.old.feature_titles+" → "+stats.new.feature_titles]:["不同标题组合",stats.old.unique_sets+" → "+stats.new.unique_sets],
+ campaign?["召回案例",stats.recalled+" / "+stats.count]:["文案候选",stats.groups+" 组"],
+ ["白底图完全一致",stats.same_white+" / "+stats.count]]){
+  const n=el("div");n.append(el("small",name),el("strong",count));by("numbers").append(n)
+}
+for(const r of rows)by("item").add(new Option(r.id+" · "+r.category+(r.category!==r.new.category?"  待核对":""),r.id));
+let kind="scene";
+for(const [key,title] of Object.entries(roles)){
+ const btn=el("button",title);btn.dataset.kind=key;btn.onclick=()=>{kind=key;show()};by("views").append(btn)
+}
+function picture(r,v,k,mini=false){
+ const cell=el(mini?"div":"figure");const im=el("img");im.alt=r.category+versions[v]+roles[k];im.src=src(r,v,k);
+ const info=el(mini?"div":"figcaption");info.append(label(v));const copy=r[v].copy[k];
+ info.append(el(mini?"b":"strong",copy?.headline??"白底无字"),el(mini?"small":"p",copy?.subtitle??""));
+ if(mini)cell.append(im,info);
+ else{const link=el("a");link.href=im.src;link.target="_blank";link.rel="noopener";link.append(im);cell.append(link,info)}
+ return cell
+}
+function showSources(r,all){
+ const s=r.strategy, ids=all?Object.keys(ads):s.cases;
+ by("sourcePanel").hidden=false;
+ by("allSources").setAttribute("aria-expanded",String(all));
+ by("allSources").textContent=all?"只看本款参考":"查看全部 "+stats.cases+" 个案例";
+ by("allSources").onclick=()=>showSources(r,!all);
+ by("sourceNote").textContent=ids.length?"链接指向品牌商品页，英文为原文短摘，中文为写法分析。案例不提供本品参数，也没有销量或转化率背书。":"本品未召回可用的广告案例。";
+ by("sources").replaceChildren();
+ for(const id of ids){
+   const ad=ads[id],box=el("article","","source"),top=el("div","","row"),link=el("a",ad.brand+" ↗");
+   link.href=ad.page;link.rel="noreferrer noopener";link.target="_blank";
+   top.append(link,el("small",ad.category+" · "+id));
+   if(r.ranked[0].case_id===id)top.append(el("span","采用开场","tag green"));
+   else if(s.cases.includes(id))top.append(el("span","本款参考","tag"));
+   box.append(top,el("p","“"+ad.excerpt+"”"),el("p",ad.move));by("sources").append(box);
+ }
+}
+function show(){
+ const r=rows[by("item").selectedIndex];const s=r.strategy;
+ for(const b of by("views").children)b.setAttribute("aria-pressed",String(b.dataset.kind===kind));
+ for(const [v,target] of [["old","before"],["new","after"]])by(target).replaceChildren(...picture(r,v,kind).childNodes);
+ by("warning").textContent=r.notes.join(" ");
+ by("status").textContent=r.id+"　/　"+s.basis;
+ by("heading").textContent=r.category+" · "+roles[kind];
+ for(const key of ["audience","pain","emotion"])by(key).textContent=s[key];
+ const evidence=new Map();
+ for(const [role,source] of Object.entries(s.evidence)){
+   if(!evidence.has(source))evidence.set(source,[]);
+   evidence.get(source).push(roles[role]);
+ }
+ const facts=[...evidence].map(([source,kinds])=>kinds.join("、")+"依据"+source+"撰写");
+ by("proof").textContent=kind==="white"?(r.old.white===r.new.white?"两张文件的 SHA-256 一致，未叠加文字。":"文件有变化，请核对。"):
+   (r.changes.includes(kind)?"":"本张保留上一版文案。")+(facts.length?facts.join("，")+"。":"本组以使用情境为主，未提取额外商品卖点。");
+ if(campaign){
+   const reasons=Object.entries(s.rejections).map(([k,n])=>k+" × "+n);
+   by("judgement").textContent="选稿来自「"+s.selected+"」"+(s.cue?"，识别到"+s.cue:"")+"。"+(s.review_changed?"独立评审调整了首选。":"")+(reasons.length?"已过滤 "+reasons.join("、"):"");
+   for(const button of by("directory").children)button.dataset.active=String(button.dataset.id===r.id);
+   showSources(r,false);
+ }
+ by("candidateTitle").textContent="这款商品比较了 "+r.ranked.length+" 组文案";
+ by("choices").replaceChildren();
+ for(const [i,g] of r.ranked.entries()){
+   const box=el("article","","option"+(i===0?" selected":""));
+   const cap=el("div","","row");cap.append(el("span",i===0?"已选用":"备选 "+i,i===0?"tag green":"tag"),el("small",g.source));box.append(cap);
+   box.append(el("h3",g.audience),el("p",g.pain+" · "+g.emotion));
+   for(const [k,c] of Object.entries(g.copy)){
+     const line=el("div","","line");line.append(el("small",roles[k]),el("div",c.headline),el("p",c.subtitle));box.append(line)
+   }
+   const score=el("details");score.append(el("summary","组内得分　"+g.score));
+   for(const [key,num] of Object.entries(g.scores))score.append(el("p",key+"　"+num));
+   if(campaign){
+     if(g.case_id)score.append(el("p","开场写法来自 "+g.case_id));
+     score.append(el("p","独立评审分项（已计入总分）","brand"));
+     for(const [key,num] of Object.entries(g.review))score.append(el("p",key+"　"+num));
+   }
+   const foot=el("footer");foot.append(score);box.append(foot);by("choices").append(box);
+ }
+}
+function select(id,role){kind=role;by("item").value=id;show()}
+by("prev").onclick=()=>{by("item").selectedIndex=(by("item").selectedIndex+rows.length-1)%rows.length;show()};
+by("next").onclick=()=>{by("item").selectedIndex=(by("item").selectedIndex+1)%rows.length;show()};
+by("item").onchange=show;
+const highlights=campaign?[["B005","feature"],["B020","feature"],["B035","detail"],["B002","scene"],["B025","feature"],["B039","detail"]]:[["B026","scene"],["B004","scene"],["B010","scene"],["B002","scene"],["B020","feature"],["B037","scene"]];
+for(const [id,k] of highlights){
+ const r=rows.find(x=>x.id===id);
+ const btn=el("button","","example");const cap=el("div","","row");cap.append(el("b",r.category+" · "+roles[k]),el("small",id));btn.append(cap);
+ const pair=el("div","","mini");pair.append(picture(r,"old",k,true),picture(r,"new",k,true));btn.append(pair);
+ btn.onclick=()=>{select(id,k);by("navigation").scrollIntoView({block:"start"})};by("examples").append(btn);
+}
+for(const [id,e] of Object.entries(extra)){
+ const r=rows.find(x=>x.id===id),btn=el("button",r.category+" · "+roles[e.kind]);
+ by("buyers").append(btn);
+ btn.onclick=()=>{
+   for(const b of by("buyers").children)b.setAttribute("aria-pressed",String(b===btn));
+   const pair={id,category:r.category,normal:r.new,target:e};
+   by("ordinary").replaceChildren(...picture(pair,"normal",e.kind).childNodes);
+   by("targeted").replaceChildren(...picture(pair,"target",e.kind).childNodes);
+   by("brief").textContent=e.prompt;
+   by("buyer").textContent=e.strategy.audience;
+   by("obstacle").textContent=e.strategy.pain;
+   by("feeling").textContent=e.strategy.emotion;
+ }
+}
+if(by("buyers").firstChild){by("targets").hidden=false;by("buyers").firstChild.click()}
+for(const sentence of [
+ "按原盲测清单核对输入哈希，保留所有样本。两版使用同一冻结图库、同一句制图请求与本地渲染，检索排除测试商品和近重复图。两版有 "+stats.same_retrieval+" 款的品类识别、双库命中和排序分数完全一致。已看过样本，本轮属于配对回归。",
+ "标题去标点后统计。126 张宣传图中有 "+stats.changed+" 张更换主标题或辅助句。组合按场景、卖点、细节三个标题顺序去重。单独品名 "+stats.old.names+" → "+stats.new.names+" 张，套内重名 "+stats.old.inside+" → "+stats.new.inside+" 套。",
+ "出图共 168 张，"+stats.safe+" 张通过主体来源检查。"+stats.all_roles_applied+" 套的三张宣传图均与选中的文案一致。分类偏差保留于 "+stats.mismatched.join("、")+"。",
+ "42 款离线回归无外部模型调用。单款耗时中位数 "+stats.old.median_s+" → "+stats.new.median_s+" 秒，受并行负载影响。内部图像审美均分 "+stats.old.ad+" → "+stats.new.ad+"（满分 5），不代表点击率、购买率或真人偏好。",
+ "排序会参考需求、情境语气、使用时刻、行动或收益、短句长度和重复扣分。原图内的促销条、人物和品牌图文不计入新增文案。"]){by("method").append(el("p",sentence))}
+if(campaign){
+ by("indexPanel").hidden=false;
+ for(const r of rows){
+   const k=r.changes.includes("feature")?"feature":(r.changes[0]??"feature");
+   const b=el("button"),a=r.old.copy[k],c=r.new.copy[k];
+   b.dataset.id=r.id;
+   const badge=r.changes.length?roles[k]:"保留原稿";
+   const desc=a.headline!==c.headline?a.headline+" → "+c.headline:
+      a.subtitle!==c.subtitle?a.subtitle+" → "+c.subtitle:c.headline;
+   b.append(el("b",r.id+" · "+r.category),el("span",badge,r.changes.length?"tag green":"tag"),el("small",desc));
+   b.onclick=()=>{select(r.id,k);by("navigation").scrollIntoView({block:"start"})};
+   by("directory").append(b)
+ }
+ by("method").append(el("p","同款对照中有 "+stats.products_changed+" 款调整了文案，其中 "+stats.feature_changes+" 款的卖点图有变化。不同标题组合 "+stats.old.unique_sets+" → "+stats.new.unique_sets+" 套。共 "+stats.groups+" 组入围，"+stats.selected_cases+" 款采用案例开场，"+stats.photo_cues+" 款有额外外观线索。"));
+ by("method").append(el("p","独立评审按本品依据、措辞、重复度和具体动作打分，不接收候选来源和初评分。允许保留上一版。评审改变了 "+stats.review_swaps+" 款的初选结果。得分来自本地规则，不是消费者投票。"));
+ if(stats.live.length){
+  by("livePanel").hidden=false;
+  by("livePanel").querySelector("p").textContent+=" 实测在白底透明度处理和兼容性修正前完成，保留原始结论。";
+  for(const shot of stats.live){
+   const box=el("article","","source"), reasons=Object.entries(shot.rejected).map(([k,n])=>k+" × "+n);
+   box.append(el("b",shot.id+" · "+shot.category),el("p",(shot.status?"HTTP "+shot.status+" · ":"")+shot.outcome),
+     el("p",(shot.elapsed_ms/1000).toFixed(2)+" 秒　"+(shot.tokens==null?"未返回用量":shot.tokens+" tokens")),
+     el("p",reasons.join("，")),el("p","初稿采用「"+shot.selected+"」"));
+   by("receipts").append(box);
+  }
+  by("liveNote").textContent="模型返回成功 "+stats.live.filter(x=>!x.error).length+" 款，最终使用模型文案 "+stats.live.filter(x=>x.written.length).length+" 款。未记录用量的请求无法确认费用。";
+ }
+ select("B005","feature");
+}else select("B026","scene");
+</script>
+</html>

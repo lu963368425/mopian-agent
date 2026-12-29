@@ -1,0 +1,50 @@
+{
+  "assets/cool.png": {
+    "bytes": 1601853,
+    "sha256": "2a8a7e6f079c453259054aa7d04f934901908fb1ea3b6f0421b03b91d726cde9"
+  },
+  "assets/daylight.png": {
+    "bytes": 2413083,
+    "sha256": "9fa8eb0a93dfe638d0760618e56cae642f9d354b0b55407fefa661a4f7c9f048"
+  },
+  "assets/fonts/MaShanZheng-Regular.ttf": {
+    "bytes": 5857936,
+    "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb"
+  },
+  "assets/fonts/NotoSansSC-VF.ttf": {
+    "bytes": 17772300,
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+  },
+  "assets/fonts/ZCOOLQingKeHuangYou-Regular.ttf": {
+    "bytes": 8328684,
+    "sha256": "54f0c0df4308cd74cd0f2fd3494ae054dbc4a1fd6fa7d71f4807eb4cdd8b4136"
+  },
+  "assets/headphones.png": {
+    "bytes": 1863679,
+    "sha256": "4e7e98323d62a83689752708dce361047d4d285428a640a3e258abb544e284a2"
+  },
+  "assets/props/apricot.png": {
+    "bytes": 1564104,
+    "sha256": "542130df3706a24990accbee3ce80ce63fb8b33e4563d0005ec837582d3e3bf2"
+  },
+  "assets/props/board-11.png": {
+    "bytes": 605576,
+    "sha256": "c9a8cc47bcf2c4b6a590d1b1c6f4c54e17bbd332e7190ed2363051565b690f8d"
+  },
+  "assets/props/board-19.png": {
+    "bytes": 875958,
+    "sha256": "fc04e2954c29049c56eaa7b30cd7a53941589665a757fd5a37ab4f74fb882a4c"
+  },
+  "assets/props/origami.png": {
+    "bytes": 1583310,
+    "sha256": "2c0d952a11987047904f6b64ce6f36cc9b976d90cb77f19cb43ef9d970125200"
+  },
+  "assets/props/sprig.png": {
+    "bytes": 338213,
+    "sha256": "cdea74a6d788f0b6ac4c856c53341ceb6f85ebfe0edc5643f15a9f93e09b656d"
+  },
+  "assets/warm.png": {
+    "bytes": 2281765,
+    "sha256": "5a181cff125bf1650b2c1adb838fd41223d11a851b821f3288eb9d87518b5bfa"
+  }
+}

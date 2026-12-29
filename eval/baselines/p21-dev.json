@@ -1,0 +1,2342 @@
+{
+  "schema": 1,
+  "profiles": [
+    "p20-isolated/hybrid",
+    "dev-p21/hybrid"
+  ],
+  "manifests": [
+    {
+      "stamp": {
+        "schema": 1,
+        "suite": "f75dbe05f7e4067ae4744cee4335869639b3b038bd52bb759a4167b3ac8d9589",
+        "gallery": {
+          "visual-library.sqlite3": "152d7721b820775b0edb704ee512da68a403800768389419a15c680e779b5c82",
+          "semantic-v1.npz": "d563c1ebb4138faaab54e67d27779b0502d7ee89a17428a1297420c49c44e266",
+          "design-ocr-v1.json": "1309ab112cd7827813e7b580745e9632c4c1c751134c4527481bc9b8461f4656"
+        },
+        "models": "da01ddcf1679430ed33d150e922e7d025dd182dc738f1e70ddd2cd85c92528d4",
+        "code": "0efec3579684e846411b063dc9a10772a02acf90c0752f03696b1b6f4cad219a",
+        "adapter": "47f3f9a71a77e34a4dde635d6bb79638be24148e289b0db2c4d7d9ecd0485330",
+        "git": "25e88582256899e917fb0c7c8f2ec6ae701112f7",
+        "dirty": false,
+        "host": [
+          "Darwin",
+          "25.5.0",
+          "arm64",
+          "3.12.8"
+        ],
+        "profiles": [
+          "hybrid"
+        ],
+        "workers": 4,
+        "count": 100
+      },
+      "started": "2026-12-26T04:43:31.539059+00:00"
+    },
+    {
+      "stamp": {
+        "schema": 1,
+        "suite": "f75dbe05f7e4067ae4744cee4335869639b3b038bd52bb759a4167b3ac8d9589",
+        "gallery": {
+          "visual-library.sqlite3": "63fe63ae40dca96d163251af28ee63def2fcba1e4f4715a62e80bedf130c8aff",
+          "semantic-v1.npz": "d563c1ebb4138faaab54e67d27779b0502d7ee89a17428a1297420c49c44e266",
+          "design-ocr-v1.json": "d0ed3fda2b07772aa009b4e4fb101166e2c9ca2017a07d375661f821606eee90"
+        },
+        "models": "da01ddcf1679430ed33d150e922e7d025dd182dc738f1e70ddd2cd85c92528d4",
+        "code": "f057b34c6760528ad87a1a8d2fc4a6a26d7cc89b79ce184e66e935fd307ab778",
+        "adapter": "47f3f9a71a77e34a4dde635d6bb79638be24148e289b0db2c4d7d9ecd0485330",
+        "git": "217b48f5436fc4e6ed3fd35adab7ca3be30c9a71",
+        "dirty": false,
+        "host": [
+          "Darwin",
+          "25.5.0",
+          "arm64",
+          "3.12.8"
+        ],
+        "profiles": [
+          "hybrid"
+        ],
+        "workers": 4,
+        "count": 100,
+        "trial": [
+          "dc212c939039c4462f015e1048354943cf0b18f73c26729ae2cdf9e2449b7308",
+          "42bbefa5567a9daf200b053316414f9118b2c9a1d58145b07520c34a7f8963b6"
+        ]
+      },
+      "started": "2026-12-26T05:02:42.494979+00:00"
+    }
+  ],
+  "policy": {
+    "count": 100,
+    "min_success": 1.0,
+    "max_drop": {
+      "subject": 0.02,
+      "design": 0.02,
+      "consistency": 0.01,
+      "aesthetic": 0.05
+    },
+    "max_render_p95_ratio": 1.25,
+    "max_api_cny": 0
+  },
+  "evidence_sha256": [
+    "d92428d0caecee2ed0a122bb043b146cc8c051bc37b117fff258365ad1dcbad0",
+    "76c4ee739b3e7058953b72fac1a3617a94aec73ff3cdcb77dc168559a68f836e"
+  ],
+  "scorer_sha256": "b996b35dd5c2ee3110f2c823ddf0e318294a0db08d6d449d4f263308f77fb8f6",
+  "overview": [
+    {
+      "n": 100,
+      "success": 100,
+      "manual": 0,
+      "identified": 1.0,
+      "api_cny": 0.0,
+      "unknown_cost": 0,
+      "requests": 0,
+      "tokens": 0,
+      "subject_p1": 1.0,
+      "subject_coverage": 1.0,
+      "design_p1": 1.0,
+      "design_coverage": 1.0,
+      "subject": 0.998,
+      "design": 0.986,
+      "consistency": 0.824494785,
+      "aesthetic": 3.7834179999999997,
+      "render": 6.330698999999999,
+      "render_p50": 6.02285,
+      "render_p95": 8.1798,
+      "elapsed": 10.038285,
+      "elapsed_p50": 9.6081,
+      "elapsed_p95": 13.5135,
+      "views": {
+        "scene": {
+          "consistency": 0.8319448199999999,
+          "aesthetic": 3.841029
+        },
+        "white": {
+          "consistency": 0.845407,
+          "aesthetic": null
+        },
+        "feature": {
+          "consistency": 0.80965253,
+          "aesthetic": 3.621172
+        },
+        "detail": {
+          "consistency": 0.81097479,
+          "aesthetic": 3.8880529999999998
+        }
+      }
+    },
+    {
+      "n": 100,
+      "success": 100,
+      "manual": 0,
+      "identified": 1.0,
+      "api_cny": 0.0,
+      "unknown_cost": 0,
+      "requests": 0,
+      "tokens": 0,
+      "subject_p1": 1.0,
+      "subject_coverage": 1.0,
+      "design_p1": 1.0,
+      "design_coverage": 1.0,
+      "subject": 0.998,
+      "design": 0.996,
+      "consistency": 0.826307895,
+      "aesthetic": 3.803129666666667,
+      "render": 7.045381,
+      "render_p50": 6.7737,
+      "render_p95": 9.5298,
+      "elapsed": 10.529735,
+      "elapsed_p50": 10.183,
+      "elapsed_p95": 14.0271,
+      "views": {
+        "scene": {
+          "consistency": 0.8311726500000001,
+          "aesthetic": 3.847184
+        },
+        "white": {
+          "consistency": 0.845407,
+          "aesthetic": null
+        },
+        "feature": {
+          "consistency": 0.8168262199999999,
+          "aesthetic": 3.669042
+        },
+        "detail": {
+          "consistency": 0.8118257099999999,
+          "aesthetic": 3.893163
+        }
+      }
+    }
+  ],
+  "paired": {
+    "subject": {
+      "n": 100,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "up": 0,
+      "down": 0
+    },
+    "design": {
+      "n": 100,
+      "delta": 0.009999999999999998,
+      "ci95": [
+        0.0019999999999999996,
+        0.019999999999999997
+      ],
+      "up": 5,
+      "down": 0
+    },
+    "consistency": {
+      "n": 100,
+      "delta": 0.00181311,
+      "ci95": [
+        0.0008427481250000039,
+        0.0029489149374999977
+      ],
+      "up": 34,
+      "down": 18
+    },
+    "aesthetic": {
+      "n": 100,
+      "delta": 0.019711666666666634,
+      "ci95": [
+        0.009945283333333305,
+        0.03042284166666658
+      ],
+      "up": 39,
+      "down": 13
+    },
+    "render": {
+      "n": 100,
+      "delta": 0.7146819999999999,
+      "ci95": [
+        0.6150514750000001,
+        0.815040825
+      ],
+      "up": 90,
+      "down": 10
+    },
+    "elapsed": {
+      "n": 100,
+      "delta": 0.49144999999999994,
+      "ci95": [
+        0.3693939249999999,
+        0.6184878749999999
+      ],
+      "up": 77,
+      "down": 23
+    }
+  },
+  "reasons": [],
+  "categories": {
+    "充电器": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8149789500000001,
+        "aesthetic": 3.8355399999999995,
+        "render": 5.64964,
+        "render_p50": 5.632,
+        "render_p95": 6.1537,
+        "elapsed": 9.23274,
+        "elapsed_p50": 9.2472,
+        "elapsed_p95": 9.8826,
+        "views": {
+          "scene": {
+            "consistency": 0.8394945999999999,
+            "aesthetic": 3.8263
+          },
+          "white": {
+            "consistency": 0.7765122,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8261100000000001,
+            "aesthetic": 3.6897999999999995
+          },
+          "detail": {
+            "consistency": 0.8177989999999999,
+            "aesthetic": 3.99052
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8165519,
+        "aesthetic": 3.8513133333333327,
+        "render": 6.29042,
+        "render_p50": 6.4968,
+        "render_p95": 6.8771,
+        "elapsed": 9.89252,
+        "elapsed_p50": 10.0903,
+        "elapsed_p95": 10.5857,
+        "views": {
+          "scene": {
+            "consistency": 0.8394945999999999,
+            "aesthetic": 3.8263
+          },
+          "white": {
+            "consistency": 0.7765122,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8261100000000001,
+            "aesthetic": 3.6897999999999995
+          },
+          "detail": {
+            "consistency": 0.8240907999999999,
+            "aesthetic": 4.03784
+          }
+        }
+      }
+    ],
+    "充电宝": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.7685271499999999,
+        "aesthetic": 3.7830466666666664,
+        "render": 6.17324,
+        "render_p50": 5.8535,
+        "render_p95": 7.7138,
+        "elapsed": 10.42534,
+        "elapsed_p50": 9.4667,
+        "elapsed_p95": 14.0631,
+        "views": {
+          "scene": {
+            "consistency": 0.801456,
+            "aesthetic": 3.8223599999999998
+          },
+          "white": {
+            "consistency": 0.7154386,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7801410000000001,
+            "aesthetic": 3.5757199999999996
+          },
+          "detail": {
+            "consistency": 0.777073,
+            "aesthetic": 3.9510599999999996
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.7723435000000001,
+        "aesthetic": 3.80618,
+        "render": 7.5927999999999995,
+        "render_p50": 7.1446,
+        "render_p95": 9.3378,
+        "elapsed": 11.531659999999999,
+        "elapsed_p50": 11.0362,
+        "elapsed_p95": 14.2415,
+        "views": {
+          "scene": {
+            "consistency": 0.801456,
+            "aesthetic": 3.8223599999999998
+          },
+          "white": {
+            "consistency": 0.7154386,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7954064000000001,
+            "aesthetic": 3.64512
+          },
+          "detail": {
+            "consistency": 0.777073,
+            "aesthetic": 3.9510599999999996
+          }
+        }
+      }
+    ],
+    "入耳式耳机": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.7898799999999999,
+        "aesthetic": 4.01426,
+        "render": 6.660120000000001,
+        "render_p50": 6.0178,
+        "render_p95": 8.1798,
+        "elapsed": 10.43196,
+        "elapsed_p50": 9.8792,
+        "elapsed_p95": 12.3837,
+        "views": {
+          "scene": {
+            "consistency": 0.7962906000000001,
+            "aesthetic": 4.18614
+          },
+          "white": {
+            "consistency": 0.8242564,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.768457,
+            "aesthetic": 3.78716
+          },
+          "detail": {
+            "consistency": 0.770516,
+            "aesthetic": 4.06948
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.79123735,
+        "aesthetic": 3.994533333333334,
+        "render": 7.421760000000001,
+        "render_p50": 6.9757,
+        "render_p95": 8.902,
+        "elapsed": 10.99174,
+        "elapsed_p50": 11.1717,
+        "elapsed_p95": 12.3421,
+        "views": {
+          "scene": {
+            "consistency": 0.7945324,
+            "aesthetic": 4.19172
+          },
+          "white": {
+            "consistency": 0.8242564,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.769148,
+            "aesthetic": 3.80024
+          },
+          "detail": {
+            "consistency": 0.7770125999999999,
+            "aesthetic": 3.9916399999999994
+          }
+        }
+      }
+    ],
+    "唇妆": [
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8560034375,
+        "aesthetic": 3.8513416666666664,
+        "render": 5.736,
+        "render_p50": 5.655099999999999,
+        "render_p95": 6.1325,
+        "elapsed": 8.887625,
+        "elapsed_p50": 8.7442,
+        "elapsed_p95": 9.5742,
+        "views": {
+          "scene": {
+            "consistency": 0.8537255,
+            "aesthetic": 4.0198
+          },
+          "white": {
+            "consistency": 0.96286825,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.79431725,
+            "aesthetic": 3.68145
+          },
+          "detail": {
+            "consistency": 0.81310275,
+            "aesthetic": 3.8527750000000003
+          }
+        }
+      },
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.860377,
+        "aesthetic": 3.888675,
+        "render": 6.245925000000001,
+        "render_p50": 6.25365,
+        "render_p95": 6.807,
+        "elapsed": 9.057775,
+        "elapsed_p50": 9.05965,
+        "elapsed_p95": 10.0138,
+        "views": {
+          "scene": {
+            "consistency": 0.85378,
+            "aesthetic": 4.018075
+          },
+          "white": {
+            "consistency": 0.96286825,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.811757,
+            "aesthetic": 3.795175
+          },
+          "detail": {
+            "consistency": 0.81310275,
+            "aesthetic": 3.8527750000000003
+          }
+        }
+      }
+    ],
+    "头戴式耳机": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8268380000000001,
+        "aesthetic": 4.41202,
+        "render": 6.31658,
+        "render_p50": 6.2003,
+        "render_p95": 7.1204,
+        "elapsed": 9.76066,
+        "elapsed_p50": 9.642,
+        "elapsed_p95": 10.4622,
+        "views": {
+          "scene": {
+            "consistency": 0.8598772,
+            "aesthetic": 4.36072
+          },
+          "white": {
+            "consistency": 0.7871628,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8290146,
+            "aesthetic": 4.2569
+          },
+          "detail": {
+            "consistency": 0.8312974000000001,
+            "aesthetic": 4.61844
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8265907,
+        "aesthetic": 4.445593333333333,
+        "render": 7.20912,
+        "render_p50": 7.1353,
+        "render_p95": 7.7279,
+        "elapsed": 10.50508,
+        "elapsed_p50": 10.3903,
+        "elapsed_p95": 11.1289,
+        "views": {
+          "scene": {
+            "consistency": 0.8580962,
+            "aesthetic": 4.40888
+          },
+          "white": {
+            "consistency": 0.7871628,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8298064,
+            "aesthetic": 4.30946
+          },
+          "detail": {
+            "consistency": 0.8312974000000001,
+            "aesthetic": 4.61844
+          }
+        }
+      }
+    ],
+    "小零食": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.7927246,
+        "aesthetic": 3.11616,
+        "render": 8.93372,
+        "render_p50": 7.9154,
+        "render_p95": 11.468,
+        "elapsed": 14.87236,
+        "elapsed_p50": 13.7332,
+        "elapsed_p95": 17.9755,
+        "views": {
+          "scene": {
+            "consistency": 0.7952678,
+            "aesthetic": 3.25842
+          },
+          "white": {
+            "consistency": 0.7574986,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8064703999999999,
+            "aesthetic": 2.91736
+          },
+          "detail": {
+            "consistency": 0.8116616000000001,
+            "aesthetic": 3.1727
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.7923365,
+        "aesthetic": 3.1721266666666663,
+        "render": 9.64678,
+        "render_p50": 8.5619,
+        "render_p95": 12.2477,
+        "elapsed": 15.417860000000001,
+        "elapsed_p50": 14.2588,
+        "elapsed_p95": 18.6281,
+        "views": {
+          "scene": {
+            "consistency": 0.7952678,
+            "aesthetic": 3.25842
+          },
+          "white": {
+            "consistency": 0.7574986,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.804918,
+            "aesthetic": 3.0852600000000003
+          },
+          "detail": {
+            "consistency": 0.8116616000000001,
+            "aesthetic": 3.1727
+          }
+        }
+      }
+    ],
+    "彩妆": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 0.72,
+        "consistency": 0.7737095500000001,
+        "aesthetic": 3.9147266666666667,
+        "render": 7.1328000000000005,
+        "render_p50": 6.7473,
+        "render_p95": 9.3303,
+        "elapsed": 10.940180000000002,
+        "elapsed_p50": 10.8015,
+        "elapsed_p95": 12.7858,
+        "views": {
+          "scene": {
+            "consistency": 0.7854646,
+            "aesthetic": 4.16808
+          },
+          "white": {
+            "consistency": 0.8161761999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7502646000000001,
+            "aesthetic": 3.665
+          },
+          "detail": {
+            "consistency": 0.7429328,
+            "aesthetic": 3.9111
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 0.9199999999999999,
+        "consistency": 0.77459075,
+        "aesthetic": 3.92164,
+        "render": 7.657640000000001,
+        "render_p50": 7.154,
+        "render_p95": 10.3291,
+        "elapsed": 11.36054,
+        "elapsed_p50": 10.8051,
+        "elapsed_p95": 13.7943,
+        "views": {
+          "scene": {
+            "consistency": 0.7849196,
+            "aesthetic": 4.17164
+          },
+          "white": {
+            "consistency": 0.8161761999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7542202,
+            "aesthetic": 3.67926
+          },
+          "detail": {
+            "consistency": 0.743047,
+            "aesthetic": 3.91402
+          }
+        }
+      }
+    ],
+    "手提包": [
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.86481975,
+        "aesthetic": 3.5193499999999998,
+        "render": 5.83835,
+        "render_p50": 6.0302,
+        "render_p95": 6.2375,
+        "elapsed": 8.354175,
+        "elapsed_p50": 8.553550000000001,
+        "elapsed_p95": 9.2074,
+        "views": {
+          "scene": {
+            "consistency": 0.8337982500000001,
+            "aesthetic": 3.548175
+          },
+          "white": {
+            "consistency": 0.9737247499999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8256725,
+            "aesthetic": 3.37195
+          },
+          "detail": {
+            "consistency": 0.8260835,
+            "aesthetic": 3.637925
+          }
+        }
+      },
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.866509625,
+        "aesthetic": 3.526233333333333,
+        "render": 5.955675,
+        "render_p50": 5.9142,
+        "render_p95": 6.659,
+        "elapsed": 8.3037,
+        "elapsed_p50": 8.45265,
+        "elapsed_p95": 8.8582,
+        "views": {
+          "scene": {
+            "consistency": 0.83475,
+            "aesthetic": 3.570625
+          },
+          "white": {
+            "consistency": 0.9737247499999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8314192499999999,
+            "aesthetic": 3.34035
+          },
+          "detail": {
+            "consistency": 0.8261445000000001,
+            "aesthetic": 3.667725
+          }
+        }
+      }
+    ],
+    "手机壳": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8278475000000001,
+        "aesthetic": 3.7680533333333335,
+        "render": 5.99714,
+        "render_p50": 5.8713,
+        "render_p95": 7.3151,
+        "elapsed": 9.16126,
+        "elapsed_p50": 8.4815,
+        "elapsed_p95": 11.9292,
+        "views": {
+          "scene": {
+            "consistency": 0.8450222000000001,
+            "aesthetic": 3.75544
+          },
+          "white": {
+            "consistency": 0.819987,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8261856,
+            "aesthetic": 3.7823599999999997
+          },
+          "detail": {
+            "consistency": 0.8201952,
+            "aesthetic": 3.76636
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8273118500000001,
+        "aesthetic": 3.76802,
+        "render": 7.3814400000000004,
+        "render_p50": 7.4079,
+        "render_p95": 9.5298,
+        "elapsed": 10.5153,
+        "elapsed_p50": 10.0938,
+        "elapsed_p95": 14.0271,
+        "views": {
+          "scene": {
+            "consistency": 0.8450222000000001,
+            "aesthetic": 3.75544
+          },
+          "white": {
+            "consistency": 0.819987,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.824043,
+            "aesthetic": 3.78226
+          },
+          "detail": {
+            "consistency": 0.8201952,
+            "aesthetic": 3.76636
+          }
+        }
+      }
+    ],
+    "手表": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.86004895,
+        "aesthetic": 3.79662,
+        "render": 5.92086,
+        "render_p50": 5.908,
+        "render_p95": 6.0041,
+        "elapsed": 9.42128,
+        "elapsed_p50": 9.3978,
+        "elapsed_p95": 9.6955,
+        "views": {
+          "scene": {
+            "consistency": 0.8525436,
+            "aesthetic": 3.72866
+          },
+          "white": {
+            "consistency": 0.9202389999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8366125999999999,
+            "aesthetic": 3.6348399999999996
+          },
+          "detail": {
+            "consistency": 0.8308006000000001,
+            "aesthetic": 4.0263599999999995
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8609742499999999,
+        "aesthetic": 3.8014400000000004,
+        "render": 7.1684,
+        "render_p50": 7.1009,
+        "render_p95": 7.435,
+        "elapsed": 10.7006,
+        "elapsed_p50": 10.7826,
+        "elapsed_p95": 11.0428,
+        "views": {
+          "scene": {
+            "consistency": 0.8525436,
+            "aesthetic": 3.72866
+          },
+          "white": {
+            "consistency": 0.9202389999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8403138,
+            "aesthetic": 3.6493
+          },
+          "detail": {
+            "consistency": 0.8308006000000001,
+            "aesthetic": 4.0263599999999995
+          }
+        }
+      }
+    ],
+    "护肤品": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8158884499999999,
+        "aesthetic": 3.931,
+        "render": 6.55776,
+        "render_p50": 6.5755,
+        "render_p95": 7.0279,
+        "elapsed": 11.5375,
+        "elapsed_p50": 11.0885,
+        "elapsed_p95": 13.6269,
+        "views": {
+          "scene": {
+            "consistency": 0.8199754,
+            "aesthetic": 3.96284
+          },
+          "white": {
+            "consistency": 0.8721197999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7894498000000001,
+            "aesthetic": 3.79476
+          },
+          "detail": {
+            "consistency": 0.7820088000000001,
+            "aesthetic": 4.0354
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8142528500000001,
+        "aesthetic": 3.982326666666667,
+        "render": 6.7598,
+        "render_p50": 6.6314,
+        "render_p95": 7.2138,
+        "elapsed": 11.76078,
+        "elapsed_p50": 11.6313,
+        "elapsed_p95": 13.5147,
+        "views": {
+          "scene": {
+            "consistency": 0.8114623999999999,
+            "aesthetic": 4.0059000000000005
+          },
+          "white": {
+            "consistency": 0.8721197999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7916302,
+            "aesthetic": 3.90494
+          },
+          "detail": {
+            "consistency": 0.781799,
+            "aesthetic": 4.0361400000000005
+          }
+        }
+      }
+    ],
+    "水瓶": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8426961000000001,
+        "aesthetic": 3.7602933333333333,
+        "render": 5.79392,
+        "render_p50": 5.8155,
+        "render_p95": 5.8733,
+        "elapsed": 9.2956,
+        "elapsed_p50": 9.3506,
+        "elapsed_p95": 9.5357,
+        "views": {
+          "scene": {
+            "consistency": 0.8568104,
+            "aesthetic": 3.7293
+          },
+          "white": {
+            "consistency": 0.8890129999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8157220000000001,
+            "aesthetic": 3.75776
+          },
+          "detail": {
+            "consistency": 0.809239,
+            "aesthetic": 3.7938199999999993
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.84321825,
+        "aesthetic": 3.7765533333333337,
+        "render": 6.21058,
+        "render_p50": 6.2601,
+        "render_p95": 6.4181,
+        "elapsed": 9.51668,
+        "elapsed_p50": 9.6089,
+        "elapsed_p95": 9.8736,
+        "views": {
+          "scene": {
+            "consistency": 0.8568104,
+            "aesthetic": 3.7293
+          },
+          "white": {
+            "consistency": 0.8890129999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8157220000000001,
+            "aesthetic": 3.75776
+          },
+          "detail": {
+            "consistency": 0.8113276,
+            "aesthetic": 3.8426
+          }
+        }
+      }
+    ],
+    "游戏耳机": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8261785500000001,
+        "aesthetic": 4.042713333333333,
+        "render": 6.40846,
+        "render_p50": 6.5769,
+        "render_p95": 6.8747,
+        "elapsed": 9.60938,
+        "elapsed_p50": 9.5524,
+        "elapsed_p95": 10.0877,
+        "views": {
+          "scene": {
+            "consistency": 0.8289555999999999,
+            "aesthetic": 4.15866
+          },
+          "white": {
+            "consistency": 0.8119544,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8285883999999999,
+            "aesthetic": 4.0815
+          },
+          "detail": {
+            "consistency": 0.8352158,
+            "aesthetic": 3.88798
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.82656215,
+        "aesthetic": 4.068786666666666,
+        "render": 6.55738,
+        "render_p50": 6.4954,
+        "render_p95": 6.7066,
+        "elapsed": 9.72466,
+        "elapsed_p50": 9.7428,
+        "elapsed_p95": 9.9988,
+        "views": {
+          "scene": {
+            "consistency": 0.8289555999999999,
+            "aesthetic": 4.15866
+          },
+          "white": {
+            "consistency": 0.8119544,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8268128000000001,
+            "aesthetic": 4.097440000000001
+          },
+          "detail": {
+            "consistency": 0.8385258,
+            "aesthetic": 3.95026
+          }
+        }
+      }
+    ],
+    "背包": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8607562,
+        "aesthetic": 3.3099600000000002,
+        "render": 6.1887799999999995,
+        "render_p50": 6.2212,
+        "render_p95": 6.326,
+        "elapsed": 9.607240000000001,
+        "elapsed_p50": 9.7266,
+        "elapsed_p95": 9.943,
+        "views": {
+          "scene": {
+            "consistency": 0.8521872,
+            "aesthetic": 3.4329
+          },
+          "white": {
+            "consistency": 0.920439,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8438036,
+            "aesthetic": 3.0752800000000002
+          },
+          "detail": {
+            "consistency": 0.826595,
+            "aesthetic": 3.4217
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8608176500000001,
+        "aesthetic": 3.3218666666666663,
+        "render": 7.01854,
+        "render_p50": 7.0482,
+        "render_p95": 7.3794,
+        "elapsed": 10.23694,
+        "elapsed_p50": 10.189,
+        "elapsed_p95": 10.7292,
+        "views": {
+          "scene": {
+            "consistency": 0.8521606,
+            "aesthetic": 3.4329
+          },
+          "white": {
+            "consistency": 0.920439,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.844076,
+            "aesthetic": 3.1109999999999998
+          },
+          "detail": {
+            "consistency": 0.826595,
+            "aesthetic": 3.4217
+          }
+        }
+      }
+    ],
+    "运动裤": [
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8368908125,
+        "aesthetic": 3.297675,
+        "render": 6.049875,
+        "render_p50": 6.06565,
+        "render_p95": 6.1266,
+        "elapsed": 9.1674,
+        "elapsed_p50": 9.174900000000001,
+        "elapsed_p95": 9.4123,
+        "views": {
+          "scene": {
+            "consistency": 0.834082,
+            "aesthetic": 3.282525
+          },
+          "white": {
+            "consistency": 0.9146274999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.796006,
+            "aesthetic": 3.149775
+          },
+          "detail": {
+            "consistency": 0.80284775,
+            "aesthetic": 3.460725
+          }
+        }
+      },
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.84513225,
+        "aesthetic": 3.3149333333333333,
+        "render": 6.5861,
+        "render_p50": 6.6027000000000005,
+        "render_p95": 6.7335,
+        "elapsed": 8.75365,
+        "elapsed_p50": 8.79035,
+        "elapsed_p95": 8.8626,
+        "views": {
+          "scene": {
+            "consistency": 0.83136875,
+            "aesthetic": 3.2634749999999997
+          },
+          "white": {
+            "consistency": 0.9146274999999999,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.83308725,
+            "aesthetic": 3.2279
+          },
+          "detail": {
+            "consistency": 0.8014455,
+            "aesthetic": 3.453425
+          }
+        }
+      }
+    ],
+    "运动鞋": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8495172999999999,
+        "aesthetic": 3.4724733333333333,
+        "render": 7.139480000000001,
+        "render_p50": 5.795,
+        "render_p95": 9.3818,
+        "elapsed": 9.718900000000001,
+        "elapsed_p50": 9.2719,
+        "elapsed_p95": 11.7363,
+        "views": {
+          "scene": {
+            "consistency": 0.8332322,
+            "aesthetic": 3.47562
+          },
+          "white": {
+            "consistency": 0.9085484000000001,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.823898,
+            "aesthetic": 3.31062
+          },
+          "detail": {
+            "consistency": 0.8323906000000001,
+            "aesthetic": 3.6311799999999996
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.84968135,
+        "aesthetic": 3.4854999999999996,
+        "render": 8.34914,
+        "render_p50": 7.5594,
+        "render_p95": 10.3639,
+        "elapsed": 10.92328,
+        "elapsed_p50": 11.0861,
+        "elapsed_p95": 12.6314,
+        "views": {
+          "scene": {
+            "consistency": 0.8332322,
+            "aesthetic": 3.47562
+          },
+          "white": {
+            "consistency": 0.9085484000000001,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8245542,
+            "aesthetic": 3.3497
+          },
+          "detail": {
+            "consistency": 0.8323906000000001,
+            "aesthetic": 3.6311799999999996
+          }
+        }
+      }
+    ],
+    "键盘": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 0.96,
+        "design": 1.0,
+        "consistency": 0.80822225,
+        "aesthetic": 3.348533333333333,
+        "render": 5.73872,
+        "render_p50": 5.6958,
+        "render_p95": 6.0891,
+        "elapsed": 9.36976,
+        "elapsed_p50": 9.3966,
+        "elapsed_p95": 10.3874,
+        "views": {
+          "scene": {
+            "consistency": 0.8068618000000001,
+            "aesthetic": 3.50368
+          },
+          "white": {
+            "consistency": 0.8794716000000001,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7525156,
+            "aesthetic": 3.0353
+          },
+          "detail": {
+            "consistency": 0.7940400000000001,
+            "aesthetic": 3.5066200000000003
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 0.96,
+        "design": 1.0,
+        "consistency": 0.8150620500000001,
+        "aesthetic": 3.3802999999999996,
+        "render": 6.635800000000001,
+        "render_p50": 6.6555,
+        "render_p95": 7.1874,
+        "elapsed": 10.15394,
+        "elapsed_p50": 10.0045,
+        "elapsed_p95": 11.0253,
+        "views": {
+          "scene": {
+            "consistency": 0.8068618000000001,
+            "aesthetic": 3.50368
+          },
+          "white": {
+            "consistency": 0.8794716000000001,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.7798748,
+            "aesthetic": 3.1306
+          },
+          "detail": {
+            "consistency": 0.7940400000000001,
+            "aesthetic": 3.5066200000000003
+          }
+        }
+      }
+    ],
+    "随行杯": [
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8514749375,
+        "aesthetic": 4.076816666666667,
+        "render": 6.1488,
+        "render_p50": 6.2033000000000005,
+        "render_p95": 6.3929,
+        "elapsed": 9.820175,
+        "elapsed_p50": 9.8507,
+        "elapsed_p95": 10.2864,
+        "views": {
+          "scene": {
+            "consistency": 0.8672205,
+            "aesthetic": 3.9941
+          },
+          "white": {
+            "consistency": 0.81120675,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.86848075,
+            "aesthetic": 3.9209750000000003
+          },
+          "detail": {
+            "consistency": 0.8589917499999999,
+            "aesthetic": 4.3153749999999995
+          }
+        }
+      },
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8527501875,
+        "aesthetic": 4.096058333333334,
+        "render": 6.2531,
+        "render_p50": 6.33495,
+        "render_p95": 6.8991,
+        "elapsed": 9.632175,
+        "elapsed_p50": 9.6926,
+        "elapsed_p95": 10.5786,
+        "views": {
+          "scene": {
+            "consistency": 0.8672205,
+            "aesthetic": 3.9941
+          },
+          "white": {
+            "consistency": 0.81120675,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.87358175,
+            "aesthetic": 3.9787
+          },
+          "detail": {
+            "consistency": 0.8589917499999999,
+            "aesthetic": 4.3153749999999995
+          }
+        }
+      }
+    ],
+    "音箱": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.80967905,
+        "aesthetic": 4.01722,
+        "render": 6.5464,
+        "render_p50": 6.6326,
+        "render_p95": 7.2337,
+        "elapsed": 10.37068,
+        "elapsed_p50": 10.2987,
+        "elapsed_p95": 10.7926,
+        "views": {
+          "scene": {
+            "consistency": 0.8070938,
+            "aesthetic": 4.109
+          },
+          "white": {
+            "consistency": 0.8442238,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.79035,
+            "aesthetic": 3.87742
+          },
+          "detail": {
+            "consistency": 0.7970486,
+            "aesthetic": 4.06524
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.8150719000000001,
+        "aesthetic": 3.9946399999999995,
+        "render": 7.0547200000000005,
+        "render_p50": 6.9172,
+        "render_p95": 7.6756,
+        "elapsed": 10.08508,
+        "elapsed_p50": 10.0377,
+        "elapsed_p95": 11.0309,
+        "views": {
+          "scene": {
+            "consistency": 0.8056398,
+            "aesthetic": 4.1304
+          },
+          "white": {
+            "consistency": 0.8442238,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8133754,
+            "aesthetic": 3.7882800000000003
+          },
+          "detail": {
+            "consistency": 0.7970486,
+            "aesthetic": 4.06524
+          }
+        }
+      }
+    ],
+    "香水": [
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.84989935,
+        "aesthetic": 4.417713333333333,
+        "render": 5.852,
+        "render_p50": 5.7121,
+        "render_p95": 6.8479,
+        "elapsed": 10.4536,
+        "elapsed_p50": 10.1606,
+        "elapsed_p95": 12.5937,
+        "views": {
+          "scene": {
+            "consistency": 0.871039,
+            "aesthetic": 4.48294
+          },
+          "white": {
+            "consistency": 0.8002174,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8595086000000001,
+            "aesthetic": 4.2724400000000005
+          },
+          "detail": {
+            "consistency": 0.8688324,
+            "aesthetic": 4.49776
+          }
+        }
+      },
+      {
+        "n": 5,
+        "success": 5,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.85093025,
+        "aesthetic": 4.458026666666667,
+        "render": 6.83232,
+        "render_p50": 6.6718,
+        "render_p95": 8.1218,
+        "elapsed": 11.047839999999999,
+        "elapsed_p50": 10.6173,
+        "elapsed_p95": 13.7301,
+        "views": {
+          "scene": {
+            "consistency": 0.871039,
+            "aesthetic": 4.48294
+          },
+          "white": {
+            "consistency": 0.8002174,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.8636322,
+            "aesthetic": 4.39338
+          },
+          "detail": {
+            "consistency": 0.8688324,
+            "aesthetic": 4.49776
+          }
+        }
+      }
+    ],
+    "鼠标": [
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.80644075,
+        "aesthetic": 3.6648500000000004,
+        "render": 5.732425,
+        "render_p50": 5.69445,
+        "render_p95": 6.6061,
+        "elapsed": 9.4672,
+        "elapsed_p50": 9.61035,
+        "elapsed_p95": 10.714,
+        "views": {
+          "scene": {
+            "consistency": 0.84532925,
+            "aesthetic": 3.7298
+          },
+          "white": {
+            "consistency": 0.793675,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.797972,
+            "aesthetic": 3.262375
+          },
+          "detail": {
+            "consistency": 0.78878675,
+            "aesthetic": 4.002375000000001
+          }
+        }
+      },
+      {
+        "n": 4,
+        "success": 4,
+        "manual": 0,
+        "identified": 1.0,
+        "api_cny": 0.0,
+        "unknown_cost": 0,
+        "requests": 0,
+        "tokens": 0,
+        "subject_p1": 1.0,
+        "subject_coverage": 1.0,
+        "design_p1": 1.0,
+        "design_coverage": 1.0,
+        "subject": 1.0,
+        "design": 1.0,
+        "consistency": 0.81101175,
+        "aesthetic": 3.7162833333333336,
+        "render": 6.360425,
+        "render_p50": 6.3526,
+        "render_p95": 7.3196,
+        "elapsed": 9.54045,
+        "elapsed_p50": 9.646149999999999,
+        "elapsed_p95": 10.5992,
+        "views": {
+          "scene": {
+            "consistency": 0.84532925,
+            "aesthetic": 3.7298
+          },
+          "white": {
+            "consistency": 0.793675,
+            "aesthetic": null
+          },
+          "feature": {
+            "consistency": 0.816256,
+            "aesthetic": 3.416675
+          },
+          "detail": {
+            "consistency": 0.78878675,
+            "aesthetic": 4.002375000000001
+          }
+        }
+      }
+    ]
+  },
+  "errors": [
+    [],
+    []
+  ],
+  "pixels": [
+    {
+      "n": 100,
+      "flagged": 0,
+      "layout_count": 10,
+      "enlarged_count": 57,
+      "white_extent": 0.9111898,
+      "white_occupancy": 0.36210180000000003,
+      "border_clean": 1.0,
+      "center_offset": 0.008104,
+      "minimum_difference": 0.224965,
+      "layout_similarity": 0.1316195,
+      "enlargement": 3.24305
+    },
+    {
+      "n": 100,
+      "flagged": 0,
+      "layout_count": 9,
+      "enlarged_count": 57,
+      "white_extent": 0.9111898,
+      "white_occupancy": 0.36210180000000003,
+      "border_clean": 1.0,
+      "center_offset": 0.008104,
+      "minimum_difference": 0.2251427,
+      "layout_similarity": 0.16542639999999997,
+      "enlargement": 3.24305
+    }
+  ],
+  "diagnostics": {
+    "similar": 0.55,
+    "large": 4.0
+  },
+  "pixel_scorer_sha256": "24e8a3b64f3edf6c78adbafabef471a72b61e237d2ad918429d5bcee89e472b1",
+  "layout_scorer_sha256": "eba29e6910a0c062b857f9a1230c3d5422705e49a91e9759fe18052646970587",
+  "stage21": {
+    "blind": false,
+    "reviews": {
+      "retained": 59,
+      "replaced": 31,
+      "passed": 10
+    },
+    "diversity": {
+      "n": 100,
+      "before": 0.1772971486975439,
+      "after": 0.17198908041231334,
+      "ci95": [
+        -0.017186869283264967,
+        0.005682529303245244
+      ],
+      "less": 26,
+      "more": 26
+    },
+    "assets": 46,
+    "products": 42,
+    "categories": {
+      "头戴式耳机": 5,
+      "入耳式耳机": 9,
+      "香水": 4,
+      "彩妆": 1,
+      "音箱": 5,
+      "手提包": 4,
+      "充电宝": 1,
+      "背包": 2,
+      "游戏耳机": 2,
+      "运动裤": 4,
+      "唇妆": 5,
+      "护肤品": 3,
+      "手机壳": 1
+    },
+    "retrieved": 50,
+    "changed": 52,
+    "delta_sha256": "2b0c288a9a363afd4f53ef00e574b2a1dd38375031b488b7984809c395eb8671"
+  },
+  "supply": {
+    "充电器": {
+      "design": {
+        "assets": 32,
+        "products": 19
+      },
+      "subject": {
+        "assets": 45,
+        "products": 45
+      }
+    },
+    "充电宝": {
+      "design": {
+        "assets": 24,
+        "products": 15
+      },
+      "subject": {
+        "assets": 44,
+        "products": 44
+      }
+    },
+    "入耳式耳机": {
+      "design": {
+        "assets": 44,
+        "products": 28
+      },
+      "subject": {
+        "assets": 67,
+        "products": 67
+      }
+    },
+    "唇妆": {
+      "design": {
+        "assets": 19,
+        "products": 12
+      },
+      "subject": {
+        "assets": 35,
+        "products": 35
+      }
+    },
+    "头戴式耳机": {
+      "design": {
+        "assets": 33,
+        "products": 21
+      },
+      "subject": {
+        "assets": 61,
+        "products": 61
+      }
+    },
+    "小零食": {
+      "design": {
+        "assets": 118,
+        "products": 100
+      },
+      "subject": {
+        "assets": 125,
+        "products": 125
+      }
+    },
+    "彩妆": {
+      "design": {
+        "assets": 12,
+        "products": 7
+      },
+      "subject": {
+        "assets": 28,
+        "products": 28
+      }
+    },
+    "手提包": {
+      "design": {
+        "assets": 37,
+        "products": 23
+      },
+      "subject": {
+        "assets": 53,
+        "products": 53
+      }
+    },
+    "手机壳": {
+      "design": {
+        "assets": 26,
+        "products": 17
+      },
+      "subject": {
+        "assets": 54,
+        "products": 54
+      }
+    },
+    "手表": {
+      "design": {
+        "assets": 34,
+        "products": 19
+      },
+      "subject": {
+        "assets": 34,
+        "products": 34
+      }
+    },
+    "护肤品": {
+      "design": {
+        "assets": 35,
+        "products": 22
+      },
+      "subject": {
+        "assets": 49,
+        "products": 49
+      }
+    },
+    "水瓶": {
+      "design": {
+        "assets": 30,
+        "products": 16
+      },
+      "subject": {
+        "assets": 46,
+        "products": 46
+      }
+    },
+    "游戏耳机": {
+      "design": {
+        "assets": 33,
+        "products": 19
+      },
+      "subject": {
+        "assets": 46,
+        "products": 46
+      }
+    },
+    "电动牙刷": {
+      "design": {
+        "assets": 4,
+        "products": 2
+      },
+      "subject": {
+        "assets": 4,
+        "products": 4
+      }
+    },
+    "背包": {
+      "design": {
+        "assets": 27,
+        "products": 17
+      },
+      "subject": {
+        "assets": 63,
+        "products": 63
+      }
+    },
+    "运动裤": {
+      "design": {
+        "assets": 43,
+        "products": 19
+      },
+      "subject": {
+        "assets": 38,
+        "products": 38
+      }
+    },
+    "运动鞋": {
+      "design": {
+        "assets": 45,
+        "products": 25
+      },
+      "subject": {
+        "assets": 51,
+        "products": 51
+      }
+    },
+    "键盘": {
+      "design": {
+        "assets": 37,
+        "products": 21
+      },
+      "subject": {
+        "assets": 59,
+        "products": 59
+      }
+    },
+    "随行杯": {
+      "design": {
+        "assets": 32,
+        "products": 18
+      },
+      "subject": {
+        "assets": 48,
+        "products": 48
+      }
+    },
+    "音箱": {
+      "design": {
+        "assets": 45,
+        "products": 29
+      },
+      "subject": {
+        "assets": 63,
+        "products": 63
+      }
+    },
+    "香水": {
+      "design": {
+        "assets": 27,
+        "products": 16
+      },
+      "subject": {
+        "assets": 44,
+        "products": 44
+      }
+    },
+    "鼠标": {
+      "design": {
+        "assets": 44,
+        "products": 25
+      },
+      "subject": {
+        "assets": 57,
+        "products": 57
+      }
+    }
+  }
+}

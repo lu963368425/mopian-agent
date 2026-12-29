@@ -1,0 +1,774 @@
+{
+  "baseline": {
+    "attempts": 3,
+    "returned": 2,
+    "reviewed": 3,
+    "eligible": 2,
+    "selected": 0,
+    "rate": 0.0
+  },
+  "p7_hash": "85cddd3d61104bda5d58642cff9363bc6656a99c328b8bfdfd454d82717d6de8",
+  "initial": {
+    "attempts": 3,
+    "eligible": 1,
+    "selected": 0,
+    "edits": 0,
+    "drafts": 4,
+    "passed": 0,
+    "reviewed": 0,
+    "finalists": 0
+  },
+  "round": {
+    "attempts": 3,
+    "eligible": 2,
+    "selected": 1,
+    "edits": 0,
+    "drafts": 8,
+    "passed": 3,
+    "reviewed": 3,
+    "finalists": 3
+  },
+  "final": {
+    "attempts": 3,
+    "eligible": 2,
+    "selected": 1,
+    "edits": 0,
+    "drafts": 8,
+    "passed": 3,
+    "reviewed": 3,
+    "finalists": 3
+  },
+  "cases": [
+    {
+      "id": "B010",
+      "category": "充电宝",
+      "fact": "自带线",
+      "before": {
+        "copy": {
+          "headline": "出差少收一根线",
+          "subtitle": "自带充电线，和电源一起装包"
+        },
+        "choice": "消费场景",
+        "grades": [
+          2,
+          2,
+          2
+        ]
+      },
+      "first": {
+        "choice": "原稿",
+        "copy": {
+          "headline": "少带一根线",
+          "subtitle": "自带充电线，出门少操心"
+        },
+        "process": {
+          "observation": "未确认主卖点",
+          "seen": [
+            "顶部线缆成环",
+            "圆角机身"
+          ],
+          "writing": "未调用",
+          "returned": 0,
+          "passed": 0,
+          "reviewed": 0,
+          "reasons": {}
+        },
+        "review": "未调用",
+        "lines": [],
+        "scores": [],
+        "sent": 0,
+        "finalists": 0,
+        "eligible": false,
+        "model": false,
+        "edited": false
+      },
+      "after": {
+        "choice": "DeepSeek · 选择",
+        "copy": {
+          "headline": "挑线看怎么收",
+          "subtitle": "自带充电线，成环收好不散乱"
+        },
+        "process": {
+          "observation": "本品文字与实拍交叉确认",
+          "seen": [
+            "顶部线缆成环",
+            "圆角机身"
+          ],
+          "writing": "已返回",
+          "returned": 4,
+          "passed": 3,
+          "reviewed": 3,
+          "reasons": {
+            "遗漏关键卖点": 1
+          }
+        },
+        "review": "独立模型评审完成",
+        "lines": [
+          {
+            "angle": "场景",
+            "headline": "通勤路上不找线",
+            "subtitle": "自带充电线，包里少翻一次"
+          },
+          {
+            "angle": "减负",
+            "headline": "出差打包少收线",
+            "subtitle": "自带充电线，少收一根不惦记"
+          },
+          {
+            "angle": "细节",
+            "headline": "顶部线缆成环",
+            "subtitle": "圆角机身，握在手里不硌"
+          },
+          {
+            "angle": "选择",
+            "headline": "挑线看怎么收",
+            "subtitle": "自带充电线，成环收好不散乱"
+          }
+        ],
+        "scores": [
+          {
+            "copy": {
+              "headline": "挑线看怎么收",
+              "subtitle": "自带充电线，成环收好不散乱"
+            },
+            "choice": "DeepSeek · 选择",
+            "grades": [
+              3,
+              2,
+              2
+            ],
+            "total": 20
+          },
+          {
+            "copy": {
+              "headline": "出差少收一根线",
+              "subtitle": "自带充电线，和电源一起装包"
+            },
+            "choice": "消费场景",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "出差打包少收线",
+              "subtitle": "自带充电线，少收一根不惦记"
+            },
+            "choice": "DeepSeek · 减负",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "线又落在家里？",
+              "subtitle": "这次充电线自带，出门少找一样"
+            },
+            "choice": "日常对话",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "线跟电源一起走",
+              "subtitle": "自带充电线，行李少一件零散物"
+            },
+            "choice": "设计叙事",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "通勤路上不找线",
+              "subtitle": "自带充电线，包里少翻一次"
+            },
+            "choice": "DeepSeek · 场景",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "少带一根线",
+              "subtitle": "自带充电线，出门少操心"
+            },
+            "choice": "原稿",
+            "grades": [
+              1,
+              1,
+              2
+            ],
+            "total": 13
+          },
+          {
+            "copy": {
+              "headline": "自带充电线",
+              "subtitle": "电源和线，一次收进包里"
+            },
+            "choice": "产品说明",
+            "grades": [
+              1,
+              1,
+              1
+            ],
+            "total": 11
+          }
+        ],
+        "sent": 8,
+        "finalists": 3,
+        "eligible": true,
+        "model": true,
+        "edited": false,
+        "grades": [
+          3,
+          2,
+          2
+        ]
+      },
+      "continued": true,
+      "supplement": false
+    },
+    {
+      "id": "B013",
+      "category": "唇妆",
+      "fact": "唇妆试色",
+      "before": {
+        "copy": {
+          "headline": "挑唇色，别只看膏体",
+          "subtitle": "对照试色，选你想要的深浅"
+        },
+        "choice": "消费场景",
+        "grades": [
+          2,
+          2,
+          2
+        ]
+      },
+      "first": {
+        "choice": "产品说明",
+        "copy": {
+          "headline": "唇色深浅对照",
+          "subtitle": "并排看试色，再选日常用色"
+        },
+        "process": {
+          "observation": "已确认",
+          "seen": [
+            "唇妆试色",
+            "膏体旁有涂抹色块"
+          ],
+          "writing": "已返回",
+          "returned": 4,
+          "passed": 0,
+          "reviewed": 0,
+          "reasons": {
+            "主副句长度": 4
+          }
+        },
+        "review": "独立模型评审完成",
+        "lines": [
+          {
+            "angle": "场景",
+            "headline": "晨间挑色先看这一抹",
+            "subtitle": "膏体旁边有一块试色，出门前对着窗光再选，购买理由：让挑色时把两处信息放在一起看。"
+          },
+          {
+            "angle": "减负",
+            "headline": "少翻一层色卡",
+            "subtitle": "膏体与旁边的试色同框，省去另找色卡对照的一步，购买理由：挑色时能直接对照两处。"
+          },
+          {
+            "angle": "细节",
+            "headline": "膏体旁那一抹",
+            "subtitle": "紧挨膏体的试色色块，方便把唇色和试色放在一起看，购买理由：购买前可对照膏体与涂抹色块。"
+          },
+          {
+            "angle": "选择",
+            "headline": "挑色时多看一眼",
+            "subtitle": "购买前把膏体和旁边的试色并排对照，再决定选哪一支，购买理由：两处信息都可见，方便比较区别。"
+          }
+        ],
+        "scores": [
+          {
+            "copy": {
+              "headline": "唇色深浅对照",
+              "subtitle": "并排看试色，再选日常用色"
+            },
+            "choice": "产品说明",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "从浅到深看唇色",
+              "subtitle": "试色并排，差别更直观"
+            },
+            "choice": "设计叙事",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "上唇是什么颜色？",
+              "subtitle": "对照唇部试色，再挑深浅"
+            },
+            "choice": "购买理由",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "挑唇色，别只看膏体",
+              "subtitle": "对照试色，选你想要的深浅"
+            },
+            "choice": "消费场景",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "今天想涂哪一支？",
+              "subtitle": "对照唇妆试色，先挑深浅"
+            },
+            "choice": "日常对话",
+            "grades": [
+              1,
+              1,
+              2
+            ],
+            "total": 13
+          },
+          {
+            "copy": {
+              "headline": "试色对照",
+              "subtitle": "对照唇色深浅，挑日常用的那一支"
+            },
+            "choice": "原稿",
+            "grades": [
+              1,
+              1,
+              1
+            ],
+            "total": 11
+          }
+        ],
+        "sent": 6,
+        "finalists": 0,
+        "eligible": true,
+        "model": false,
+        "edited": false
+      },
+      "after": {
+        "choice": "产品说明",
+        "copy": {
+          "headline": "唇色深浅对照",
+          "subtitle": "并排看试色，再选日常用色"
+        },
+        "process": {
+          "observation": "已确认",
+          "seen": [
+            "唇妆试色",
+            "膏体旁有涂抹色块"
+          ],
+          "writing": "已返回",
+          "returned": 4,
+          "passed": 0,
+          "reviewed": 0,
+          "reasons": {
+            "主副句长度": 4
+          }
+        },
+        "review": "独立模型评审完成",
+        "lines": [
+          {
+            "angle": "场景",
+            "headline": "晨间挑色先看这一抹",
+            "subtitle": "膏体旁边有一块试色，出门前对着窗光再选，购买理由：让挑色时把两处信息放在一起看。"
+          },
+          {
+            "angle": "减负",
+            "headline": "少翻一层色卡",
+            "subtitle": "膏体与旁边的试色同框，省去另找色卡对照的一步，购买理由：挑色时能直接对照两处。"
+          },
+          {
+            "angle": "细节",
+            "headline": "膏体旁那一抹",
+            "subtitle": "紧挨膏体的试色色块，方便把唇色和试色放在一起看，购买理由：购买前可对照膏体与涂抹色块。"
+          },
+          {
+            "angle": "选择",
+            "headline": "挑色时多看一眼",
+            "subtitle": "购买前把膏体和旁边的试色并排对照，再决定选哪一支，购买理由：两处信息都可见，方便比较区别。"
+          }
+        ],
+        "scores": [
+          {
+            "copy": {
+              "headline": "唇色深浅对照",
+              "subtitle": "并排看试色，再选日常用色"
+            },
+            "choice": "产品说明",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "从浅到深看唇色",
+              "subtitle": "试色并排，差别更直观"
+            },
+            "choice": "设计叙事",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "上唇是什么颜色？",
+              "subtitle": "对照唇部试色，再挑深浅"
+            },
+            "choice": "购买理由",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "挑唇色，别只看膏体",
+              "subtitle": "对照试色，选你想要的深浅"
+            },
+            "choice": "消费场景",
+            "grades": [
+              2,
+              2,
+              2
+            ],
+            "total": 18
+          },
+          {
+            "copy": {
+              "headline": "今天想涂哪一支？",
+              "subtitle": "对照唇妆试色，先挑深浅"
+            },
+            "choice": "日常对话",
+            "grades": [
+              1,
+              1,
+              2
+            ],
+            "total": 13
+          },
+          {
+            "copy": {
+              "headline": "试色对照",
+              "subtitle": "对照唇色深浅，挑日常用的那一支"
+            },
+            "choice": "原稿",
+            "grades": [
+              1,
+              1,
+              1
+            ],
+            "total": 11
+          }
+        ],
+        "sent": 6,
+        "finalists": 0,
+        "eligible": true,
+        "model": false,
+        "edited": false,
+        "grades": [
+          2,
+          2,
+          2
+        ]
+      },
+      "continued": false,
+      "supplement": false
+    },
+    {
+      "id": "B001",
+      "category": "入耳式耳机",
+      "fact": "圆形耳塞",
+      "before": {
+        "copy": {
+          "headline": "和耳钉凑一对",
+          "subtitle": "圆形耳塞，呼应耳饰的弧线"
+        },
+        "choice": "定向改写",
+        "grades": null
+      },
+      "first": {
+        "choice": "消费场景",
+        "copy": {
+          "headline": "耳边的圆弧",
+          "subtitle": "圆形耳塞，配上耳饰一起看"
+        },
+        "process": {
+          "observation": "已确认",
+          "seen": [
+            "圆形耳塞",
+            "开盖收纳盒",
+            "盒侧有挂扣"
+          ],
+          "writing": "响应格式无效",
+          "returned": 0,
+          "passed": 0,
+          "reviewed": 0,
+          "reasons": {}
+        },
+        "review": "未调用",
+        "lines": [],
+        "scores": [],
+        "sent": 0,
+        "finalists": 0,
+        "eligible": false,
+        "model": false,
+        "edited": false
+      },
+      "after": {
+        "choice": "消费场景",
+        "copy": {
+          "headline": "耳边的圆弧",
+          "subtitle": "圆形耳塞，配上耳饰一起看"
+        },
+        "process": {
+          "observation": "已确认",
+          "seen": [
+            "圆形耳塞",
+            "开盖收纳盒",
+            "盒侧有挂扣"
+          ],
+          "writing": "响应格式无效",
+          "returned": 0,
+          "passed": 0,
+          "reviewed": 0,
+          "reasons": {}
+        },
+        "review": "未调用",
+        "lines": [],
+        "scores": [],
+        "sent": 0,
+        "finalists": 0,
+        "eligible": false,
+        "model": false,
+        "edited": false,
+        "grades": null
+      },
+      "continued": false,
+      "supplement": false
+    }
+  ],
+  "receipts": [
+    {
+      "sample": "B010",
+      "stage": "p8-live",
+      "sha256": "4e8193304d3c39ba25fcdeea7da00d7ca52b5cb1d1e771ab64070f1372dc422c",
+      "prompts": {
+        "ad_observe": "v1-e1bac6afb38a"
+      },
+      "calls": [
+        {
+          "operation": "copy_facts",
+          "elapsed_ms": 2643,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 281,
+          "output_tokens": 30,
+          "cached_tokens": 0,
+          "total_tokens": 311,
+          "images": 0,
+          "cost_cny": "0",
+          "rate": "request"
+        }
+      ]
+    },
+    {
+      "sample": "B010",
+      "stage": "p8-text",
+      "sha256": "a6ecba7962f3f5cd2a38c78edf70b94d0faa7deec8864613c4607fb3873df75a",
+      "prompts": {
+        "ad_angles": "v2-12f9493dd75b",
+        "ad_blind": "v1-beeed38fa4f3"
+      },
+      "calls": [
+        {
+          "operation": "copy_angles",
+          "elapsed_ms": 1534,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 361,
+          "output_tokens": 77,
+          "cached_tokens": 0,
+          "total_tokens": 438,
+          "images": 0,
+          "cost_cny": "0.0006690",
+          "rate": "offpeak"
+        },
+        {
+          "operation": "copy_judge",
+          "elapsed_ms": 934,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 579,
+          "output_tokens": 166,
+          "cached_tokens": 128,
+          "total_tokens": 745,
+          "images": 0,
+          "cost_cny": "0.001117560",
+          "rate": "offpeak"
+        }
+      ]
+    },
+    {
+      "sample": "B013",
+      "stage": "p8-live",
+      "sha256": "6f6d3cd8a36125e7a2f0c67df5db675561da895e7e84aec6894176b278806e42",
+      "prompts": {
+        "ad_observe": "v1-e1bac6afb38a",
+        "ad_angles": "v1-52a6f276748b",
+        "ad_blind": "v1-beeed38fa4f3"
+      },
+      "calls": [
+        {
+          "operation": "copy_facts",
+          "elapsed_ms": 1083,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 242,
+          "output_tokens": 30,
+          "cached_tokens": 0,
+          "total_tokens": 272,
+          "images": 0,
+          "cost_cny": "0",
+          "rate": "request"
+        },
+        {
+          "operation": "copy_angles",
+          "elapsed_ms": 1452,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 507,
+          "output_tokens": 205,
+          "cached_tokens": 0,
+          "total_tokens": 712,
+          "images": 0,
+          "cost_cny": "0.0013270",
+          "rate": "offpeak"
+        },
+        {
+          "operation": "copy_judge",
+          "elapsed_ms": 851,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 529,
+          "output_tokens": 126,
+          "cached_tokens": 0,
+          "total_tokens": 655,
+          "images": 0,
+          "cost_cny": "0.0010330",
+          "rate": "offpeak"
+        }
+      ]
+    },
+    {
+      "sample": "B001",
+      "stage": "p8-live",
+      "sha256": "ee2bdd378381532411ed2f0b815c0e113326e954bfd3978fb93cfedabede1a37",
+      "prompts": {
+        "ad_observe": "v1-e1bac6afb38a",
+        "ad_angles": "v1-52a6f276748b"
+      },
+      "calls": [
+        {
+          "operation": "copy_facts",
+          "elapsed_ms": 2027,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 499,
+          "output_tokens": 35,
+          "cached_tokens": 0,
+          "total_tokens": 534,
+          "images": 0,
+          "cost_cny": "0",
+          "rate": "request"
+        },
+        {
+          "operation": "copy_angles",
+          "elapsed_ms": 3891,
+          "error": "",
+          "http_status": null,
+          "business_code": "",
+          "retry_after_seconds": 0.0,
+          "input_tokens": 472,
+          "output_tokens": 597,
+          "cached_tokens": 128,
+          "total_tokens": 1069,
+          "images": 0,
+          "cost_cny": "0.002734560",
+          "rate": "offpeak"
+        }
+      ]
+    }
+  ],
+  "calls": 8,
+  "success": 8,
+  "tokens": 4736,
+  "cost": "0.006881120",
+  "unpriced": 0
+}

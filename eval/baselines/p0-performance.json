@@ -1,0 +1,2664 @@
+{
+  "schema": 1,
+  "started": "2026-12-26T11:42:47.436078+00:00",
+  "git": "c0aa8382cc346bc581572313217fc5a8f6a688f8",
+  "app_tree": "c1ae4b78778ccdce1bff983f3116dddaae7b738d",
+  "runner": "bdf0964ed8c9c7d6fc27b68781230842132df12772919569aee7c56d1bed6047",
+  "python": "3.12.8",
+  "system": "Darwin",
+  "arch": "arm64",
+  "cpus": 10,
+  "lease": 3,
+  "photo": "4e7e98323d62a83689752708dce361047d4d285428a640a3e258abb544e284a2",
+  "prompt": "请参考本地双库，给这款头戴式耳机做一套商品图",
+  "batches": [
+    {
+      "profile": "chat",
+      "workers": 1,
+      "repeat": 1,
+      "seconds": 16.92003,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 1075.02,
+          "submit_ms": 25.03,
+          "total_ms": 1089.71,
+          "age_ms": 1062,
+          "execute_ms": 15.4,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 1.12,
+          "execute_at_ms": 5395.71,
+          "submit_ms": 29.61,
+          "total_ms": 5408.15,
+          "age_ms": 5374,
+          "execute_ms": 14.24,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 1.7,
+          "execute_at_ms": 13836.82,
+          "submit_ms": 51.83,
+          "total_ms": 13849.01,
+          "age_ms": 13784,
+          "execute_ms": 14.57,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.02,
+          "execute_at_ms": 3287.52,
+          "submit_ms": 17.62,
+          "total_ms": 3299.54,
+          "age_ms": 3270,
+          "execute_ms": 14.64,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.62,
+          "execute_at_ms": 8717.69,
+          "submit_ms": 34.37,
+          "total_ms": 8728.35,
+          "age_ms": 8684,
+          "execute_ms": 13.81,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 3.61,
+          "execute_at_ms": 14827.23,
+          "submit_ms": 50.8,
+          "total_ms": 14837.23,
+          "age_ms": 14774,
+          "execute_ms": 14.2,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 4.1,
+          "execute_at_ms": 2106.97,
+          "submit_ms": 16.53,
+          "total_ms": 2116.44,
+          "age_ms": 2091,
+          "execute_ms": 14.27,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 5.55,
+          "execute_at_ms": 4365.37,
+          "submit_ms": 19.88,
+          "total_ms": 4374.81,
+          "age_ms": 4346,
+          "execute_ms": 15.7,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 19.68,
+          "execute_at_ms": 6401.1,
+          "submit_ms": 10.73,
+          "total_ms": 6394.82,
+          "age_ms": 6376,
+          "execute_ms": 14.09,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 20.66,
+          "execute_at_ms": 16906.44,
+          "submit_ms": 44.58,
+          "total_ms": 16899.37,
+          "age_ms": 16842,
+          "execute_ms": 14.34,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 25.05,
+          "execute_at_ms": 9734.53,
+          "submit_ms": 17.28,
+          "total_ms": 9723.16,
+          "age_ms": 9695,
+          "execute_ms": 14.32,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 25.45,
+          "execute_at_ms": 7717.84,
+          "submit_ms": 13.91,
+          "total_ms": 7705.44,
+          "age_ms": 7687,
+          "execute_ms": 13.75,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 30.43,
+          "execute_at_ms": 15808.68,
+          "submit_ms": 27.06,
+          "total_ms": 15793.02,
+          "age_ms": 15752,
+          "execute_ms": 15.38,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 30.76,
+          "execute_at_ms": 12768.95,
+          "submit_ms": 15.92,
+          "total_ms": 12751.96,
+          "age_ms": 12724,
+          "execute_ms": 14.45,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 37.02,
+          "execute_at_ms": 11762.21,
+          "submit_ms": 7.85,
+          "total_ms": 11740.75,
+          "age_ms": 11719,
+          "execute_ms": 16.11,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 39.39,
+          "execute_at_ms": 10775.37,
+          "submit_ms": 5.98,
+          "total_ms": 10749.44,
+          "age_ms": 10733,
+          "execute_ms": 14.03,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        }
+      ]
+    },
+    {
+      "profile": "chat",
+      "workers": 2,
+      "repeat": 1,
+      "seconds": 8.55699,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 856.03,
+          "submit_ms": 15.96,
+          "total_ms": 869.76,
+          "age_ms": 846,
+          "execute_ms": 14.34,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 0.79,
+          "execute_at_ms": 3922.25,
+          "submit_ms": 40.64,
+          "total_ms": 3936.66,
+          "age_ms": 3890,
+          "execute_ms": 15.84,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 1.37,
+          "execute_at_ms": 879.39,
+          "submit_ms": 17.55,
+          "total_ms": 892.11,
+          "age_ms": 864,
+          "execute_ms": 14.69,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.15,
+          "execute_at_ms": 1850.38,
+          "submit_ms": 19.8,
+          "total_ms": 1861.33,
+          "age_ms": 1834,
+          "execute_ms": 13.68,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 3.53,
+          "execute_at_ms": 5049.53,
+          "submit_ms": 35.44,
+          "total_ms": 5059.12,
+          "age_ms": 5014,
+          "execute_ms": 13.68,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 3.93,
+          "execute_at_ms": 2895.22,
+          "submit_ms": 28.55,
+          "total_ms": 2904.36,
+          "age_ms": 2872,
+          "execute_ms": 13.66,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 4.83,
+          "execute_at_ms": 7336.23,
+          "submit_ms": 47.46,
+          "total_ms": 7352.8,
+          "age_ms": 7285,
+          "execute_ms": 22.01,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 5.42,
+          "execute_at_ms": 7336.08,
+          "submit_ms": 45.12,
+          "total_ms": 7349.8,
+          "age_ms": 7286,
+          "execute_ms": 19.79,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 16.0,
+          "execute_at_ms": 1849.1,
+          "submit_ms": 9.11,
+          "total_ms": 1850.3,
+          "age_ms": 1829,
+          "execute_ms": 17.83,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 18.95,
+          "execute_at_ms": 2896.42,
+          "submit_ms": 9.64,
+          "total_ms": 2891.67,
+          "age_ms": 2870,
+          "execute_ms": 14.77,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 21.99,
+          "execute_at_ms": 8541.52,
+          "submit_ms": 44.52,
+          "total_ms": 8532.41,
+          "age_ms": 8476,
+          "execute_ms": 13.55,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 25.14,
+          "execute_at_ms": 3923.35,
+          "submit_ms": 6.69,
+          "total_ms": 3915.04,
+          "age_ms": 3895,
+          "execute_ms": 17.49,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 28.62,
+          "execute_at_ms": 8542.85,
+          "submit_ms": 24.97,
+          "total_ms": 8528.37,
+          "age_ms": 8491,
+          "execute_ms": 14.73,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 31.86,
+          "execute_at_ms": 6110.17,
+          "submit_ms": 16.21,
+          "total_ms": 6092.93,
+          "age_ms": 6063,
+          "execute_ms": 15.2,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 32.51,
+          "execute_at_ms": 5050.72,
+          "submit_ms": 11.06,
+          "total_ms": 5032.51,
+          "age_ms": 5010,
+          "execute_ms": 14.8,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 39.0,
+          "execute_at_ms": 6109.18,
+          "submit_ms": 7.88,
+          "total_ms": 6088.87,
+          "age_ms": 6063,
+          "execute_ms": 19.29,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        }
+      ]
+    },
+    {
+      "profile": "chat",
+      "workers": 4,
+      "repeat": 1,
+      "seconds": 7.19178,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 3380.25,
+          "submit_ms": 36.9,
+          "total_ms": 3406.83,
+          "age_ms": 3347,
+          "execute_ms": 27.48,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 1.08,
+          "execute_at_ms": 1525.04,
+          "submit_ms": 25.71,
+          "total_ms": 1550.94,
+          "age_ms": 1512,
+          "execute_ms": 28.25,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.01,
+          "execute_at_ms": 1586.03,
+          "submit_ms": 22.13,
+          "total_ms": 1607.17,
+          "age_ms": 1569,
+          "execute_ms": 24.28,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.52,
+          "execute_at_ms": 1555.43,
+          "submit_ms": 41.3,
+          "total_ms": 1574.26,
+          "age_ms": 1531,
+          "execute_ms": 23.6,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 5.03,
+          "execute_at_ms": 3439.05,
+          "submit_ms": 45.42,
+          "total_ms": 3458.07,
+          "age_ms": 3400,
+          "execute_ms": 25.17,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 6.36,
+          "execute_at_ms": 7098.69,
+          "submit_ms": 70.33,
+          "total_ms": 7119.71,
+          "age_ms": 7024,
+          "execute_ms": 28.34,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 7.64,
+          "execute_at_ms": 1541.35,
+          "submit_ms": 12.12,
+          "total_ms": 1557.19,
+          "age_ms": 1522,
+          "execute_ms": 24.31,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 8.29,
+          "execute_at_ms": 7164.59,
+          "submit_ms": 99.75,
+          "total_ms": 7183.5,
+          "age_ms": 7059,
+          "execute_ms": 28.33,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 19.81,
+          "execute_at_ms": 3376.09,
+          "submit_ms": 16.39,
+          "total_ms": 3380.52,
+          "age_ms": 3349,
+          "execute_ms": 25.32,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 24.2,
+          "execute_at_ms": 7098.02,
+          "submit_ms": 45.13,
+          "total_ms": 7100.29,
+          "age_ms": 7031,
+          "execute_ms": 27.44,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 26.82,
+          "execute_at_ms": 3380.8,
+          "submit_ms": 18.88,
+          "total_ms": 3378.48,
+          "age_ms": 3346,
+          "execute_ms": 25.39,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 36.24,
+          "execute_at_ms": 5046.21,
+          "submit_ms": 19.44,
+          "total_ms": 5031.87,
+          "age_ms": 5001,
+          "execute_ms": 22.72,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 36.93,
+          "execute_at_ms": 5048.46,
+          "submit_ms": 24.04,
+          "total_ms": 5034.25,
+          "age_ms": 4999,
+          "execute_ms": 23.47,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 43.87,
+          "execute_at_ms": 7099.71,
+          "submit_ms": 19.03,
+          "total_ms": 7085.55,
+          "age_ms": 7040,
+          "execute_ms": 30.76,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 45.76,
+          "execute_at_ms": 5046.14,
+          "submit_ms": 21.11,
+          "total_ms": 5019.24,
+          "age_ms": 4993,
+          "execute_ms": 19.7,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 50.5,
+          "execute_at_ms": 5093.64,
+          "submit_ms": 10.16,
+          "total_ms": 5062.44,
+          "age_ms": 5036,
+          "execute_ms": 20.16,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        }
+      ]
+    },
+    {
+      "profile": "set",
+      "workers": 1,
+      "repeat": 1,
+      "seconds": 151.59554,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 96045.29,
+          "submit_ms": 529.72,
+          "total_ms": 115417.92,
+          "age_ms": 95484,
+          "execute_ms": 19376.52,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 12033.56,
+            "tool.search_subjects": 265.73,
+            "tool.search_designs": 75.71,
+            "tool.analyze_references": 1258.86,
+            "tool.create_product_set": 5409.29
+          },
+          "download_ms": 14.89,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 0.87,
+          "execute_at_ms": 20934.17,
+          "submit_ms": 482.43,
+          "total_ms": 38683.45,
+          "age_ms": 20420,
+          "execute_ms": 17767.87,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 10530.45,
+            "tool.search_subjects": 257.4,
+            "tool.search_designs": 72.39,
+            "tool.analyze_references": 1524.62,
+            "tool.create_product_set": 5069.71
+          },
+          "download_ms": 10.02,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.46,
+          "execute_at_ms": 77318.53,
+          "submit_ms": 513.67,
+          "total_ms": 94557.88,
+          "age_ms": 76770,
+          "execute_ms": 17244.72,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 10527.56,
+            "tool.search_subjects": 297.07,
+            "tool.search_designs": 74.78,
+            "tool.analyze_references": 1061.61,
+            "tool.create_product_set": 5002.07
+          },
+          "download_ms": 12.19,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.8,
+          "execute_at_ms": 40344.53,
+          "submit_ms": 496.25,
+          "total_ms": 57047.54,
+          "age_ms": 39814,
+          "execute_ms": 16708.79,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 10102.67,
+            "tool.search_subjects": 258.46,
+            "tool.search_designs": 69.06,
+            "tool.analyze_references": 949.5,
+            "tool.create_product_set": 5050.09
+          },
+          "download_ms": 11.36,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 2.12,
+          "execute_at_ms": 58593.43,
+          "submit_ms": 506.68,
+          "total_ms": 75671.69,
+          "age_ms": 58054,
+          "execute_ms": 17085.5,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9997.49,
+            "tool.search_subjects": 255.63,
+            "tool.search_designs": 74.19,
+            "tool.analyze_references": 886.7,
+            "tool.create_product_set": 5591.13
+          },
+          "download_ms": 9.27,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.11,
+          "execute_at_ms": 1424.01,
+          "submit_ms": 469.31,
+          "total_ms": 19350.65,
+          "age_ms": 924,
+          "execute_ms": 17951.98,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 11194.25,
+            "tool.search_subjects": 256.89,
+            "tool.search_designs": 68.94,
+            "tool.analyze_references": 1005.27,
+            "tool.create_product_set": 5123.96
+          },
+          "download_ms": 9.6,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.87,
+          "execute_at_ms": 116886.42,
+          "submit_ms": 536.74,
+          "total_ms": 133582.5,
+          "age_ms": 116313,
+          "execute_ms": 16704.19,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 10039.79,
+            "tool.search_subjects": 258.94,
+            "tool.search_designs": 70.26,
+            "tool.analyze_references": 963.43,
+            "tool.create_product_set": 5093.4
+          },
+          "download_ms": 13.0,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 5.72,
+          "execute_at_ms": 135143.21,
+          "submit_ms": 559.79,
+          "total_ms": 151589.82,
+          "age_ms": 134542,
+          "execute_ms": 16456.13,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9846.05,
+            "tool.search_subjects": 260.77,
+            "tool.search_designs": 73.05,
+            "tool.analyze_references": 1012.5,
+            "tool.create_product_set": 4983.41
+          },
+          "download_ms": 5.3,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "set",
+      "workers": 2,
+      "repeat": 1,
+      "seconds": 94.74516,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 28521.84,
+          "submit_ms": 433.76,
+          "total_ms": 48192.25,
+          "age_ms": 28035,
+          "execute_ms": 19678.38,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 11902.55,
+            "tool.search_subjects": 218.58,
+            "tool.search_designs": 82.81,
+            "tool.analyze_references": 1214.85,
+            "tool.create_product_set": 5946.53
+          },
+          "download_ms": 14.31,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.11,
+          "execute_at_ms": 49748.43,
+          "submit_ms": 469.89,
+          "total_ms": 69572.97,
+          "age_ms": 49234,
+          "execute_ms": 19830.69,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 11816.9,
+            "tool.search_subjects": 467.34,
+            "tool.search_designs": 114.08,
+            "tool.analyze_references": 1143.12,
+            "tool.create_product_set": 5935.65
+          },
+          "download_ms": 13.68,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.45,
+          "execute_at_ms": 71465.33,
+          "submit_ms": 501.34,
+          "total_ms": 94591.23,
+          "age_ms": 70894,
+          "execute_ms": 23132.65,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 14963.38,
+            "tool.search_subjects": 313.03,
+            "tool.search_designs": 97.42,
+            "tool.analyze_references": 1269.54,
+            "tool.create_product_set": 6077.37
+          },
+          "download_ms": 5.46,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.92,
+          "execute_at_ms": 1443.85,
+          "submit_ms": 420.28,
+          "total_ms": 26782.82,
+          "age_ms": 997,
+          "execute_ms": 25361.64,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 16028.06,
+            "tool.search_subjects": 353.87,
+            "tool.search_designs": 106.83,
+            "tool.analyze_references": 1386.06,
+            "tool.create_product_set": 7140.98
+          },
+          "download_ms": 12.42,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.4,
+          "execute_at_ms": 71463.81,
+          "submit_ms": 536.84,
+          "total_ms": 94741.76,
+          "age_ms": 70863,
+          "execute_ms": 23288.34,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 15030.01,
+            "tool.search_subjects": 289.0,
+            "tool.search_designs": 109.79,
+            "tool.analyze_references": 1236.83,
+            "tool.create_product_set": 6232.1
+          },
+          "download_ms": 5.15,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.77,
+          "execute_at_ms": 1443.84,
+          "submit_ms": 407.57,
+          "total_ms": 26811.97,
+          "age_ms": 1007,
+          "execute_ms": 25391.72,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 16008.11,
+            "tool.search_subjects": 383.15,
+            "tool.search_designs": 100.57,
+            "tool.analyze_references": 1392.29,
+            "tool.create_product_set": 7174.47
+          },
+          "download_ms": 11.96,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 4.02,
+          "execute_at_ms": 49748.45,
+          "submit_ms": 449.68,
+          "total_ms": 69686.3,
+          "age_ms": 49253,
+          "execute_ms": 19945.99,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 11860.15,
+            "tool.search_subjects": 429.4,
+            "tool.search_designs": 111.21,
+            "tool.analyze_references": 1149.04,
+            "tool.create_product_set": 6049.02
+          },
+          "download_ms": 8.74,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 4.48,
+          "execute_at_ms": 28522.19,
+          "submit_ms": 439.78,
+          "total_ms": 48226.79,
+          "age_ms": 28026,
+          "execute_ms": 19717.43,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 11869.63,
+            "tool.search_subjects": 226.63,
+            "tool.search_designs": 86.98,
+            "tool.analyze_references": 1240.12,
+            "tool.create_product_set": 5982.63
+          },
+          "download_ms": 8.49,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "set",
+      "workers": 4,
+      "repeat": 1,
+      "seconds": 82.4882,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 1690.93,
+          "submit_ms": 297.33,
+          "total_ms": 41662.56,
+          "age_ms": 1349,
+          "execute_ms": 39989.95,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25177.52,
+            "tool.search_subjects": 377.67,
+            "tool.search_designs": 137.04,
+            "tool.analyze_references": 2303.36,
+            "tool.create_product_set": 11519.67
+          },
+          "download_ms": 13.59,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 0.74,
+          "execute_at_ms": 44391.66,
+          "submit_ms": 354.88,
+          "total_ms": 82461.71,
+          "age_ms": 43975,
+          "execute_ms": 38089.42,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 23432.86,
+            "tool.search_subjects": 362.01,
+            "tool.search_designs": 132.75,
+            "tool.analyze_references": 1876.41,
+            "tool.create_product_set": 11715.83
+          },
+          "download_ms": 6.37,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.02,
+          "execute_at_ms": 44391.84,
+          "submit_ms": 330.39,
+          "total_ms": 81995.7,
+          "age_ms": 43999,
+          "execute_ms": 37624.15,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 22919.51,
+            "tool.search_subjects": 535.11,
+            "tool.search_designs": 131.92,
+            "tool.analyze_references": 2091.89,
+            "tool.create_product_set": 11334.21
+          },
+          "download_ms": 5.55,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.55,
+          "execute_at_ms": 1699.11,
+          "submit_ms": 287.08,
+          "total_ms": 41390.83,
+          "age_ms": 1370,
+          "execute_ms": 39714.4,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25102.24,
+            "tool.search_subjects": 381.03,
+            "tool.search_designs": 127.73,
+            "tool.analyze_references": 2345.39,
+            "tool.create_product_set": 11253.6
+          },
+          "download_ms": 9.48,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.06,
+          "execute_at_ms": 1690.96,
+          "submit_ms": 290.22,
+          "total_ms": 41605.71,
+          "age_ms": 1356,
+          "execute_ms": 39941.33,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25150.59,
+            "tool.search_subjects": 396.21,
+            "tool.search_designs": 128.05,
+            "tool.analyze_references": 2317.36,
+            "tool.create_product_set": 11460.45
+          },
+          "download_ms": 8.84,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 4.05,
+          "execute_at_ms": 1694.03,
+          "submit_ms": 297.64,
+          "total_ms": 41554.81,
+          "age_ms": 1349,
+          "execute_ms": 39881.91,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25251.26,
+            "tool.search_subjects": 343.64,
+            "tool.search_designs": 142.31,
+            "tool.analyze_references": 2260.54,
+            "tool.create_product_set": 11408.31
+          },
+          "download_ms": 8.77,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 4.41,
+          "execute_at_ms": 44391.76,
+          "submit_ms": 304.72,
+          "total_ms": 82124.26,
+          "age_ms": 44022,
+          "execute_ms": 37757.62,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 23640.81,
+            "tool.search_subjects": 341.18,
+            "tool.search_designs": 127.9,
+            "tool.analyze_references": 1830.79,
+            "tool.create_product_set": 11241.94
+          },
+          "download_ms": 5.07,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 6.12,
+          "execute_at_ms": 44392.94,
+          "submit_ms": 335.15,
+          "total_ms": 82482.07,
+          "age_ms": 43989,
+          "execute_ms": 38110.57,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 23282.45,
+            "tool.search_subjects": 381.14,
+            "tool.search_designs": 124.22,
+            "tool.analyze_references": 2014.09,
+            "tool.create_product_set": 11706.36
+          },
+          "download_ms": 5.29,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "chat",
+      "workers": 4,
+      "repeat": 2,
+      "seconds": 6.99258,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 1436.61,
+          "submit_ms": 28.47,
+          "total_ms": 1456.56,
+          "age_ms": 1416,
+          "execute_ms": 20.81,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 1.42,
+          "execute_at_ms": 6966.83,
+          "submit_ms": 113.5,
+          "total_ms": 6991.16,
+          "age_ms": 6854,
+          "execute_ms": 26.78,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 1.76,
+          "execute_at_ms": 1435.48,
+          "submit_ms": 35.37,
+          "total_ms": 1452.03,
+          "age_ms": 1404,
+          "execute_ms": 19.11,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.3,
+          "execute_at_ms": 6929.96,
+          "submit_ms": 110.87,
+          "total_ms": 6951.92,
+          "age_ms": 6819,
+          "execute_ms": 25.22,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 3.92,
+          "execute_at_ms": 3401.01,
+          "submit_ms": 48.24,
+          "total_ms": 3425.65,
+          "age_ms": 3356,
+          "execute_ms": 29.56,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 4.46,
+          "execute_at_ms": 1438.38,
+          "submit_ms": 29.14,
+          "total_ms": 1462.69,
+          "age_ms": 1411,
+          "execute_ms": 29.69,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 4.72,
+          "execute_at_ms": 1440.63,
+          "submit_ms": 22.96,
+          "total_ms": 1456.03,
+          "age_ms": 1416,
+          "execute_ms": 21.09,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 5.3,
+          "execute_at_ms": 6931.37,
+          "submit_ms": 79.3,
+          "total_ms": 6950.27,
+          "age_ms": 6848,
+          "execute_ms": 25.15,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 27.75,
+          "execute_at_ms": 3381.74,
+          "submit_ms": 12.26,
+          "total_ms": 3382.72,
+          "age_ms": 3346,
+          "execute_ms": 29.82,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 28.5,
+          "execute_at_ms": 3382.5,
+          "submit_ms": 15.76,
+          "total_ms": 3388.67,
+          "age_ms": 3344,
+          "execute_ms": 35.9,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 33.64,
+          "execute_at_ms": 6931.48,
+          "submit_ms": 27.34,
+          "total_ms": 6925.8,
+          "age_ms": 6871,
+          "execute_ms": 29.23,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 37.16,
+          "execute_at_ms": 3381.71,
+          "submit_ms": 10.25,
+          "total_ms": 3371.66,
+          "age_ms": 3340,
+          "execute_ms": 28.24,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 40.05,
+          "execute_at_ms": 5071.96,
+          "submit_ms": 12.41,
+          "total_ms": 5061.07,
+          "age_ms": 5026,
+          "execute_ms": 29.98,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 44.3,
+          "execute_at_ms": 5072.57,
+          "submit_ms": 11.23,
+          "total_ms": 5051.67,
+          "age_ms": 5023,
+          "execute_ms": 24.16,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 47.45,
+          "execute_at_ms": 5071.33,
+          "submit_ms": 9.91,
+          "total_ms": 5045.29,
+          "age_ms": 5018,
+          "execute_ms": 22.31,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 52.2,
+          "execute_at_ms": 5073.14,
+          "submit_ms": 6.74,
+          "total_ms": 5063.13,
+          "age_ms": 5016,
+          "execute_ms": 43.15,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        }
+      ]
+    },
+    {
+      "profile": "chat",
+      "workers": 2,
+      "repeat": 2,
+      "seconds": 9.02829,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 947.99,
+          "submit_ms": 21.93,
+          "total_ms": 961.76,
+          "age_ms": 934,
+          "execute_ms": 14.29,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 0.74,
+          "execute_at_ms": 2098.11,
+          "submit_ms": 21.84,
+          "total_ms": 2111.44,
+          "age_ms": 2080,
+          "execute_ms": 14.82,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.38,
+          "execute_at_ms": 3154.5,
+          "submit_ms": 26.18,
+          "total_ms": 3170.44,
+          "age_ms": 3131,
+          "execute_ms": 18.91,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.84,
+          "execute_at_ms": 9003.58,
+          "submit_ms": 78.04,
+          "total_ms": 9022.68,
+          "age_ms": 8924,
+          "execute_ms": 22.92,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 3.55,
+          "execute_at_ms": 2096.8,
+          "submit_ms": 28.9,
+          "total_ms": 2111.5,
+          "age_ms": 2077,
+          "execute_ms": 18.87,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 3.87,
+          "execute_at_ms": 5454.77,
+          "submit_ms": 37.97,
+          "total_ms": 5463.86,
+          "age_ms": 5419,
+          "execute_ms": 13.49,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 4.27,
+          "execute_at_ms": 946.77,
+          "submit_ms": 14.72,
+          "total_ms": 955.32,
+          "age_ms": 930,
+          "execute_ms": 13.31,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 5.15,
+          "execute_at_ms": 9003.82,
+          "submit_ms": 50.76,
+          "total_ms": 9023.14,
+          "age_ms": 8949,
+          "execute_ms": 25.41,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 19.03,
+          "execute_at_ms": 4321.74,
+          "submit_ms": 20.22,
+          "total_ms": 4317.04,
+          "age_ms": 4289,
+          "execute_ms": 14.87,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 21.96,
+          "execute_at_ms": 4320.55,
+          "submit_ms": 14.62,
+          "total_ms": 4311.55,
+          "age_ms": 4290,
+          "execute_ms": 13.59,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 22.62,
+          "execute_at_ms": 3155.81,
+          "submit_ms": 9.51,
+          "total_ms": 3147.01,
+          "age_ms": 3128,
+          "execute_ms": 14.34,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 28.59,
+          "execute_at_ms": 6635.02,
+          "submit_ms": 15.98,
+          "total_ms": 6621.85,
+          "age_ms": 6593,
+          "execute_ms": 16.09,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 32.15,
+          "execute_at_ms": 5452.23,
+          "submit_ms": 11.02,
+          "total_ms": 5433.26,
+          "age_ms": 5412,
+          "execute_ms": 13.91,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 32.49,
+          "execute_at_ms": 7706.51,
+          "submit_ms": 16.41,
+          "total_ms": 7688.86,
+          "age_ms": 7660,
+          "execute_ms": 15.46,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 36.61,
+          "execute_at_ms": 7707.78,
+          "submit_ms": 14.0,
+          "total_ms": 7687.07,
+          "age_ms": 7658,
+          "execute_ms": 16.7,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 39.27,
+          "execute_at_ms": 6636.32,
+          "submit_ms": 7.01,
+          "total_ms": 6613.67,
+          "age_ms": 6592,
+          "execute_ms": 17.31,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        }
+      ]
+    },
+    {
+      "profile": "chat",
+      "workers": 1,
+      "repeat": 2,
+      "seconds": 16.70366,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 929.37,
+          "submit_ms": 38.93,
+          "total_ms": 942.82,
+          "age_ms": 918,
+          "execute_ms": 14.2,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 0.79,
+          "execute_at_ms": 12551.76,
+          "submit_ms": 47.14,
+          "total_ms": 12564.53,
+          "age_ms": 12505,
+          "execute_ms": 14.11,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 2.76,
+          "execute_at_ms": 13587.73,
+          "submit_ms": 46.44,
+          "total_ms": 13598.7,
+          "age_ms": 13540,
+          "execute_ms": 14.34,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 3.22,
+          "execute_at_ms": 4155.0,
+          "submit_ms": 26.91,
+          "total_ms": 4166.16,
+          "age_ms": 4133,
+          "execute_ms": 15.05,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 5.13,
+          "execute_at_ms": 3126.37,
+          "submit_ms": 17.28,
+          "total_ms": 3134.57,
+          "age_ms": 3107,
+          "execute_ms": 14.07,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 6.95,
+          "execute_at_ms": 2096.69,
+          "submit_ms": 12.42,
+          "total_ms": 2103.47,
+          "age_ms": 2080,
+          "execute_ms": 14.28,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 7.35,
+          "execute_at_ms": 14599.46,
+          "submit_ms": 45.74,
+          "total_ms": 14605.39,
+          "age_ms": 14547,
+          "execute_ms": 13.86,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 7.57,
+          "execute_at_ms": 16690.32,
+          "submit_ms": 72.32,
+          "total_ms": 16696.09,
+          "age_ms": 16612,
+          "execute_ms": 13.98,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 19.4,
+          "execute_at_ms": 5194.14,
+          "submit_ms": 8.38,
+          "total_ms": 5188.13,
+          "age_ms": 5170,
+          "execute_ms": 14.02,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 22.43,
+          "execute_at_ms": 6170.62,
+          "submit_ms": 10.86,
+          "total_ms": 6161.5,
+          "age_ms": 6141,
+          "execute_ms": 13.92,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 27.81,
+          "execute_at_ms": 8194.25,
+          "submit_ms": 11.57,
+          "total_ms": 8180.95,
+          "age_ms": 8159,
+          "execute_ms": 15.1,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 30.16,
+          "execute_at_ms": 7155.49,
+          "submit_ms": 5.79,
+          "total_ms": 7138.6,
+          "age_ms": 7122,
+          "execute_ms": 14.02,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 33.31,
+          "execute_at_ms": 9461.75,
+          "submit_ms": 10.83,
+          "total_ms": 9443.36,
+          "age_ms": 9424,
+          "execute_ms": 15.76,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 35.99,
+          "execute_at_ms": 10494.68,
+          "submit_ms": 8.7,
+          "total_ms": 10472.48,
+          "age_ms": 10454,
+          "execute_ms": 14.51,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 38.96,
+          "execute_at_ms": 11496.42,
+          "submit_ms": 6.96,
+          "total_ms": 11472.15,
+          "age_ms": 11452,
+          "execute_ms": 15.26,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        },
+        {
+          "offset_ms": 39.42,
+          "execute_at_ms": 15667.62,
+          "submit_ms": 28.08,
+          "total_ms": 15641.23,
+          "age_ms": 15602,
+          "execute_ms": 13.8,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {}
+        }
+      ]
+    },
+    {
+      "profile": "set",
+      "workers": 4,
+      "repeat": 2,
+      "seconds": 83.37566,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 2088.32,
+          "submit_ms": 480.22,
+          "total_ms": 40815.95,
+          "age_ms": 1553,
+          "execute_ms": 38757.63,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25370.46,
+            "tool.search_subjects": 490.12,
+            "tool.search_designs": 204.02,
+            "tool.analyze_references": 2073.1,
+            "tool.create_product_set": 10105.51
+          },
+          "download_ms": 19.59,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 0.93,
+          "execute_at_ms": 43722.54,
+          "submit_ms": 516.84,
+          "total_ms": 83374.73,
+          "age_ms": 43159,
+          "execute_ms": 39660.32,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 23521.71,
+            "tool.search_subjects": 750.4,
+            "tool.search_designs": 211.53,
+            "tool.analyze_references": 2654.57,
+            "tool.create_product_set": 11446.65
+          },
+          "download_ms": 5.12,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.24,
+          "execute_at_ms": 43714.54,
+          "submit_ms": 525.19,
+          "total_ms": 83021.12,
+          "age_ms": 43140,
+          "execute_ms": 39321.83,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 23354.81,
+            "tool.search_subjects": 590.23,
+            "tool.search_designs": 604.92,
+            "tool.analyze_references": 2694.4,
+            "tool.create_product_set": 11068.94
+          },
+          "download_ms": 5.45,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.15,
+          "execute_at_ms": 43719.09,
+          "submit_ms": 554.15,
+          "total_ms": 83214.49,
+          "age_ms": 43114,
+          "execute_ms": 39510.24,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 23900.17,
+            "tool.search_subjects": 1128.44,
+            "tool.search_designs": 163.94,
+            "tool.analyze_references": 2284.52,
+            "tool.create_product_set": 11070.28
+          },
+          "download_ms": 6.24,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.4,
+          "execute_at_ms": 2096.61,
+          "submit_ms": 466.12,
+          "total_ms": 41069.49,
+          "age_ms": 1578,
+          "execute_ms": 38999.58,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25235.57,
+            "tool.search_subjects": 395.93,
+            "tool.search_designs": 139.01,
+            "tool.analyze_references": 2213.78,
+            "tool.create_product_set": 10356.34
+          },
+          "download_ms": 10.54,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 3.92,
+          "execute_at_ms": 2080.69,
+          "submit_ms": 486.06,
+          "total_ms": 40926.28,
+          "age_ms": 1536,
+          "execute_ms": 38882.8,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25404.17,
+            "tool.search_subjects": 442.21,
+            "tool.search_designs": 190.62,
+            "tool.analyze_references": 2108.79,
+            "tool.create_product_set": 10202.49
+          },
+          "download_ms": 9.07,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 5.0,
+          "execute_at_ms": 2080.03,
+          "submit_ms": 500.87,
+          "total_ms": 41106.08,
+          "age_ms": 1519,
+          "execute_ms": 39050.91,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 25433.17,
+            "tool.search_subjects": 406.86,
+            "tool.search_designs": 292.86,
+            "tool.analyze_references": 1986.4,
+            "tool.create_product_set": 10423.0
+          },
+          "download_ms": 9.06,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 6.26,
+          "execute_at_ms": 43712.9,
+          "submit_ms": 526.73,
+          "total_ms": 83269.49,
+          "age_ms": 43130,
+          "execute_ms": 39574.09,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 23762.18,
+            "tool.search_subjects": 1320.63,
+            "tool.search_designs": 171.74,
+            "tool.analyze_references": 2453.43,
+            "tool.create_product_set": 11273.78
+          },
+          "download_ms": 6.27,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "set",
+      "workers": 2,
+      "repeat": 2,
+      "seconds": 86.19754,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 44182.8,
+          "submit_ms": 602.85,
+          "total_ms": 64628.87,
+          "age_ms": 43542,
+          "execute_ms": 20451.4,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 12407.32,
+            "tool.search_subjects": 252.79,
+            "tool.search_designs": 92.11,
+            "tool.analyze_references": 1337.89,
+            "tool.create_product_set": 5960.52
+          },
+          "download_ms": 20.9,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.19,
+          "execute_at_ms": 1727.84,
+          "submit_ms": 548.19,
+          "total_ms": 22464.04,
+          "age_ms": 1161,
+          "execute_ms": 20745.22,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 12576.26,
+            "tool.search_subjects": 224.46,
+            "tool.search_designs": 78.03,
+            "tool.analyze_references": 1146.87,
+            "tool.create_product_set": 6398.06
+          },
+          "download_ms": 21.27,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.96,
+          "execute_at_ms": 1727.85,
+          "submit_ms": 561.33,
+          "total_ms": 22387.17,
+          "age_ms": 1142,
+          "execute_ms": 20673.0,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 12325.48,
+            "tool.search_subjects": 293.61,
+            "tool.search_designs": 74.27,
+            "tool.analyze_references": 1164.02,
+            "tool.create_product_set": 6405.99
+          },
+          "download_ms": 10.41,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 2.8,
+          "execute_at_ms": 24020.48,
+          "submit_ms": 570.8,
+          "total_ms": 42592.58,
+          "age_ms": 23417,
+          "execute_ms": 18583.44,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 11037.61,
+            "tool.search_subjects": 259.86,
+            "tool.search_designs": 65.9,
+            "tool.analyze_references": 1064.23,
+            "tool.create_product_set": 5878.95
+          },
+          "download_ms": 9.12,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 5.33,
+          "execute_at_ms": 24020.46,
+          "submit_ms": 579.92,
+          "total_ms": 42618.53,
+          "age_ms": 23407,
+          "execute_ms": 18610.83,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 11047.37,
+            "tool.search_subjects": 247.46,
+            "tool.search_designs": 65.23,
+            "tool.analyze_references": 1071.34,
+            "tool.create_product_set": 5905.27
+          },
+          "download_ms": 9.48,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 10.83,
+          "execute_at_ms": 66008.38,
+          "submit_ms": 630.91,
+          "total_ms": 86186.71,
+          "age_ms": 65331,
+          "execute_ms": 20193.75,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 12693.87,
+            "tool.search_subjects": 259.94,
+            "tool.search_designs": 80.38,
+            "tool.analyze_references": 1136.18,
+            "tool.create_product_set": 5689.49
+          },
+          "download_ms": 4.93,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 11.26,
+          "execute_at_ms": 44182.77,
+          "submit_ms": 599.15,
+          "total_ms": 64499.05,
+          "age_ms": 43535,
+          "execute_ms": 20332.81,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 12131.91,
+            "tool.search_subjects": 364.83,
+            "tool.search_designs": 89.95,
+            "tool.analyze_references": 1326.51,
+            "tool.create_product_set": 5993.65
+          },
+          "download_ms": 9.28,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 11.78,
+          "execute_at_ms": 66008.36,
+          "submit_ms": 620.56,
+          "total_ms": 86036.11,
+          "age_ms": 65341,
+          "execute_ms": 20044.72,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 12423.82,
+            "tool.search_subjects": 296.65,
+            "tool.search_designs": 118.38,
+            "tool.analyze_references": 1063.22,
+            "tool.create_product_set": 5752.04
+          },
+          "download_ms": 6.21,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "set",
+      "workers": 1,
+      "repeat": 2,
+      "seconds": 138.97243,
+      "pending": 0,
+      "samples": [
+        {
+          "offset_ms": 0.0,
+          "execute_at_ms": 18514.21,
+          "submit_ms": 369.4,
+          "total_ms": 33794.29,
+          "age_ms": 18121,
+          "execute_ms": 15283.79,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 8919.71,
+            "tool.search_subjects": 220.73,
+            "tool.search_designs": 67.51,
+            "tool.analyze_references": 915.4,
+            "tool.create_product_set": 4889.3
+          },
+          "download_ms": 13.7,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 0.93,
+          "execute_at_ms": 106084.55,
+          "submit_ms": 420.22,
+          "total_ms": 121666.12,
+          "age_ms": 105625,
+          "execute_ms": 15587.77,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9082.35,
+            "tool.search_subjects": 276.39,
+            "tool.search_designs": 68.01,
+            "tool.analyze_references": 977.41,
+            "tool.create_product_set": 4890.58
+          },
+          "download_ms": 13.6,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 1.6,
+          "execute_at_ms": 1489.36,
+          "submit_ms": 355.1,
+          "total_ms": 17053.83,
+          "age_ms": 1108,
+          "execute_ms": 15570.27,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9203.34,
+            "tool.search_subjects": 240.86,
+            "tool.search_designs": 67.03,
+            "tool.analyze_references": 928.59,
+            "tool.create_product_set": 4861.95
+          },
+          "download_ms": 9.07,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 2.58,
+          "execute_at_ms": 69015.53,
+          "submit_ms": 400.8,
+          "total_ms": 85213.73,
+          "age_ms": 68579,
+          "execute_ms": 16205.91,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9770.07,
+            "tool.search_subjects": 247.0,
+            "tool.search_designs": 66.96,
+            "tool.analyze_references": 902.51,
+            "tool.create_product_set": 4946.41
+          },
+          "download_ms": 13.18,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 4.79,
+          "execute_at_ms": 86914.91,
+          "submit_ms": 409.14,
+          "total_ms": 104517.74,
+          "age_ms": 86464,
+          "execute_ms": 17612.35,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9964.83,
+            "tool.search_subjects": 250.1,
+            "tool.search_designs": 115.36,
+            "tool.analyze_references": 1135.53,
+            "tool.create_product_set": 5812.06
+          },
+          "download_ms": 13.21,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 5.06,
+          "execute_at_ms": 52150.12,
+          "submit_ms": 390.76,
+          "total_ms": 67550.76,
+          "age_ms": 51722,
+          "execute_ms": 15410.27,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 8949.4,
+            "tool.search_subjects": 257.42,
+            "tool.search_designs": 68.03,
+            "tool.analyze_references": 939.11,
+            "tool.create_product_set": 4923.02
+          },
+          "download_ms": 13.27,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 5.36,
+          "execute_at_ms": 35245.36,
+          "submit_ms": 378.38,
+          "total_ms": 50669.83,
+          "age_ms": 34832,
+          "execute_ms": 15433.67,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9142.55,
+            "tool.search_subjects": 238.56,
+            "tool.search_designs": 66.4,
+            "tool.analyze_references": 884.51,
+            "tool.create_product_set": 4834.01
+          },
+          "download_ms": 13.22,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        },
+        {
+          "offset_ms": 6.59,
+          "execute_at_ms": 123164.51,
+          "submit_ms": 439.83,
+          "total_ms": 138965.83,
+          "age_ms": 122680,
+          "execute_ms": 15813.12,
+          "attempt": 1,
+          "requests": 0,
+          "tokens": 0,
+          "tools": {
+            "tool.inspect_product": 9139.66,
+            "tool.search_subjects": 254.08,
+            "tool.search_designs": 69.8,
+            "tool.analyze_references": 968.56,
+            "tool.create_product_set": 5107.91
+          },
+          "download_ms": 4.94,
+          "jpg": 4,
+          "refs": 0,
+          "composed": [
+            "detail",
+            "scene",
+            "white",
+            "feature"
+          ]
+        }
+      ]
+    }
+  ],
+  "gallery": {
+    "sha256": {
+      "visual-library.sqlite3": "324588571a07c6660f9cb2c1a7b4453697aa3230e91d536cf3a64a538cb6a42c",
+      "semantic-v1.npz": "d563c1ebb4138faaab54e67d27779b0502d7ee89a17428a1297420c49c44e266",
+      "multichannel-v1.npz": "8bac06df761470491d270b85a176df853832b54042df4fdc12e27e3b918970ab",
+      "design-ocr-v1.json": "4d36f5d598ee84befd6a88a6314887931a2c919cd52398d463a28ccabe397558"
+    },
+    "counts": {
+      "design": 784,
+      "subject": 1115
+    }
+  },
+  "redis": "7.2.17",
+  "takeover": {
+    "checkpoint": "细节特写",
+    "claim_ms": 2866.7,
+    "recovery_ms": 9291.6,
+    "pending_before": 1,
+    "pending_after": 0,
+    "counts": {
+      "tool.inspect_product": 1,
+      "tool.search_subjects": 1,
+      "tool.search_designs": 1,
+      "tool.analyze_references": 1,
+      "design.direct_shots": 1
+    },
+    "sample": {
+      "offset_ms": 0.0,
+      "execute_at_ms": 20873.07,
+      "submit_ms": 353.55,
+      "total_ms": 25933.74,
+      "age_ms": 20484,
+      "execute_ms": 5063.84,
+      "attempt": 2,
+      "requests": 0,
+      "tokens": 0,
+      "tools": {
+        "tool.inspect_product": 12166.23,
+        "tool.search_subjects": 236.7,
+        "tool.search_designs": 67.97,
+        "tool.analyze_references": 990.21,
+        "tool.create_product_set": 4998.92
+      },
+      "download_ms": 20.4,
+      "jpg": 4,
+      "refs": 0,
+      "composed": [
+        "detail",
+        "scene",
+        "white",
+        "feature"
+      ]
+    }
+  },
+  "restart": {
+    "reload_ms": 112.0,
+    "same_message": true,
+    "pending_after": 0,
+    "sample": {
+      "offset_ms": 0.0,
+      "execute_at_ms": 1515.01,
+      "submit_ms": 7.8,
+      "total_ms": 1527.75,
+      "age_ms": 1509,
+      "execute_ms": 13.24,
+      "attempt": 1,
+      "requests": 0,
+      "tokens": 0,
+      "tools": {}
+    }
+  },
+  "finished": "2026-12-26T11:55:32.392057+00:00",
+  "verification": {
+    "deliveries": 49,
+    "distinct_traces": 49,
+    "sample_histogram": {
+      "6": 49
+    },
+    "observed": {
+      "local.vision": 49,
+      "local.clip.images": 49,
+      "local.siglip2_dinov2.images": 49,
+      "local.ppocrv5.package": 49,
+      "tool.search_subjects": 49,
+      "tool.search_designs": 49,
+      "tool.analyze_references": 49,
+      "design.direct_shots": 49
+    },
+    "model_calls": 0
+  },
+  "audit_source": "3f42d52f5769bbfa7be7109f2b2f3fdcbc5d117774d60b8d421b13c2ed1dee77",
+  "raw_sha256": "ba3e083b8f38b59a0c93bf0c017359f261b28f47fb4d6c57adf40084262fc945"
+}

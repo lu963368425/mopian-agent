@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨片 Agent · 常驻推理与动态规划回归报告</title>
+<style>
+:root{--ink:#162745;--muted:#536782;--rule:#dde5ed;--pale:#eff4fa;--blue:#3155cf;--old:#adbbd0;--new:#345cde;--good:#087765;--warn:#a74520}
+*{box-sizing:border-box}
+body{background:#f4f7fb;color:var(--ink);margin:0;font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94%);margin:28px auto 60px}
+header,.split,.barline,.legend,.tabs,.nav{display:flex;align-items:center;gap:12px}
+header,.split{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding:0 0 15px}
+header strong{font-size:17px;letter-spacing:.4px}
+header strong b{font-size:12px;padding:5px 9px;background:var(--blue);color:white;border-radius:7px;margin-right:8px}
+.nav{flex-wrap:wrap}
+a{color:var(--muted);text-decoration:none;font-size:14px}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(26px,3.3vw,40px);letter-spacing:-1px;margin:6px 0 8px;line-height:1.35}
+h2{margin:0;font-size:21px}h3{font-size:15px;margin:0 0 12px}
+p{margin:5px 0;color:var(--muted)}small,figcaption,.legend{color:var(--muted);font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-top:25px}
+section,.card{background:white;border:1px solid var(--rule);border-radius:17px;padding:24px;margin-top:16px;break-inside:avoid}
+.kpis,.charts,.twins,.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{padding:18px 20px;min-width:0}.card strong{display:block;font-weight:660;font-size:32px;line-height:1.5;letter-spacing:-.8px}
+.card>span{font-size:14px;color:var(--muted)}.up{color:var(--good)}.down{color:var(--warn)}
+.tabs{gap:4px;background:var(--pale);padding:4px;border-radius:11px}
+button,select,input{font:inherit;font-size:14px;cursor:pointer;color:var(--ink);background:white;border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+button:hover{color:var(--blue)}.tabs button{color:var(--muted);border:0;background:transparent}
+button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #172f6533;font-weight:600}
+.charts,.twins{grid-template-columns:1fr 1fr;gap:36px;margin:20px 0}
+.charts>div+div,.twins>div+div{border-left:1px solid var(--rule);padding-left:32px}
+.legend{gap:18px;margin-top:10px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--old);margin-right:6px}.dot.new{background:var(--new)}
+.barline{margin:14px 0;gap:10px;font-size:13px}
+.barline label{min-width:68px}.pair{flex:1;min-width:0}
+.line{display:flex;align-items:center;height:22px;gap:7px;padding-right:55px;white-space:nowrap;color:var(--muted)}
+.line i{border-radius:0 4px 4px 0;height:11px;background:var(--old);flex-shrink:0}
+.line+div{color:#2444a2;font-weight:650}
+.line+div i{background:var(--new)}
+.barline>b{text-align:right;width:57px}
+.note{font-size:14px;background:#eff4ff;border-left:3px solid #7798ff;padding:11px 14px;color:#36517a;border-radius:0 8px 8px 0}
+.table{overflow:auto;margin:12px 0;max-height:420px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid #e8edf3}
+th{color:var(--muted);font-weight:550;font-size:13px;background:#f5f8fc;position:sticky;top:0}
+tr:hover{background:#f7f9ff}details{margin-top:12px}summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:580;padding:5px 0}
+#matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:7px;margin-top:15px}
+.tile{background:#eff5fc;padding:13px;border-radius:9px;text-align:center;font-size:13px;color:var(--muted)}
+.tile b{font-size:20px;color:var(--ink);display:block}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}.gallery figure:only-child{width:min(680px,100%);margin:12px auto}
+figure{margin:10px 0}figure>div{display:flex;gap:2%}figure img{width:49%;aspect-ratio:1;border-radius:10px;object-fit:contain;min-width:0}figcaption{margin-top:6px}
+footer{font-size:13px;margin-top:20px;color:var(--muted);overflow-wrap:anywhere}
+#lookup{flex-wrap:wrap;gap:8px}input{min-width:80px;max-width:175px;cursor:text}
+@media(max-width:760px){main{margin-top:16px}.kpis{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.card{margin-top:0;padding:12px}.card strong{font-size:24px}.card>span,.card small{font-size:12px}section{padding:16px}.charts,.twins{grid-template-columns:1fr;gap:10px}.charts>div+div,.twins>div+div{padding:12px 0 0;border:0;border-top:1px solid var(--rule)}.barline{gap:6px}.barline label{min-width:58px}.line{padding-right:45px}.nav{gap:9px}h2{font-size:18px}.tabs button{padding:6px 9px}th,td{padding:8px}}
+@media print{main{width:100%;margin:0}.nav,.tabs,button,#lookup,details{display:none}body{background:white}*{print-color-adjust:exact}section{padding:14px}}
+</style>
+<body>
+<main>
+<header><strong><b>墨</b> 墨片 Agent</strong><div class="nav"><a href="#speed">并发</a><a href="#engine">推理</a><a href="#policy">纠错</a><a href="#quality">成图</a><a href="#retrieval">检索明细</a></div></header>
+<div class="eyebrow">P1 + P2　 /　 本地回归实验</div>
+<h1>常驻推理加速套图交付，检索结果逐款核对</h1>
+<p>同机重复底图对照 · Redis Streams · 1 / 2 / 4 Worker · 每版 144 个计时任务 · 不调用付费服务</p>
+<div id="kpis" class="kpis"></div>
+<section id="speed">
+<div class="split"><h2>01　并发与用户等待时间</h2><div class="tabs"><button id="set">商品套图</button><button id="chat">轻量对话</button></div></div>
+<div class="legend"><span><i class="dot"></i>优化前 · P0</span><span><i class="dot new"></i>优化后 · P1 + P2</span></div>
+<div class="charts"><div id="rate"></div><div id="tail"></div></div>
+<div class="note" id="note"></div>
+<details id="timing"><summary>查看平均耗时、中位数、排队与两轮原始计时</summary><div id="timings"></div></details>
+<small>端到端时间从提交到完成，含排队，另验 ZIP 下载。套图每组 16 次，最近秩法 P95 等于该组最大值。两轮顺序相反，吞吐量按任务总数除以批次总耗时计算。</small>
+</section>
+<section id="engine">
+<h2>02　推理进程与缓存</h2>
+<div id="matrix"></div>
+<div class="twins">
+<div><h3>重复底图 · 含故障恢复</h3><p id="cache"></p><p id="times"></p></div>
+<div><h3>四张不同底图 · 同步并发探针</h3><div id="probe"></div><small>各入口分别同时提交四张未缓存的缩略图，再逆序提交，校验向量与原图一一对应。此处只测编码往返，不含出图。</small></div>
+</div>
+<div class="note" id="caution"></div>
+</section>
+<section id="policy">
+<h2>03　任务规划与纠错</h2>
+<div class="twins"><div><h3>实际压测 · 48 次套图</h3><p id="policyReal"></p></div><div><h3>策略对照 · 12 个受控场景</h3><p id="policyCase"></p></div></div>
+<div id="policyTable"></div>
+<small>同一脚本分别运行 P0 标签和当前实现。注入固定的模型回复、检索状态和评分结果，检查下一步动作及回滚。预算场景考察提前切换，旧版仍有下游限额保护。模拟结果不能换算成真实模型成功率或节省的费用。</small>
+</section>
+<section id="quality"><h2>04　42 款商品的四图交付</h2>
+<p>复用历史商业文案评测配置，固定检索深度和流程，隔离套图重排效果。每版 168 张图，均核对商品来源、文件校验值与 1600 × 1600 尺寸。历史版本沿用 ad-verified 快照。</p>
+<div id="adtable"></div><div class="note" id="adnote"></div><div id="images" class="gallery"></div>
+<details><summary>查看第二次试排的复评依据</summary><div id="decisions"></div>
+<small>每项记录展示目标分镜的初版与最终备选。复评同时检查主体来源、字色对比、构图重复度和分镜相关性。未获通过的备选不作为成品。</small></details>
+<small>审美分取场景、卖点、细节三张的本地评审均值。图像相似度取四张成图对底图的 CLIP 余弦均值。均为内部指标，不能推断转化率。如有变动，展示分差最高、中位和最低的广告图，左旧右新。</small>
+</section>
+<section id="retrieval">
+<div class="split"><h2>05　同一批 142 款商品</h2><button id="export">导出明细 CSV</button></div>
+<div id="totals"></div>
+<p>使用既有 RRF 基线，排除同商品与重复图片。Top 5 统计结果中与查询同品类的席位数，另核对每个资产 ID 及顺序。42 款曾用于历史回归。</p>
+<p id="issues" class="note"></p>
+<div id="lookup" class="nav"><select aria-label="样本分组" id="suite"><option value="">全部样本</option><option value="B">42 款回归集</option><option value="P">100 款开发集</option><option value="fail">识别有误</option><option value="diff">排序有变化</option></select><input type="search" aria-label="搜索编号或品类" placeholder="编号或品类" id="query"><small id="nrows"></small></div>
+<div id="rows"></div><small>表格中箭头左侧为历史值，右侧为本次实测值。开发集仅回归识别及检索，未生成套图。</small>
+</section>
+<section><h2>06　中断与接管</h2><div id="fault"></div><small>细节特写断点后强制中断一次，测试租约为 3 秒。接管计时从中断开始，完成时间包含接管等待。识别、主体检索、设计检索、参考分析与分镜各执行一次。另做 Redis 受控重启，确认原消息 ID 一致、待确认队列已清空。</small></section>
+<footer id="notes"></footer>
+</main>
+<script>
+const D=__RESULTS__;
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).innerHTML=s;
+const f=(n,p=2)=>n.toFixed(p), pct=n=>f(n*100,1)+'%', delta=(a,b)=> (b>a?'+':'')+pct(b/a-1), avg=arr=>arr.reduce((s,v)=>s+v,0)/arr.length;
+function table(id,head,body){put(id,'<div class="table"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>')}
+const p=D.profiles,r=D.regression,rows=r.records,ads=D.ads.rows,C=D.inference.counters,F=D.fault;
+const pair=(a,b)=>a+' → '+b,fmt=(a,b)=>pair(f(a),f(b)),kpi=(name,value,unit)=>'<div class="card"><span>'+name+'</span><strong>'+value+'</strong><small>'+unit+'</small></div>';
+const q=key=>p.map(group=>group.set[4][key]),per=q('per_min'),lat=q('p95'),same=rows.filter(a=>a.subject_same&&a.design_same).length;
+put('kpis',kpi('4 Worker · 套图吞吐',delta(...per),fmt(...per)+' 套 / 分钟')+kpi('4 Worker · 套图 P95',delta(...lat),fmt(...lat.map(n=>n/1000))+' 秒')+kpi('两库前五名次序相同',same+' / 142','逐项比较素材 ID')+kpi('强制中断后完成',f(F[1][1]/1000)+' 秒','同一次实验含接管等待'));
+function chart(id,title,data,better){
+const top=Math.max(...data.flatMap(x=>x.slice(1)));
+put(id,'<h3>'+title+'</h3>'+data.map(([label,a,b])=>'<div class="barline"><label>'+label+'</label><div class="pair">'+[a,b].map(x=>'<div class="line"><i style="width:'+100*x/top+'%"></i>'+f(x)+'</div>').join('')+'</div><b class="'+(better*(b-a)>0?'up':'down')+'">'+delta(a,b)+'</b></div>').join(''))}
+function show(key){
+const isSet=key==='set',unit=isSet?'套':'条',workers=[1,2,4];
+['set','chat'].forEach(k=>$(k).setAttribute('aria-pressed',String(k===key)));
+const series=(m,d=1)=>workers.map(w=>[w+' Worker',...p.map(g=>g[key][w][m]/d)]);
+chart('rate','每分钟完成量（'+unit+'） ↑',series('per_min'),1);
+chart('tail','端到端 P95（秒） ↓',series('p95',1000),-1);
+const best=workers.reduce((a,b)=>p[1][key][a].per_min>p[1][key][b].per_min?a:b);
+$('note').textContent='本次吞吐最高为 '+best+' Worker，每分钟 '+f(p[1][key][best].per_min)+' '+unit+'。'+(isSet?'重复使用同一张耳机底图，结果反映热缓存下的交付能力。':'轻量对话未使用视觉模型，吞吐变化不可归因于图像缓存。');
+table('timings',['Worker','版本','请求数','平均 / 秒','P50 / 秒','排队 / 秒','执行 / 秒','两轮批耗时 / 秒'],workers.flatMap(w=>p.map((g,i)=>{let a=g[key][w];return [w,i?'优化后':'优化前',a.count,...[a.ms,a.p50,a.age,a.execution].map(n=>f(n/1000)),D.rounds[i].filter(v=>v[0]===key&&v[1]===w).map(v=>f(v[4])).join(' / ')]})))}
+$('chat').onclick=()=>show('chat');$('set').onclick=()=>show('set');show('set');
+put('matrix',[['CLIP',C.loads_clip],['SigLIP 2 + DINOv2',C.loads_pair],['SigLIP 文本',C.loads_sig_text],['PaddleOCR',C.loads_ocr],['设计语义',C.loads_design]].map(([l,n])=>'<div class="tile">'+l+'<b>'+n+' 次加载</b></div>').join(''));
+$('cache').textContent='图像特征缓存命中 '+C.image_hits+' / '+C.image_items+'（'+pct(C.image_hits/C.image_items)+'）。计时任务中图库筛选分数命中 '+D.gallery.join(' / ')+'。推理进程峰值 '+f(D.inference.peak_kib/1048576)+' GiB，不含 Worker 内存。';
+$('times').textContent='4 Worker 平均识别耗时 '+fmt(...p.map(g=>g.set[4].steps.inspect_product/1000))+' 秒，生成合成环节 '+fmt(...p.map(g=>g.set[4].steps.create_product_set/1000))+' 秒。';
+table('probe',['编码器','首轮 / ms','缓存 / ms'],Object.entries(r.probe.probe_ms).map(([k,v])=>[k==='clip'?'CLIP':'SigLIP 2 + DINOv2',...v]));
+const probe=r.probe.stats.counters;
+$('caution').textContent='四图探针跨请求合批 '+probe.cross_request_forwards+' 次，最大批次 '+probe.max_batch+'。完整压测记录到 '+(C.cross_request_forwards||0)+' 次跨请求合批。不同商品的检索回归中图像特征命中 '+r.inference.counters.image_hits+' / '+r.inference.counters.image_items+'，重复底图的命中率不适用于新商品。';
+const dec=D.decisions;
+$('policyReal').textContent='生成计划 '+dec.plan+' 次，局部重排的第二次尝试 '+(dec.replan_frame||0)+' 次，采用调整 '+(dec.accepted||0)+' 次，保留原排版 '+(dec.retained||0)+' 次。';
+$('policyCase').textContent='符合目标的动作数从 '+D.policy.filter(x=>x.before===x.target).length+' / 12 变为 '+D.policy.filter(x=>x.after===x.target).length+' / 12。';
+table('policyTable',['触发条件','P0 实际动作','P1 + P2 实际动作'],D.policy.map(x=>[x.name,x.before,x.before===x.after?x.after:'<b class="up">'+x.after+'</b>']));
+const result=ads.filter(x=>x.attempts.length===2),count=ads.filter(x=>x.changed.length).length;
+table('adtable',['指标','历史回归','本次回归'],[['主体来源检查','168 / 168','168 / 168'],...['ad','cos'].map(k=>[k==='ad'?'广告审美 / 5':'商品图相似度',...['before','after'].map(v=>f(avg(ads.map(x=>x[v][k])),4))])]);
+$('adnote').textContent=count+' 款的导出文件有变化。'+result.length+' 款触发第二次试排，其中 '+result.filter(x=>x.reflow==='replaced').length+' 款采用了第二个备选。';
+table('decisions',['商品','目标分镜','审美分','主体相似度','构图重复度','决策'],result.filter(x=>x.comparison).map(x=>{const c=x.comparison;return [x.id+' · '+x.category,c.role==='detail'?'细节':'卖点',...['appeal','identity','repetition'].map(k=>pair(f(c.start[k],3),f(c.last[k],3))),x.reflow==='replaced'?'采用第二版备选':'保留初版']}));
+put('images',!D.ads.gallery.length ? '公开版保留评测数值，省略第三方商品图片。' : D.ads.gallery.map(g=>'<figure><div>'+[g.frames[0],g.frames[1]||g.frames[0]].map((v,i)=>'<img loading="eager" alt="'+g.id+(i?' 优化后':' 优化前')+'" src="data:image/jpeg;base64,'+v+'">').join('')+'</div><figcaption>'+g.id+' · '+rows.find(x=>x.id===g.id).category+' · '+({scene:'场景',detail:'细节',feature:'卖点'})[g.role]+(g.frames.length===1?'　左旧右新 · 文件校验值相同':'　左旧右新 · 分差 '+(g.delta>0?'+':'')+f(g.delta,4))+'</figcaption></figure>').join(''));
+table('totals',['样本','识别正确','主体同类席位','设计同类席位','两库排序一致'],['P','B'].map(k=>{let [a,b]=r.summary[k];return [k==='P'?'100 款开发集':'42 款回归集',pair(a.identified,b.identified)+' / '+b.count,...['subject','design'].map(s=>pair(a[s],b[s])+' / '+5*b.count),rows.filter(x=>x.id.startsWith(k)&&x.subject_same&&x.design_same).length+' / '+b.count]}));
+$('issues').textContent='本次识别偏差　'+rows.filter(x=>!x.after.identified).map(x=>x.id+' '+x.category+' 识别为 '+x.after.label).join('，');
+const head=['编号','实际品类','识别结果','主体 / 5','设计 / 5','两库排序','审美 / 5','试排次数'];
+function values(a){const x=ads.find(g=>g.id===a.id),v=key=>pair(a.before[key],a.after[key]);return [a.id,a.category,v('label'),v('subject'),v('design'),a.design_same&&a.subject_same?'一致':'变动',x?fmt(x.before.ad,x.after.ad):'—',x?x.attempts.length:'—']}
+function filter(){const s=$('suite').value,q=$('query').value.trim().toLowerCase(),filtered=rows.filter(a=>(s==='fail'?!a.after.identified:s==='diff'?!(a.subject_same&&a.design_same):a.id.startsWith(s))&&[a.id,a.category,a.after.label].join(' ').toLowerCase().includes(q));$('nrows').textContent=filtered.length+' 款';table('rows',head,filtered.map(values))}
+$('suite').onchange=filter;$('query').oninput=filter;filter();
+$('export').onclick=()=>{const csv=[head,...rows.map(values)].map(row=>row.join(',')).join('\r\n'),link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));link.download='mopian-142.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+table('fault',['测试','优化前','优化后','变化'],['接管 / 秒','恢复完成 / 秒','Redis 重启 / 毫秒'].map((s,i)=>{const q=F.map(a=>a[i]/(i===2?1:1000));return [s,...q.map(x=>f(x)),delta(...q)]}));
+$('notes').textContent='离线记录 · Darwin arm64 · Redis '+D.redis+' · '+D.started.slice(0,10)+' UTC。性能、检索与成图分别沿用各自历史快照。压测的首个冷启动在故障实验内，后续批次共享常驻实例。应用源码 SHA-256 '+D.source+'。';
+</script>
+</body>
+</html>

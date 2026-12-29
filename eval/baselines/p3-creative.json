@@ -1,0 +1,425 @@
+{
+  "base": "p12-verified",
+  "run": "p3-release",
+  "prompt": "请参考本地双库，帮我制作一套商品展示图。",
+  "summary": {
+    "old": {
+      "ad": 3.6967,
+      "identity": 0.8101,
+      "similarity": 0.2025,
+      "passed": 168,
+      "text": 126,
+      "unique": 112,
+      "roles": {
+        "scene": 3.7392,
+        "feature": 3.5622,
+        "detail": 3.7888
+      }
+    },
+    "new": {
+      "ad": 3.7254,
+      "identity": 0.8141,
+      "similarity": 0.2478,
+      "passed": 168,
+      "text": 117,
+      "unique": 106,
+      "roles": {
+        "scene": 3.7962,
+        "feature": 3.7154,
+        "detail": 3.6645
+      }
+    },
+    "size": 42,
+    "improved": 26,
+    "declined": 16,
+    "changed": 77,
+    "white_equal": 42,
+    "pending": [
+      "B029",
+      "B036",
+      "B040"
+    ]
+  },
+  "method": "同批回归样本，离线生成。内部商业审美均分只统计三张宣传图。人类偏好和转化率尚未测量。",
+  "calls": 0,
+  "cases": [
+    {
+      "id": "B001",
+      "category": "入耳式耳机",
+      "source_sha256": "7423753361bcaad8ef52025b5409342e562927e0dcb3d4711bebcffa14d77cee",
+      "old": 3.83653,
+      "new": 3.59623,
+      "delta": -0.2403,
+      "combinations": 18
+    },
+    {
+      "id": "B002",
+      "category": "手机壳",
+      "source_sha256": "bd5dae4130f584f247478b79dfb03f096bf11eb957c4de15280ecf6a1aa89411",
+      "old": 3.6837,
+      "new": 3.67827,
+      "delta": -0.00543,
+      "combinations": 27
+    },
+    {
+      "id": "B003",
+      "category": "运动鞋",
+      "source_sha256": "1037e31736404b42b0bb2251195d09e9e3fee77ea0f133664b97f665bcb4a0b7",
+      "old": 3.64073,
+      "new": 3.65973,
+      "delta": 0.019,
+      "combinations": 8
+    },
+    {
+      "id": "B004",
+      "category": "背包",
+      "source_sha256": "21dc2c9ad4fe8baeef69a93f571d4dfe4d79ea9e5c8a2073451b8efba3bf22d3",
+      "old": 3.43407,
+      "new": 3.4225,
+      "delta": -0.01157,
+      "combinations": 8
+    },
+    {
+      "id": "B005",
+      "category": "游戏耳机",
+      "source_sha256": "283b4e8b84f01a2566451a31b49205c8b3989a8f0552f373b57f72542b01de49",
+      "old": 4.3019,
+      "new": 4.5234,
+      "delta": 0.2215,
+      "combinations": 18
+    },
+    {
+      "id": "B006",
+      "category": "手表",
+      "source_sha256": "5071cfa7caf3e787ea8f3b2702acdceb4a427ca280922f91ebb5af0fe314f530",
+      "old": 4.18943,
+      "new": 4.04087,
+      "delta": -0.14857,
+      "combinations": 18
+    },
+    {
+      "id": "B007",
+      "category": "头戴式耳机",
+      "source_sha256": "0b7bfe874a436c6dc1f990a75935d5beadb45c9bb4bfa6542082c719cc272853",
+      "old": 4.4448,
+      "new": 4.35733,
+      "delta": -0.08747,
+      "combinations": 18
+    },
+    {
+      "id": "B008",
+      "category": "键盘",
+      "source_sha256": "1625030db44a735aebe8d90c688f68ceb5e2c8f02356b3651cdc31388b6a518d",
+      "old": 3.2647,
+      "new": 3.3332,
+      "delta": 0.0685,
+      "combinations": 27
+    },
+    {
+      "id": "B009",
+      "category": "鼠标",
+      "source_sha256": "fb25c636692e25b1035b4f3ae99540b82dacae9a53aa1c880b0bc2d35894e729",
+      "old": 3.8748,
+      "new": 3.92497,
+      "delta": 0.05017,
+      "combinations": 8
+    },
+    {
+      "id": "B010",
+      "category": "充电宝",
+      "source_sha256": "83c6449bb6e521301705aaa6362240be02feacfa10b0bbafe13cc66eaede6d91",
+      "old": 3.1499,
+      "new": 3.17997,
+      "delta": 0.03007,
+      "combinations": 4
+    },
+    {
+      "id": "B011",
+      "category": "水瓶",
+      "source_sha256": "cdbdb904ee2aa47bcc7b1c215f9f2b266c1d8bcbcdeb37024f2c5298ff93e13c",
+      "old": 2.884,
+      "new": 2.90317,
+      "delta": 0.01917,
+      "combinations": 8
+    },
+    {
+      "id": "B012",
+      "category": "护肤品",
+      "source_sha256": "d864904ba8d0b95de902c721f8ea0b6b18e4db2e782a62e91e32a0fae05eca45",
+      "old": 3.86533,
+      "new": 4.0434,
+      "delta": 0.17807,
+      "combinations": 8
+    },
+    {
+      "id": "B013",
+      "category": "唇妆",
+      "source_sha256": "e6d39af31cf52b30da08f3d45a3dc65046cf7cb4533e1a2e39c8fc68c635e591",
+      "old": 3.88633,
+      "new": 3.8655,
+      "delta": -0.02083,
+      "combinations": 18
+    },
+    {
+      "id": "B014",
+      "category": "彩妆",
+      "source_sha256": "31b30733bf8d895506d38405f562f20bf4ca40635ca97fad17fa2cc3a6652b28",
+      "old": 3.92273,
+      "new": 4.1118,
+      "delta": 0.18907,
+      "combinations": 8
+    },
+    {
+      "id": "B015",
+      "category": "随行杯",
+      "source_sha256": "0e540ead85cf13b37002273de59409b72311b274c38da06b62a3676f029c9ccd",
+      "old": 3.9507,
+      "new": 3.96683,
+      "delta": 0.01613,
+      "combinations": 18
+    },
+    {
+      "id": "B016",
+      "category": "音箱",
+      "source_sha256": "41a8285117bc00e16804c715788971ecf62fe5470938a78bcad3b1816b96e29f",
+      "old": 4.08753,
+      "new": 4.23287,
+      "delta": 0.14533,
+      "combinations": 8
+    },
+    {
+      "id": "B017",
+      "category": "小零食",
+      "source_sha256": "20158b30272ae39de34485e2b8ce9a53c42f553973778d9b005930d41b0970a6",
+      "old": 3.7508,
+      "new": 4.064,
+      "delta": 0.3132,
+      "combinations": 4
+    },
+    {
+      "id": "B018",
+      "category": "香水",
+      "source_sha256": "291f5e6ec0783b6dbcbd9c2aa10f032a03b550c6907b5f1d274b59206d235218",
+      "old": 3.93617,
+      "new": 3.86867,
+      "delta": -0.0675,
+      "combinations": 8
+    },
+    {
+      "id": "B019",
+      "category": "充电器",
+      "source_sha256": "bd314cfd4617f502c4250a2dca72da9cc74fa29d8637f4eb58999b7640c6afb3",
+      "old": 3.4798,
+      "new": 3.74297,
+      "delta": 0.26317,
+      "combinations": 8
+    },
+    {
+      "id": "B020",
+      "category": "手提包",
+      "source_sha256": "57a2e70b032334ae106695c145cba8439cc817a1d646c17b55cf1c9b3bbd5cf5",
+      "old": 3.55413,
+      "new": 3.66843,
+      "delta": 0.1143,
+      "combinations": 18
+    },
+    {
+      "id": "B021",
+      "category": "运动裤",
+      "source_sha256": "2d2f85ff6e33b69dd4d12f59cb579c1c026d462268d821a30554716a53c4e246",
+      "old": 3.0628,
+      "new": 2.99283,
+      "delta": -0.06997,
+      "combinations": 27
+    },
+    {
+      "id": "B022",
+      "category": "入耳式耳机",
+      "source_sha256": "940ea6a4e98507ff4c0999664406776e822406e2990ff0b763d52d024fd00afa",
+      "old": 3.83,
+      "new": 3.7809,
+      "delta": -0.0491,
+      "combinations": 8
+    },
+    {
+      "id": "B023",
+      "category": "手机壳",
+      "source_sha256": "a0db639fb8aedd8b426ec8ee9991df96b6ef53e0546f4c660b87a2e15e0d8ac2",
+      "old": 4.10407,
+      "new": 4.21367,
+      "delta": 0.1096,
+      "combinations": 8
+    },
+    {
+      "id": "B024",
+      "category": "运动鞋",
+      "source_sha256": "1c80aaae9ba7e98d8274402e8a662e3c05b5b75455b892fe3309347a2485493f",
+      "old": 3.66233,
+      "new": 3.7639,
+      "delta": 0.10157,
+      "combinations": 27
+    },
+    {
+      "id": "B025",
+      "category": "背包",
+      "source_sha256": "ffba20beae63b6afd53620525ec3d25af85a2f721885a42249b8849325ee61c6",
+      "old": 3.25813,
+      "new": 3.29837,
+      "delta": 0.04023,
+      "combinations": 8
+    },
+    {
+      "id": "B026",
+      "category": "游戏耳机",
+      "source_sha256": "777c4cfdee38c9fc9533a041888b59c78904da884c162f7fef1b748851af915b",
+      "old": 4.3335,
+      "new": 4.26087,
+      "delta": -0.07263,
+      "combinations": 8
+    },
+    {
+      "id": "B027",
+      "category": "手表",
+      "source_sha256": "34ec08066bdb034a1ddbcd7736efe0d50b23eebcb86fd22fd23700824d348d31",
+      "old": 3.42727,
+      "new": 3.4467,
+      "delta": 0.01943,
+      "combinations": 18
+    },
+    {
+      "id": "B028",
+      "category": "头戴式耳机",
+      "source_sha256": "abdf7e4a606959f3173cf7dc04da07483545be2bb505e12f17f1106a45432459",
+      "old": 4.00277,
+      "new": 4.03153,
+      "delta": 0.02877,
+      "combinations": 18
+    },
+    {
+      "id": "B029",
+      "category": "键盘",
+      "source_sha256": "671ddb2d46772cf373a8a336b6926ef76c04fd43755db7d960029a4b5337daa8",
+      "old": 3.0357,
+      "new": 2.92133,
+      "delta": -0.11437,
+      "combinations": 0
+    },
+    {
+      "id": "B030",
+      "category": "鼠标",
+      "source_sha256": "c4b133bba3371d8e2764d82db48a08682201512847be329861026ee3573802bd",
+      "old": 3.77553,
+      "new": 3.84337,
+      "delta": 0.06783,
+      "combinations": 8
+    },
+    {
+      "id": "B031",
+      "category": "充电宝",
+      "source_sha256": "b943ee52ae08bd9dda1711da9f1b553d79c141e8ac61c5cc4e0bfc396396b72f",
+      "old": 3.22003,
+      "new": 3.29523,
+      "delta": 0.0752,
+      "combinations": 4
+    },
+    {
+      "id": "B032",
+      "category": "水瓶",
+      "source_sha256": "5755d596016d34a7ac6461afb83f1bfe2d7a3469c82b16eaab5bf77e7d05ac2a",
+      "old": 3.77823,
+      "new": 3.67287,
+      "delta": -0.10537,
+      "combinations": 8
+    },
+    {
+      "id": "B033",
+      "category": "护肤品",
+      "source_sha256": "2a110e810cfc0627d8863f51ad521ce83529a8cc8e3460dc45c87dd20ba6ae4c",
+      "old": 4.1218,
+      "new": 4.074,
+      "delta": -0.0478,
+      "combinations": 8
+    },
+    {
+      "id": "B034",
+      "category": "唇妆",
+      "source_sha256": "ec28bfde8049228fb2909357ac003f841ca10bba82c4a8e1ba46ecb0c816c6a1",
+      "old": 4.2636,
+      "new": 4.34077,
+      "delta": 0.07717,
+      "combinations": 27
+    },
+    {
+      "id": "B035",
+      "category": "彩妆",
+      "source_sha256": "5f8c5780a3cbcdbb147eec488da204408f0a6d1dd20206e75b5737037b1bf927",
+      "old": 3.80707,
+      "new": 3.7706,
+      "delta": -0.03647,
+      "combinations": 27
+    },
+    {
+      "id": "B036",
+      "category": "随行杯",
+      "source_sha256": "317eeaf7e64296bbaf1a7fd1341e0aae15fe40e378edd48dbec91327110b4326",
+      "old": 3.76003,
+      "new": 3.74553,
+      "delta": -0.0145,
+      "combinations": 0
+    },
+    {
+      "id": "B037",
+      "category": "音箱",
+      "source_sha256": "77922dca3c2b35c2987716278d01c7af7c729242b81c76f1d547b6457fa71ea6",
+      "old": 3.8498,
+      "new": 3.92463,
+      "delta": 0.07483,
+      "combinations": 27
+    },
+    {
+      "id": "B038",
+      "category": "小零食",
+      "source_sha256": "65cd64a6894cb260ea63460e2534ce5ea4b0cdb850128d727efa3a9c41dfea5d",
+      "old": 3.23287,
+      "new": 3.07353,
+      "delta": -0.15933,
+      "combinations": 8
+    },
+    {
+      "id": "B039",
+      "category": "香水",
+      "source_sha256": "ceb66b920dd70603377fb902b5c33ed9843ea06ea091908f1062ddfecd7d9966",
+      "old": 4.22763,
+      "new": 4.28997,
+      "delta": 0.06233,
+      "combinations": 27
+    },
+    {
+      "id": "B040",
+      "category": "充电器",
+      "source_sha256": "6f14d18b3caf5112d50b63eaa570663edcc8c2ff4071836bb9aab7ca5e3accca",
+      "old": 3.62657,
+      "new": 3.70223,
+      "delta": 0.07567,
+      "combinations": 0
+    },
+    {
+      "id": "B041",
+      "category": "手提包",
+      "source_sha256": "88761e37c75414dd072ecd6f463b6ffcdd3495299fc560e665cd76372be04922",
+      "old": 2.80637,
+      "new": 2.85843,
+      "delta": 0.05207,
+      "combinations": 8
+    },
+    {
+      "id": "B042",
+      "category": "运动裤",
+      "source_sha256": "5e8a377966e4929b82306a05ad3af74de78964b187bd1af5db7e1dfd469cc3c3",
+      "old": 2.93863,
+      "new": 2.97963,
+      "delta": 0.041,
+      "combinations": 8
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>墨片 · 匿名选购体验</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f5f4f0;
+        color: #152f31;
+        font:
+          16px/1.65 -apple-system,
+          "PingFang SC",
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        margin: auto;
+        padding: 28px clamp(12px, 3vw, 38px);
+        max-width: 1130px;
+      }
+      header,
+      nav,
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #c6cfcc;
+        padding-bottom: 13px;
+        letter-spacing: 0.14em;
+        font-size: 13px;
+        color: #156252;
+        font-weight: 700;
+      }
+      .top {
+        margin: 20px 0 14px;
+      }
+      h1 {
+        font-size: clamp(21px, 2.7vw, 29px);
+        margin: 0;
+        line-height: 1.3;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0;
+      }
+      p {
+        margin: 5px 0;
+        color: #526060;
+        font-size: 14px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      article {
+        grid-template-columns: minmax(0, 1fr);
+        border-radius: 16px;
+        background: white;
+        padding: 11px;
+        display: grid;
+        gap: 9px;
+        align-content: start;
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 10px;
+      }
+      article button {
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: zoom-in;
+        position: relative;
+      }
+      article b {
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        color: white;
+        background: #142e2fec;
+        border-radius: 9px;
+        font-size: 14px;
+        padding: 2px 11px;
+      }
+      strong {
+        font-size: 18px;
+      }
+      article div {
+        padding: 2px 7px 5px;
+      }
+      button {
+        font: inherit;
+        padding: 8px 17px;
+        border-radius: 10px;
+        border: 1px solid #d1dad6;
+        background: white;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:hover:not(:disabled) {
+        border-color: #116c57;
+      }
+      button[aria-pressed="true"],
+      .go {
+        background: #115a50;
+        color: white;
+      }
+      button:focus-visible {
+        outline: 3px solid #d18a46;
+        outline-offset: 2px;
+      }
+      #axes {
+        margin: 18px 0;
+        display: grid;
+        gap: 10px;
+      }
+      .axis {
+        display: grid;
+        grid-template-columns: 1fr repeat(4, minmax(80px, 116px));
+        align-items: center;
+        gap: 8px;
+      }
+      .axis button {
+        padding: 7px 0;
+        font-size: 15px;
+      }
+      nav {
+        padding: 14px 0;
+        border-top: 1px solid #c6cfcc;
+      }
+      #progress {
+        color: #244a45;
+        font-size: 14px;
+      }
+      dialog {
+        border: none;
+        background: transparent;
+        padding: 0;
+        max-width: 96vw;
+      }
+      dialog img {
+        width: min(95vw, 90vh);
+      }
+      dialog::backdrop {
+        background: #12201fee;
+      }
+      #msg {
+        color: #7c4119;
+      }
+      #save {
+        border: 0;
+        background: transparent;
+        color: #115a50;
+        font-weight: 600;
+      }
+      #next {
+        margin-left: auto;
+      }
+      @media (min-width: 950px) {
+        main {
+          max-width: 990px;
+          padding-top: 16px;
+        }
+        article {
+          text-align: center;
+        }
+        article button {
+          width: min(100%, 41vh);
+          margin: auto;
+        }
+        .axis {
+          grid-template-columns: 1fr repeat(4, 110px);
+        }
+      }
+      @media (max-width: 730px) {
+        section {
+          gap: 8px;
+        }
+        article {
+          padding: 6px;
+          border-radius: 10px;
+        }
+        article div {
+          padding: 0 3px 5px;
+        }
+        strong {
+          font-size: 15px;
+        }
+        article p {
+          font-size: 13px;
+        }
+        article b {
+          font-size: 12px;
+          padding: 0 6px;
+        }
+        article button img {
+          border-radius: 6px;
+        }
+        .axis {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 5px;
+        }
+        h2 {
+          grid-column: 1/-1;
+          font-size: 15px;
+        }
+        .axis button {
+          font-size: 14px;
+        }
+        #save {
+          padding: 7px;
+        }
+        nav {
+          gap: 7px;
+        }
+        nav button {
+          font-size: 14px;
+          padding: 8px 14px;
+        }
+        main {
+          padding-top: 14px;
+        }
+        .top {
+          margin-top: 14px;
+        }
+        #axes {
+          gap: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>墨片　/　选购体验 <span id="progress"></span></header>
+      <div class="top">
+        <div>
+          <h1 id="title"></h1>
+          <p>
+            假设你正准备买这款商品。两边使用同一张照片，请按文案选择。点图可放大。
+          </p>
+        </div>
+      </div>
+      <section id="cards"></section>
+      <div id="axes"></div>
+      <nav>
+        <button id="prev">上一题</button><button id="save">导出答卷</button
+        ><button class="go" id="next">下一题</button>
+      </nav>
+      <p id="msg" aria-live="polite"></p>
+      <p>
+        只记录选择和随机问卷编号。进度尽量保存在此浏览器，不会自动上传。每人填写一次。导出后即可关闭。
+      </p>
+    </main>
+    <dialog id="zoom" aria-label="大图预览，点击关闭">
+      <img id="large" alt="点击关闭" />
+    </dialog>
+    <script>
+      const survey = __DATA__,
+        $ = (id) => document.getElementById(id);
+      const axes = {
+        buy: "哪组文案更让你想点进商品页？",
+        proof: "哪一版的购买理由更可信？",
+        voice: "哪一版读起来更自然？",
+      };
+      const store = "mopian-vote-" + survey.batch;
+      function random(n) {
+        return crypto.getRandomValues(new Uint32Array(1))[0] % n;
+      }
+      function create() {
+        const cards = survey.samples.map((s) => ({
+          id: s.id,
+          order: s.options.map((v) => v.key),
+          answers: {},
+        }));
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = random(i + 1);
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        for (const c of cards) if (random(2)) c.order.reverse();
+        const session = Array.from(
+          crypto.getRandomValues(new Uint8Array(16)),
+          (n) => n.toString(16).padStart(2, "0"),
+        ).join("");
+        return { batch: survey.batch, session, items: cards };
+      }
+      let form = create();
+      try {
+        const saved = JSON.parse(localStorage.getItem(store));
+        if (
+          saved?.batch === survey.batch &&
+          saved.items.length === form.items.length &&
+          saved.items.every((v) =>
+            survey.samples.some(
+              (s) =>
+                s.id === v.id &&
+                s.options.every((o) => v.order.includes(o.key)),
+            ),
+          )
+        )
+          form = saved;
+      } catch {}
+      const full = (v) =>
+        Object.keys(axes).every((k) =>
+          ["A", "B", "tie", "neither"].includes(v.answers[k]),
+        );
+      let at = Math.max(
+        0,
+        form.items.findIndex((v) => !full(v)),
+      );
+      function el(parent, tag, text) {
+        const a = document.createElement(tag);
+        if (text) a.textContent = text;
+        parent.append(a);
+        return a;
+      }
+      function status() {
+        const n = form.items.filter(full).length,
+          done = n === form.items.length;
+        $("progress").textContent = "已完成 " + n + " / " + form.items.length;
+        $("next").disabled = !full(form.items[at]);
+        $("save").disabled = !n;
+        $("next").textContent =
+          at === form.items.length - 1 ? "完成并导出" : "下一题";
+        $("prev").disabled = at === 0;
+        $("msg").textContent = done
+          ? "已全部填写。导出答卷后，可交给组织者汇总。"
+          : "";
+      }
+      function draw() {
+        const item = form.items[at],
+          sample = survey.samples.find((s) => s.id === item.id);
+        $("title").textContent =
+          String(at + 1).padStart(2, "0") + "　" + sample.category;
+        $("cards").replaceChildren();
+        $("axes").replaceChildren();
+        item.order.forEach((key, i) => {
+          const opt = sample.options.find((o) => o.key === key),
+            card = el($("cards"), "article"),
+            btn = el(card, "button"),
+            img = el(btn, "img");
+          img.alt = (i ? "B" : "A") + " 版商品图";
+          img.src = "data:image/jpeg;base64," + sample.image;
+          el(btn, "b", i ? "B" : "A");
+          btn.onclick = () => {
+            $("large").src = img.src;
+            $("zoom").showModal();
+          };
+          const label = el(card, "div");
+          el(label, "strong", opt.text?.headline || "");
+          el(label, "p", opt.text?.subtitle || "");
+        });
+        for (const [axis, q] of Object.entries(axes)) {
+          const group = el($("axes"), "div");
+          group.className = "axis";
+          group.setAttribute("role", "group");
+          group.setAttribute("aria-label", q);
+          el(group, "h2", q);
+          for (const [ans, title] of Object.entries({
+            A: "A 版",
+            B: "B 版",
+            tie: "差不多",
+            neither: "都不选",
+          })) {
+            const b = el(group, "button", title);
+            b.setAttribute("aria-pressed", String(item.answers[axis] === ans));
+            b.onclick = () => {
+              item.answers[axis] = ans;
+              for (const peer of group.querySelectorAll("button"))
+                peer.setAttribute("aria-pressed", String(peer === b));
+              status();
+              try {
+                localStorage.setItem(store, JSON.stringify(form));
+              } catch {
+                $("msg").textContent = "此窗口无法保存进度，离开前请先导出。";
+              }
+            };
+          }
+        }
+        status();
+      }
+      function download() {
+        const items = form.items.filter(full);
+        if (!items.length) return;
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify({ ...form, items })], {
+            type: "application/json",
+          }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "answers-" + form.session.slice(0, 10) + ".json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+      $("save").onclick = download;
+      $("zoom").onclick = () => $("zoom").close();
+      $("prev").onclick = () => {
+        if (at) {
+          at--;
+          draw();
+          scrollTo(0, 0);
+        }
+      };
+      $("next").onclick = () => {
+        if (at < form.items.length - 1) {
+          at++;
+          draw();
+          scrollTo(0, 0);
+        } else download();
+      };
+      draw();
+    </script>
+  </body>
+</html>

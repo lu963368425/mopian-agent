@@ -1,0 +1,27 @@
+# 各子 Agent 的单轮上限，仍受全局 Harness 总预算限制。未设置 images 的角色不能生图。
+# 工具权限、模型操作权限由服务端代码固定，此处只能分配资源。
+[product]
+steps = 5
+requests = 5
+tokens = 18000
+
+[retrieval]
+steps = 9
+requests = 5
+tokens = 26000
+
+[marketing]
+steps = 6
+requests = 5
+tokens = 30000
+
+[visual]
+steps = 14
+requests = 6
+tokens = 24000
+images = 2
+
+[quality]
+steps = 9
+requests = 4
+tokens = 24000

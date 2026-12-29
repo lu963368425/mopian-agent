@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨片 · 双库 Top 5 复测</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f7fb;color:#172337;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 3vw 56px}h1{font-size:26px;margin:4px 0}h2{font-size:17px;margin:0}p{margin:4px 0;color:#55647b}
+header,section,details{margin-bottom:20px}small{font-size:13px;color:#5c687b}.muted{color:#59687f}
+.inside{background:white;border:1px solid #e0e6ee;border-radius:18px;padding:18px}
+.controls,.summary,.title,.query{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.summary{margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
+strong{display:block;font-size:24px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.controls{margin-bottom:20px}select,button{background:white;color:inherit;cursor:pointer;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #ccd5e1;max-width:100%}
+button:focus-visible,select:focus-visible,button:hover{outline:2px solid #76a5fb}
+.query img{width:104px;height:104px;object-fit:contain}.query div{flex:1;min-width:170px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+figure{margin:0;min-width:0}figcaption{font-size:14px;overflow-wrap:anywhere}
+.frame,.empty{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#f8f9fc}
+button.zoom{padding:0;border:none;display:block;width:100%;cursor:zoom-in}.empty{display:grid;place-items:center}
+.title{justify-content:space-between;margin:14px 0 10px;border-top:1px solid #e6e9f0;padding-top:14px;font-size:14px}
+.ok{color:#00755a}.miss{color:#b04d20}.rank{font-size:12px;color:#647085;font-weight:500}
+dialog{border:none;border-radius:14px;max-width:95vw;text-align:center}dialog::backdrop{background:#14213aba}
+dialog img{max-height:72vh;max-width:85vw;display:block;margin:12px auto;min-width:min(320px,65vw);object-fit:contain}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e7ebf1;padding:7px}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:660px){main{padding:16px 10px}.inside{padding:12px}.grid{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}strong{font-size:19px}table{font-size:12px}td,th{padding:4px}}
+</style>
+<main>
+<header><small>墨片 Agent　/　本地检索评测</small><h1>同一张底图，两轮 Top 5</h1>
+<p>20 个品类各 5 张底图，每库 500 个位置。空位计为未命中。两轮均排除商品自身、已知同款和重复图。</p></header>
+<div id="summary" class="summary"></div>
+<details class="inside"><summary>分品类统计　·　优化前 → 优化后</summary>
+<p>每类识别分母为 5，主体和设计的同类位置分母各为 25。设计图按来源商品的标签计数。</p>
+<table><thead><tr><th>品类</th><th>识别正确</th><th>主体同类</th><th>设计同类</th></tr></thead><tbody id="stats"></tbody></table></details>
+<nav class="controls" aria-label="选择底图">
+<select id="cases" aria-label="底图"></select>
+<select id="kind" aria-label="检索库"><option value="subject">商品主体</option><option value="design">设计参考</option></select>
+<button id="prev">上一张</button><button id="next">下一张</button>
+</nav>
+<section id="query" class="inside query" aria-live="polite"></section>
+<section id="out" class="inside"></section>
+<p>有星号的 20 张底图在首轮前已选定，两轮都逐图复核。主体按功能与形态分为相似、近似、不符。设计按构图、光影或排版的可借鉴程度分为可借鉴、局部借鉴、不适用。其他底图只统计来源标签。</p>
+<p>点图可放大。每轮从左至右依次为去重后第 1 至第 5 名。美学分由画面风格、构图、清晰度、文字负担和主体表现估算，最高 100 分，仅用于排序。两轮的融合分不可直接比较。</p>
+</main>
+<dialog id="viewer"><button id="close">关闭大图</button><img id="enlarged" alt=""><p id="caption"></p></dialog>
+<script>
+const data=/*DATA*/null;
+const get=id=>document.getElementById(id), dropdown=get('cases'),kind=get('kind');
+const rows=data.rows.sort((a,b)=>a.c.localeCompare(b.c,'zh')||a.n-b.n);
+function el(tag,parent,text,cls){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ if(cls)e.className=cls;
+ parent.append(e);
+ return e;
+}
+const all=data.stats[0];
+for(const [label,a,b,unit] of [['品类识别正确',3,4,100],['主体同类',5,6,500],['设计来源同类',14,15,500],['抽查设计可借鉴',21,22,100]]){
+ if(all[a]===''||all[b]==='') continue;
+ const box=el('div',get('summary'),undefined,'inside');
+ el('small',box,label);
+ const pct=i=>Number((100*all[i]/unit).toFixed(1))+'%';
+ el('strong',box,pct(a)+' → '+pct(b));
+}
+for(const s of data.stats.slice(1)){
+ const tr=el('tr',get('stats'));
+ el('td',tr,s[0]);
+ for(const i of [3,5,14])el('td',tr,s[i]+' → '+s[i+1]);
+}
+rows.forEach((r,i)=>dropdown.add(new Option(r.c+'  '+r.n+'/5'+(r.name?'　★ '+r.name:''),i)));
+function photo(parent,id,alt,isQuery=false){
+ const btn=el('button',parent,undefined,isQuery?'':'zoom');
+ const img=el('img',btn,undefined,isQuery?'':'frame');
+ img.alt=alt;img.src='data:image/webp;base64,'+data.pics[id];
+ btn.onclick=()=>{
+  get('enlarged').src=img.src;get('enlarged').alt=alt;get('caption').textContent=alt;
+  get('viewer').showModal();
+ };
+}
+function render(){
+ const r=rows[dropdown.selectedIndex], t=kind.value;
+ const q=get('query'),out=get('out');
+ q.replaceChildren();out.replaceChildren();
+ photo(q,r.q,r.k+' · '+r.c,true);
+ const info=el('div',q);
+ el('h2',info,r.name||r.c+' · 第 '+r.n+' 张');
+ el('p',info,'标签为'+r.c+'　｜　识别结果　'+r.pred.join(' → '));
+ if(r.basis)el('p',info,'新版判断　'+(r.kind||r.pred[1])+'　·　'+r.basis);
+ el('small',info,r.k+(r.name?'　·　已逐图复核':'　·　仅统计标签'));
+ el('h2',out,t==='design'?'设计参考图':'相似商品');
+ r[t].forEach((hits,m)=>{
+  const title=el('div',out,undefined,'title');
+  el('b',title,m?'优化后':'优化前');
+  const grade=t==='subject'?'相似':'可借鉴';
+  const n=hits.filter(h=>h[1]===r.c).length;
+  el('span',title,'来源同类 '+n+'/5'+(hits.some(h=>h[2])?'　'+grade+' '+hits.filter(h=>h[2]===grade).length+'/5':''));
+  const grid=el('div',out,undefined,'grid');
+  for(let i=0;i<5;i++){
+   const cell=el('figure',grid),h=hits[i];
+   if(!h){el('div',cell,'空位','empty');continue}
+   photo(cell,h[0],h[1]+' · '+h[4]+' '+h[3]);
+   const cap=el('figcaption',cell);
+   el('span',cap,'#'+(i+1)+'　','rank');
+   el('span',cap,h[1],h[1]===r.c?'ok':'miss');
+   if(h[2])el('div',cap,h[2]+' · '+h[3],'muted');
+   if(h[5]!=='')el('small',cap,'美学分 '+h[5]+' / 100');
+  }
+ });
+}
+get('close').onclick=()=>get('viewer').close();
+function step(d){dropdown.selectedIndex=(dropdown.selectedIndex+rows.length+d)%rows.length;render()}
+get('prev').onclick=()=>step(-1);get('next').onclick=()=>step(1);
+dropdown.onchange=kind.onchange=render;
+dropdown.selectedIndex=rows.findIndex(r=>r.name&&r.c==='彩妆');
+if(dropdown.selectedIndex<0)dropdown.selectedIndex=0;
+render();
+</script>
+</html>

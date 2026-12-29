@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>墨片 P9 · 口红同图实测</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#faf8f6;color:#302323;font:16px/1.65 -apple-system,"PingFang SC",sans-serif}
+main{max-width:1140px;margin:auto;padding:36px clamp(14px,4vw,52px) 60px}header{display:flex;align-items:center;gap:28px}header img{width:112px;max-width:20%}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,4.2vw,50px);letter-spacing:-.042em;line-height:1.3}h2{font-size:23px;margin:36px 0 10px}
+h3{font-size:18px}p{color:#674f4e}small,.tiny{color:#745c57;font-size:13px;line-height:1.65}b,th{font-weight:600}
+.accent{color:#973949;font-weight:650;letter-spacing:.13em;margin-bottom:6px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.stats div,article{background:white;padding:18px;border-radius:14px}strong{display:block;font-size:clamp(19px,2.65vw,30px);line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+button,a{font:inherit;cursor:pointer}button{color:#6c484a;background:transparent;border-radius:28px;border:1px solid #d1bebb;padding:6px 16px}
+button[aria-pressed=true]{background:#732436;color:white;border-color:#732436}
+a{color:#8d3143;text-underline-offset:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure img{width:100%;display:block;aspect-ratio:1;object-fit:contain;background:white;border-radius:12px;margin:8px 0 10px}
+figcaption{min-height:64px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 6px;border-bottom:1px solid #eee5e1}td:first-child,th:first-child{text-align:left}th{font-size:14px}
+tr:last-child td{border:0}article p{margin-top:12px}
+#refs img{width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:8px}
+#refs section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:7px 0 9px}
+#refs small{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.4;overflow-wrap:anywhere}
+#zoom img{max-width:400px}#zoom figure{display:grid;justify-items:center}
+li{margin:7px 0}ul{padding-left:19px;margin:4px 0}.end{margin-top:28px;border-top:1px solid #ddceca;padding-top:15px}
+@media(max-width:660px){main{padding-top:18px}header{gap:12px}.pair,.stats{gap:8px}.stats{grid-template-columns:1fr}.stats div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:9px 12px}article{padding:12px}td,th,small{font-size:12px;padding:6px 2px}button{padding:7px 11px}#refs{grid-template-columns:1fr}figcaption,h3{font-size:14px}p{font-size:14px}}
+</style>
+<main>
+<header><img id="src" alt="实测口红底图"><div><div class="accent">墨片 AGENT　/　P9　 ·　单样本复测</div>
+<h1>同一支口红，两次出图</h1>
+<p>DeepSeek Flash × GLM-Image　·　智谱视觉 Flash　·　自动检索</p>
+<p class="tiny" id="prompt"></p></div></header>
+<div class="stats"><div>细分类<strong>腮红 → 唇妆</strong><small>与用户确认的口红品类相符</small></div><div>五步工具合计<strong id="total"></strong><small id="speed"></small></div><div>白底主体边缘强度<strong id="edges"></strong><small>梯度均方根，含噪点影响</small></div></div>
+<h2>四张成图与实际印刷文案</h2>
+<nav id="tabs" aria-label="切换成图"></nav>
+<div id="gallery" class="pair" aria-live="polite"></div>
+<h2>白底图同位置放大</h2>
+<div class="pair" id="zoom"></div>
+<article><p id="clarity"></p><p class="tiny">两次主体边界完全一致。在白底图主体不透明区域计算亮度梯度均方根，再将商品区域缩回底图大小，计算与原图铺白后 RGB 的平均绝对误差，像素值范围 0 至 255。缺少高清真值，不能将边缘增强幅度解读为细节恢复率。</p></article>
+<h2>五步耗时</h2>
+<article><table><thead><tr><th>工具</th><th>旧版 / 秒</th><th>P9 / 秒</th><th>变化 / 秒</th></tr></thead><tbody id="timing"></tbody></table>
+<p>旧版识别步骤包含智谱 1305 限流和约 45 秒的旧冷却。P9 在本例中由三路本地证据达成一致，跳过远程品类判断。参考分析与文案仍使用视觉服务。</p>
+<p id="clock" class="tiny"></p></article>
+<h2>实际选中的参考图</h2>
+<div class="pair" id="refs"></div>
+<article>旧版 6 张包括腮红、眼影和眉妆。新版 6 张属于唇妆，第 1 张与底图近似，第 4 张为唇线笔。同类命中不能直接折算成独立竞品数或同款准确率。分类投票另行排除了高相似近重复邻居。<p class="tiny">三路证据来自 CLIP、SigLIP 2 和 DINOv2。每路读取不同商品的近邻标签。只评一款，不能推算全库准确率。</p></article>
+<h2>卖点依据和采用结果</h2>
+<article><ul id="copy"></ul><p>主图和细节图经过本地相关性复核。参考图视觉分析有返回，创意分镜回退到本地策划。背景使用本次 GLM-Image 的实景底片，四张成品通过视觉复核。</p></article>
+<h2>限流、模型调用与费用</h2>
+<article><table><thead><tr><th>记录项</th><th>旧版</th><th>P9</th></tr></thead><tbody id="cost"></tbody></table>
+<p class="tiny">费用按执行记录中已知模型价格估算。无单价或未取得结算信息的请求未计入，最终以服务商账单为准。P9 未对生图进行重试。</p></article>
+<p class="end tiny">底图与上传记录的像素摘要一致。旧作品保留，复测在隔离目录执行。报告内含成图和参考缩略图，限本地核验。</p>
+</main>
+<script>
+const {runs:[a,b],trial,input}=__P9DATA__;
+const el=id=>document.getElementById(id),add=(parent,tag,txt)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;parent.append(n);return n};
+const names={feature:"卖点展示",scene:"场景海报",white:"白底主图",detail:"细节特写"};
+const versions=["优化前","P9 实测"];
+const picture=(parent,src,alt)=>{const img=add(parent,"img");img.alt=alt;img.src=src;return img};
+el("src").src=input;
+el("prompt").textContent="底图 167 × 205 px　·　原需求「"+trial.prompt+"」";
+el("total").textContent=a.time.toFixed(1)+" → "+b.time.toFixed(1)+" 秒";
+el("speed").textContent="本次减少 "+(a.time-b.time).toFixed(2)+" 秒，约 "+((1-b.time/a.time)*100).toFixed(1)+"%";
+el("edges").textContent=a.rms.toFixed(2)+" → "+b.rms.toFixed(2);
+function choose(key){
+ for(const button of el("tabs").children)button.setAttribute("aria-pressed",button.dataset.key===key?"true":"false");
+ el("gallery").replaceChildren();
+ [a,b].forEach((r,i)=>{
+ const figure=add(el("gallery"),"figure");add(figure,"b",versions[i]+" · "+names[key]);const link=add(figure,"a");
+ link.href=r.shots[key];link.download=(i?"p9-":"before-")+key+".jpg";
+ picture(link,r.shots[key],versions[i]+names[key]);add(link,"small","下载 1600 × 1600 原图 ↗");
+ const text=r.copy[key],cap=add(figure,"figcaption");add(cap,"h3",text?text.headline:"无附加文案");if(text)add(cap,"p",text.subtitle)
+ });
+}
+for (const [k,label] of Object.entries(names)){const btn=add(el("tabs"),"button",label);btn.dataset.key=k;btn.onclick=()=>choose(k)}
+choose("feature");
+[a,b].forEach((r,i)=>{
+ const box=add(el("zoom"),"figure");add(box,"b",i?"P9 · ESPCN 三倍增强":"旧版 · 常规放大");picture(box,r.tip,"同一膏体局部");
+ const ref=add(el("refs"),"div");add(ref,"b",versions[i]+" · "+(i?"6 张唇妆":"0 张唇妆"));const section=add(ref,"section");
+ r.refs.forEach((url,j)=>{const node=add(section,"div");picture(node,url,r.references[j]);add(node,"small",r.references[j])})
+});
+el("clarity").textContent="膏体边缘增强，管身和膏体颗粒感也更明显。回采样误差从 "+a.mae.toFixed(2)+" 增至 "+b.mae.toFixed(2)+"。原图只有 167 × 205 像素，建议正式发布前换用高清实拍。";
+function row(id,items){const tr=add(el(id),"tr");items.forEach(x=>add(tr,"td",x))}
+["识别底图","主体检索","设计检索","参考图分析","套图生成与复核","合计"].forEach((label,i)=>{
+ const x=a.steps[i]??a.time,y=b.steps[i]??b.time;row("timing",[label,x.toFixed(3),y.toFixed(3),(y>x?"+":"")+(y-x).toFixed(3)])
+});
+el("clock").textContent="按 5 个相同工具事件累计，均排除排队和工具外决策。旧任务从入队到完成约 207.45 秒，P9 隔离环境直接运行主 Agent 用时 "+trial.elapsed.toFixed(2)+" 秒，没有走网页排队，两者仅供参考。外部响应时间和模型预热情况会波动。";
+const m=b.evidence;
+for(const item of ["旧版缺可核验的主卖点，跳过独立文案创作与评审。","本轮视觉核实了"+m.seen.join("、")+"。没有真人上唇实拍依据。","DeepSeek 创作 "+m.returned+" 稿，"+m.reviewed+" 稿参与独立评审。最终采用本地「"+b.choice+"」稿，未直接采用 DeepSeek 原稿。","独立评审使用同一 DeepSeek 服务的另一段上下文。"])add(el("copy"),"li",item)
+for(const [key,label] of Object.entries({requests:"模型请求",busy:"HTTP 429",tokens:"已报告 Token",background:"背景生成 / 秒",cost:"已计价估算 / 元",unpriced:"未计价请求"}))row("cost",[label,...[a,b].map(r=>key==="cost"?Number(r[key]).toFixed(5):r[key])])
+</script>
+</html>

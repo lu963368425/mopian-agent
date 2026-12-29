@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>墨片 · P3 创意对照与盲评</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5f3;
+        color: #1c2926;
+        font:
+          15px/1.55 "PingFang SC",
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1180px;
+        padding: 24px 40px 40px;
+        margin: auto;
+      }
+      header,
+      nav,
+      .line,
+      .modes,
+      .bar,
+      footer,
+      figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      #set {
+        scroll-margin-top: 300px;
+      }
+      #scores {
+        width: 100%;
+        margin: 16px 0;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      #scores th,
+      #scores td {
+        text-align: right;
+        padding: 7px 4px;
+        border-bottom: 1px solid #dbe2de;
+      }
+      #scores :first-child {
+        text-align: left;
+      }
+      header {
+        border-bottom: 1px solid #d1d8d4;
+        padding-bottom: 18px;
+      }
+      .tag {
+        color: #146957;
+        letter-spacing: 0.12em;
+        font-weight: 650;
+        font-size: 12px;
+      }
+      h1 {
+        margin: 3px 0 0;
+        font-size: 27px;
+        letter-spacing: 0.02em;
+      }
+      button,
+      select {
+        background: white;
+        color: inherit;
+        border: 1px solid #d4ddd8;
+        border-radius: 9px;
+        font: inherit;
+        cursor: pointer;
+        padding: 7px 15px;
+      }
+      button[aria-pressed="true"],
+      button:hover,
+      button.selected {
+        background: #174d42;
+        color: white;
+        border-color: #174d42;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #31ac93;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        padding: 16px 0;
+      }
+      small,
+      summary,
+      .note {
+        color: #52655f;
+        font-size: 13px;
+      }
+      .metrics strong {
+        display: block;
+        font-size: 20px;
+        font-weight: 550;
+        letter-spacing: 0.015em;
+      }
+      .metrics i {
+        font-style: normal;
+        color: #8c9d98;
+        font-size: 15px;
+      }
+      nav {
+        background: white;
+        border: 1px solid #dfe6e2;
+        border-radius: 12px;
+        padding: 10px;
+        margin-bottom: 13px;
+        flex-wrap: wrap;
+      }
+      nav .bar {
+        gap: 5px;
+      }
+      nav .roles button {
+        border-radius: 7px;
+        border-color: transparent;
+      }
+      figure {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #dae1dd;
+        margin: 0;
+        padding: 14px 17px 15px;
+        min-width: 0;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      figcaption {
+        margin: 0 0 10px;
+        font-weight: 600;
+      }
+      figcaption small {
+        font-weight: 400;
+      }
+      img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 1/1;
+        border-radius: 8px;
+      }
+      figure p {
+        margin: 12px 1px 0;
+        line-height: 1.65;
+      }
+      figure b {
+        display: block;
+        font-size: 17px;
+      }
+      figcaption span {
+        display: inline-block;
+        border-radius: 5px;
+        margin-right: 7px;
+        background: #e8eeeb;
+        color: #38564c;
+        font-size: 12px;
+        padding: 1px 6px;
+      }
+      #right figcaption span {
+        background: #174d42;
+        color: #fff;
+      }
+      .blind #right figcaption span {
+        background: #e8eeeb;
+        color: #38564c;
+      }
+      .blind #controls {
+        margin-top: 18px;
+      }
+      details {
+        background: white;
+        border: 1px solid #dae1dd;
+        border-radius: 10px;
+        margin: 14px 0;
+        padding: 12px 18px;
+      }
+      summary {
+        cursor: pointer;
+        color: #164d44;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .note {
+        margin-top: 12px;
+      }
+      .low {
+        color: #994431;
+      }
+      .high {
+        color: #176151;
+      }
+      #list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        margin-top: 14px;
+      }
+      #list button {
+        font-size: 13px;
+        padding: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #votes {
+        background: #e5ebe7;
+        padding: 11px;
+        border-radius: 10px;
+        flex-wrap: wrap;
+      }
+      #series {
+        display: grid;
+        gap: 12px;
+      }
+      #series article {
+        display: grid;
+        grid-template-columns: 116px repeat(3, minmax(0, 1fr));
+        padding: 12px;
+        gap: 12px;
+        align-items: center;
+        background: white;
+        border-radius: 14px;
+        border: 1px solid #dae1dd;
+      }
+      #series article > div {
+        padding-left: 6px;
+      }
+      #series small {
+        display: block;
+        margin-top: 5px;
+      }
+      #series button {
+        border: 0;
+        padding: 0 0 4px;
+        overflow: hidden;
+        text-align: left;
+      }
+      #series button b {
+        display: block;
+        padding: 8px 6px 0;
+        font-size: 14px;
+      }
+      #series button small {
+        margin: 3px 6px 0;
+        font-size: 13px;
+        color: inherit;
+      }
+      @media (max-width: 840px) {
+        #series article {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+        }
+        #series article > div {
+          grid-column: 1/-1;
+          display: flex;
+          gap: 8px;
+          align-items: center;
+        }
+      }
+      @media (max-width: 580px) {
+        #series article {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 840px) {
+        main {
+          padding: 16px;
+        }
+        header,
+        nav {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pair {
+          gap: 8px;
+        }
+        figure {
+          padding: 8px;
+        }
+        button,
+        select {
+          font-size: 13px;
+          padding: 6px 9px;
+        }
+        .bar {
+          flex-wrap: wrap;
+        }
+        figcaption {
+          font-size: 13px;
+          gap: 2px;
+          flex-wrap: wrap;
+        }
+        #list {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        h1 {
+          font-size: 22px;
+        }
+      }
+      @media (max-width: 580px) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        .roles {
+          width: 100%;
+          justify-content: space-between;
+        }
+        nav {
+          gap: 6px;
+        }
+        .metrics strong {
+          font-size: 17px;
+        }
+        .roles button {
+          padding: 6px 4px;
+        }
+      }
+      #source-dialog {
+        width: min(560px, 92vw);
+        border: 0;
+        border-radius: 14px;
+        padding: 18px;
+        color: inherit;
+      }
+      #source-dialog::backdrop {
+        background: #12282588;
+      }
+      #source-dialog img {
+        object-fit: contain;
+        max-height: 56vh;
+        margin: 12px auto;
+      }
+      #source-dialog p {
+        font-size: 15px;
+        line-height: 1.65;
+        margin: 12px 0 0;
+      }
+      #source-dialog form {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #selling {
+        background: #fff;
+        border: 1px solid #dddeda;
+        padding: 20px;
+        border-radius: 14px;
+        margin: 16px 0;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      #selling p {
+        margin: 6px 0;
+      }
+      #selling small {
+        display: block;
+        color: #56645f;
+        margin: 6px 0;
+      }
+      #selling a {
+        color: #236954;
+      }
+      #selling .voices {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+        gap: 10px;
+        margin: 14px 0;
+      }
+      #selling article {
+        background: #f7f7f4;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        overflow-wrap: anywhere;
+      }
+      #selling article.chosen {
+        border-color: #36735b;
+        background: #edf7f0;
+      }
+      #selling article strong {
+        display: block;
+        font-size: 18px;
+      }
+      #list.catalog {
+        grid-template-columns: 1fr;
+      }
+      #list.catalog button {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr 2fr 2fr 0.7fr 0.45fr;
+        text-align: left;
+        gap: 9px;
+        line-height: 1.75;
+        padding: 12px;
+        font-size: 14px;
+      }
+      #list.catalog small {
+        display: block;
+        font-size: 13px;
+      }
+      #list.catalog button:hover span {
+        color: inherit;
+      }
+      #filter {
+        margin-top: 12px;
+      }
+      @media (max-width: 700px) {
+        #list.catalog button {
+          grid-template-columns: 1fr 1fr;
+        }
+        #list.catalog b {
+          grid-column: 1/-1;
+        }
+      }
+      #selling .evidence-panel {
+        background: #f2f6f1;
+        border-left: 3px solid #36735b;
+        padding: 12px 16px;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      #selling .evidence-panel p {
+        font-size: 16px;
+        color: #15473a;
+      }
+      #selling .evidence-panel a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #selling .voices:has(article:nth-child(5)) {
+        grid-template-columns: repeat(auto-fit, minmax(min(174px, 100%), 1fr));
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="tag">墨片 AGENT　/　P3 创意评审</div>
+          <h1>同款商品，比较文案与画面</h1>
+        </div>
+        <div class="modes">
+          <button id="source" hidden>核对底图</button>
+          <button id="compare" aria-pressed="true">版本对照</button
+          ><button id="blind" aria-pressed="false">匿名盲选</button>
+        </div>
+      </header>
+      <dialog id="source-dialog" aria-labelledby="source-title">
+        <form method="dialog">
+          <b id="source-title"></b><button>关闭</button>
+        </form>
+        <div id="source-image"></div>
+        <p id="source-text"></p>
+      </dialog>
+      <div id="metrics" class="metrics"></div>
+      <nav id="controls">
+        <div class="bar">
+          <button id="prev" aria-label="上一款">←</button
+          ><select id="product" aria-label="选择商品"></select
+          ><button id="next" aria-label="下一款">→</button>
+        </div>
+        <div class="bar roles" id="roles"></div>
+        <select id="order" aria-label="排序">
+          <option value="id">按样本编号</option>
+          <option value="bad">降分优先</option>
+          <option value="good">升分优先</option>
+        </select>
+      </nav>
+      <div id="series" hidden></div>
+      <section class="pair" aria-live="polite">
+        <figure id="left">
+          <figcaption></figcaption>
+          <a target="_blank" rel="noopener"><img alt="左侧商品图" /></a>
+          <p></p>
+        </figure>
+        <figure id="right">
+          <figcaption></figcaption>
+          <a target="_blank" rel="noopener"><img alt="右侧商品图" /></a>
+          <p></p>
+        </figure>
+      </section>
+      <section id="selling" hidden aria-label="卖点分析与候选稿"></section>
+      <footer id="votes" hidden>
+        <strong>哪张更适合上架？</strong>
+        <div class="bar">
+          <button data-vote="0">选 A</button
+          ><button data-vote="tie">相当</button
+          ><button data-vote="1">选 B</button
+          ><button data-vote="neither">都要改</button>
+        </div>
+        <button id="export">导出本次盲选</button>
+      </footer>
+      <footer>
+        <span id="info"></span><small>点图查看 1600 × 1600 原图</small>
+      </footer>
+      <details id="all">
+        <summary>全部商品 · 按套图均分变化查找</summary>
+        <select id="filter" hidden aria-label="按卖点文案变更筛选">
+          <option value="all">所有卖点图</option>
+          <option value="changed">已改写</option>
+          <option value="kept">沿用原稿</option>
+          <option value="missing">没有叠字</option>
+        </select>
+        <div id="list"></div>
+      </details>
+      <details id="notes">
+        <summary>分图审美分、评测口径与局限</summary>
+        <table id="scores">
+          <thead>
+            <tr>
+              <th>内部审美 / 5</th>
+              <th>P1 / P2</th>
+              <th>P3</th>
+              <th>变化</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="explain"></div>
+      </details>
+      <div class="note" id="help"></div>
+    </main>
+    <script>
+      const data = __DATA__,
+        m = data.summary,
+        $ = (id) => document.getElementById(id);
+      const p7 = data.base === "p6-consumer";
+      const p6 = p7 || data.base === "p5-evidence";
+      const buyerRun = p6 || data.base === "p4-brand";
+      const sellingRun = buyerRun || data.base === "p3-product";
+      const evidenceRun = sellingRun || data.base === "p3-release";
+      const previous = p7
+        ? "P6 商品文案"
+        : p6
+          ? "P5 评价辅助"
+          : buyerRun
+            ? "P4 卖点文案"
+            : sellingRun
+              ? "P3 原稿"
+              : evidenceRun
+                ? "原版文案"
+                : "P1 / P2 原版";
+      const revised = p7
+        ? "P7 事实核验与改写"
+        : p6
+          ? "P6 商品文案"
+          : buyerRun
+            ? "P5 评价辅助"
+            : sellingRun
+              ? "P4 卖点文案"
+              : evidenceRun
+                ? "本品文案"
+                : "P3 新版";
+      if (evidenceRun) {
+        if (sellingRun) {
+          document.title = "墨片 · 卖点文案对照与盲评";
+          document.querySelector(".tag").textContent =
+            "墨片 AGENT　/　P4 卖点评审";
+          document.querySelector("h1").textContent = "从商品特点到购买理由";
+          const b = m.brand;
+          if (buyerRun) {
+            document.title = "墨片 · 商品依据与评价对照";
+            document.querySelector(".tag").textContent =
+              "墨片 AGENT　/　P5 商品事实与消费评价";
+            document.querySelector("h1").textContent =
+              "顾客在意什么，商品能证明什么";
+            const a = m.buyer;
+            if (p6) {
+              document.title = "墨片 · P5 与 P6 同图回归";
+              document.querySelector(".tag").textContent =
+                "墨片 AGENT　/　P6 文案回归";
+              document.querySelector("h1").textContent =
+                "同一件商品，购买理由说清了吗？";
+              if (p7) {
+                document.title = "墨片 · P6 与 P7 同图对照";
+                document.querySelector(".tag").textContent =
+                  "墨片 AGENT　/　P7 文案回归";
+                document.querySelector("h1").textContent =
+                  "从商品事实到选购理由";
+                const link = add("a", $("explain"), "打开独立购买意愿盲测 ↗");
+                link.href = "blind.html";
+              }
+              const f = m.feed;
+              add(
+                "p",
+                $("explain"),
+                "公开资料快照覆盖 " +
+                  f.products +
+                  " 款，含 " +
+                  f.specs +
+                  " 份规格、" +
+                  f.details +
+                  " 份详情标签、" +
+                  f.reviews +
+                  " 条去重评价指纹，" +
+                  f.tagged +
+                  " 条能识别主题。" +
+                  f.auto_hits +
+                  " 款测试商品检索到本次自动采集的评价。" +
+                  f.new_choice +
+                  " 款采用购买理由稿。本次离线回放关闭外部模型，无模拟偏好注入。",
+              );
+            }
+            add(
+              "p",
+              $("explain"),
+              a.hits +
+                " 款检索到评价，共 " +
+                a.reviews +
+                " 次引用，涉及 " +
+                a.unique_reviews +
+                " 条不同的公开评价。" +
+                a.specs +
+                " 款检索到相关同类规格，" +
+                a.details +
+                " 款检索到相关同类详情。均未使用测试商品编号或照片绑定。",
+            );
+            add(
+              "p",
+              $("explain"),
+              a.applied +
+                " 款进入消费动机评审，" +
+                a.adopted +
+                " 款采用消费场景稿。相同样本中命中顾虑关键词的卖点图由 " +
+                a.old +
+                " 款变成 " +
+                a.new +
+                " 款。词表也用于选稿，这项自检不能代替用户偏好实验。",
+            );
+            if (data.rows.length > 1) {
+              const peak = data.rows.reduce((a, b) =>
+                a.delta > b.delta ? a : b,
+              );
+              const rest = data.rows.filter((r) => r !== peak);
+              const average = (key) =>
+                (
+                  rest.reduce((sum, r) => sum + r[key].score, 0) / rest.length
+                ).toFixed(4);
+              const count = (sign) =>
+                data.rows.filter((r) => Math.sign(r.delta) === sign).length;
+              add(
+                "p",
+                $("explain"),
+                "宣传图均分有 " +
+                  count(1) +
+                  " 款上升、" +
+                  count(-1) +
+                  " 款下降、" +
+                  count(0) +
+                  " 款持平。去掉变化值最高的 " +
+                  peak.id +
+                  " 后，余下 " +
+                  rest.length +
+                  " 款的均分为 " +
+                  average("old") +
+                  " → " +
+                  average("new") +
+                  "。",
+              );
+              const copies = new Map();
+              for (const r of data.rows) {
+                const copy = r.new.frames.feature.text;
+                if (!copy?.headline) continue;
+                const key = JSON.stringify([copy.headline, copy.subtitle]);
+                if (!copies.has(key)) copies.set(key, []);
+                copies.get(key).push(r.id);
+              }
+              for (const ids of copies.values()) {
+                if (ids.length > 1)
+                  add(
+                    "p",
+                    $("explain"),
+                    ids.join("、") + " 的卖点图使用了相同的主标题和副标题。",
+                  );
+              }
+            }
+          }
+          $("all").querySelector("summary").textContent =
+            "全部商品 · 对照卖点文案和套图均分变化";
+          $("list").className = "catalog";
+          $("filter").hidden = false;
+          $("filter").onchange = sort;
+          add(
+            "p",
+            $("explain"),
+            "其中 " +
+              b.trials +
+              " 款试排了第二稿，有 " +
+              b.switched +
+              " 款改用备选。试排只比较通过事实核验、分差不超过 2 分的候选。",
+          );
+          add(
+            "p",
+            $("explain"),
+            b.runs +
+              " 款执行卖点工具，" +
+              b.hits +
+              " 款命中同类写法，共参考 " +
+              b.unique_cases +
+              " 条不同案例。选用产品说明 " +
+              (b.choices.产品说明 || 0) +
+              " 款、日常对话 " +
+              (b.choices.日常对话 || 0) +
+              " 款、设计叙事 " +
+              (b.choices.设计叙事 || 0) +
+              " 款，沿用原稿 " +
+              (b.choices.原稿 || 0) +
+              " 款。购买动机为策划假设，文案规则分和画面审美分均不能代表实际转化。",
+          );
+        }
+        const heads = $("scores").querySelectorAll("thead th");
+        heads[1].textContent = previous;
+        heads[2].textContent = revised;
+        add(
+          "p",
+          $("explain"),
+          "卖点图改写 " +
+            m.revised_features +
+            " 款，记录了选稿依据的有 " +
+            m.feature_evidence +
+            " 款。依据由程序提取，仍需核对原图。未叠加卖点文案的样本共 " +
+            m.omitted_features.length +
+            " 款 " +
+            m.omitted_features.join("、") +
+            "。",
+        );
+      }
+      const roles = {
+        scene: "场景海报",
+        feature: "卖点展示",
+        detail: "细节特写",
+        white: "白底主图",
+      };
+      let rows = data.rows.slice(),
+        current =
+          (p7 && rows.find((r) => r.new.selling?.choice === "定向改写")) ||
+          (p6 &&
+            rows.find(
+              (r) => r.category === "唇妆" && r.new.frames.feature.text,
+            )) ||
+          rows.find((x) => x.category === "手机壳") ||
+          rows[0],
+        role = "feature",
+        hide = false;
+      const key = () => current.id + "/" + role,
+        votes = {},
+        flips = {};
+      function add(tag, parent, text, cls) {
+        const el = document.createElement(tag);
+        if (text != null) el.textContent = text;
+        if (cls) el.className = cls;
+        parent.appendChild(el);
+        return el;
+      }
+      function metric(name, a, b) {
+        let el = add("div", $("metrics"));
+        add("small", el, name);
+        let value = add("strong", el, a);
+        if (b != null) {
+          add("i", value, "　→　");
+          value.append(b);
+        }
+      }
+      metric("同图离线复测", m.size + " 款 · " + m.size * 4 + " 张");
+      metric("宣传图审美均分 / 5", m.old.ad.toFixed(3), m.new.ad.toFixed(3));
+      metric("实物来源通过", m.old.passed + " 张", m.new.passed + " 张");
+      if (buyerRun) {
+        metric(
+          "检索到评价 · 参与选稿",
+          m.buyer.hits + " 款 · " + m.buyer.applied + " 款",
+        );
+      } else if (sellingRun) {
+        metric(
+          "三种语气 · 改写卖点",
+          m.brand.three + " 款 · " + m.revised_features + " 款",
+        );
+      } else if (evidenceRun) {
+        metric(
+          "卖点有依据 · 未叠字",
+          m.feature_evidence + " 款 · " + m.omitted_features.length + " 款",
+        );
+      } else {
+        metric(
+          "更新文案 · 待核对",
+          m.changed + " 张 · " + m.pending.length + " 款",
+        );
+      }
+      function sort() {
+        const order = $("order").value;
+        rows.sort((a, b) =>
+          order === "id"
+            ? a.id.localeCompare(b.id)
+            : order === "bad"
+              ? a.delta - b.delta
+              : b.delta - a.delta,
+        );
+        $("product").replaceChildren();
+        $("list").replaceChildren();
+        for (const r of rows) {
+          const label = r.id + " · " + r.category;
+          add("option", $("product"), label).value = r.id;
+          const original = r.old.frames.feature.text,
+            updated = r.new.frames.feature.text;
+          const filter = $("filter").value;
+          const status = !updated
+            ? "missing"
+            : updated.headline === original?.headline &&
+                updated.subtitle === original?.subtitle
+              ? "kept"
+              : "changed";
+          if (sellingRun && filter !== "all" && filter !== status) continue;
+          const btn = add("button", $("list"), sellingRun ? null : label);
+          if (sellingRun) {
+            add("b", btn, label);
+            for (const [name, copy] of [
+              ["原", original],
+              ["新", updated],
+            ]) {
+              const line = add(
+                "div",
+                btn,
+                name + " · " + (copy?.headline || "未叠加"),
+              );
+              add("small", line, copy?.subtitle);
+            }
+            add("div", btn, r.new.selling.choice || "未选稿");
+          }
+          add(
+            "span",
+            btn,
+            (r.delta >= 0 ? "+" : "") + r.delta.toFixed(3),
+            r.delta >= 0 ? "high" : "low",
+          );
+          btn.onclick = () => {
+            if (sellingRun) role = "feature";
+            current = r;
+            show();
+            $("controls").scrollIntoView();
+          };
+        }
+        show();
+      }
+      function display(side, ver, letter) {
+        const el = $(side),
+          f = current[ver].frames[role],
+          cap = el.querySelector("figcaption"),
+          p = el.querySelector("p");
+        cap.replaceChildren();
+        p.replaceChildren();
+        const tag = add("div", cap);
+        add("span", tag, letter);
+        tag.append(
+          hide ? "方案 " + letter : ver === "old" ? previous : revised,
+        );
+        if (!hide && f.ad !== null)
+          add("small", cap, "内部审美 " + f.ad.toFixed(2) + " / 5");
+        const url =
+          (ver === "old" ? "../" + data.base + "/" : "./") +
+          current.id +
+          "/" +
+          role +
+          ".jpg";
+        el.querySelector("img").src = url;
+        el.querySelector("a").href = url;
+        if (f.text) {
+          add("b", p, f.text.headline);
+          p.append(f.text.subtitle);
+          const fact = current[ver].editorial?.anchors?.[role];
+          if (!hide && fact)
+            add("small", p, "依据 · " + fact).style.display = "block";
+        } else {
+          add("small", p, role === "white" ? "白底仅展示实物" : "未叠加文案");
+        }
+      }
+      function overview() {
+        const board = $("series");
+        board.replaceChildren();
+        for (const ver of ["old", "new"]) {
+          const row = add("article", board),
+            tag = add("div", row);
+          add("strong", tag, ver === "old" ? previous : revised);
+          add("small", tag, "均分 " + current[ver].score.toFixed(2));
+          for (const k of ["scene", "feature", "detail"]) {
+            const f = current[ver].frames[k],
+              card = add("button", row),
+              img = add("img", card);
+            img.alt = current.category + " · " + roles[k];
+            img.src =
+              (ver === "old" ? "../" + data.base + "/" : "./") +
+              current.id +
+              "/" +
+              k +
+              ".jpg";
+            add("b", card, f.text?.headline || "未叠加文案");
+            add("small", card, f.text?.subtitle || "　");
+            card.onclick = () => {
+              role = k;
+              show();
+            };
+          }
+        }
+      }
+      $("source").onclick = () => {
+        if (hide || !current.source_available) return;
+        const label = current.id + " · " + current.category;
+        const img = new Image();
+        img.alt = label + " 底图";
+        img.src = "../p21-gallery/queries/" + current.id;
+        img.onerror = () => {
+          img.alt = "本地底图未找到，请核对图库目录";
+        };
+        $("source-title").textContent = img.alt;
+        $("source-image").replaceChildren(img);
+        const fact = current.new.editorial?.anchors?.feature;
+        const copy = current.new.frames.feature.text;
+        $("source-text").textContent = copy
+          ? "卖点图用语　" +
+            copy.headline +
+            "　" +
+            copy.subtitle +
+            (fact ? "　｜　依据　" + fact : "")
+          : "未提取到可靠的卖点，本图保留实物。";
+        $("source-dialog").showModal();
+      };
+      $("source-dialog").onclose = () => $("source-image").replaceChildren();
+      function showSelling() {
+        const el = $("selling"),
+          s = current.new.selling;
+        el.replaceChildren();
+        el.hidden = !sellingRun || hide || role !== "feature" || !s;
+        if (el.hidden) return;
+        add("b", el, s.primary ? "主卖点 · " + s.primary : "卖点分析");
+        if (s.primary && s.compared)
+          add(
+            "small",
+            el,
+            "参考标题中有 " +
+              s.shared +
+              " / " +
+              s.compared +
+              " 条提及这项特点，未提及不代表其他商品不具备。",
+          );
+        if (s.primary && s.motive && !(buyerRun && current.new.research?.angle))
+          add(
+            "p",
+            el,
+            "购买动机推测　" +
+              [s.audience, s.concern, s.motive].filter(Boolean).join("　/　"),
+          );
+        if (buyerRun) {
+          const r = current.new.research;
+          const applied = s.voices.some((v) => "回应顾虑" in v.scores);
+          const panel = add("div", el, null, "evidence-panel");
+          if (r) {
+            add(
+              "b",
+              panel,
+              applied
+                ? "消费关注点　/　" + r.angle + "　·　本品依据　/　" + r.basis
+                : "评价仅供核对",
+            );
+            if (applied) add("p", panel, r.concern + "　→　" + r.motive);
+            if (r.note) add("p", panel, r.note);
+            for (const h of r.sources) {
+              const row = add("small", panel);
+              const label =
+                h.scope + h.kind + (h.automatic ? " · 自动采集" : "");
+              if (h.page.startsWith("https://")) {
+                const a = add("a", row, label + " ↗");
+                a.href = h.page;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.dataset.source = h.kind;
+              } else row.append(label);
+              row.append(
+                "　" +
+                  (h.kind === "评价"
+                    ? {
+                        positive: "正向",
+                        negative: "负向",
+                        neutral: "中性",
+                        mixed: "褒贬并见",
+                      }[h.sentiment] +
+                      " · " +
+                      h.concern
+                    : h.terms.join("、")),
+              );
+            }
+            add(
+              "small",
+              panel,
+              "按公开单条评价归纳，点击链接核对原商品页。其他商品的反馈和参数不能证明本品功效。",
+            );
+          } else add("small", panel, "商品用途待核对，未使用消费评价。");
+        }
+        add("small", el, s.note);
+        if (s.voices.length) {
+          const grid = add("div", el, null, "voices");
+          for (const v of s.voices) {
+            const picked = v.voice === s.choice;
+            const card = add("article", grid, null, picked ? "chosen" : "");
+            add(
+              "small",
+              card,
+              (picked ? "已选 · " : "") +
+                v.voice +
+                "　" +
+                Object.values(v.scores).reduce((n, x) => n + x, 0) +
+                " 分",
+            );
+            add("strong", card, v.text.headline);
+            add("p", card, v.text.subtitle);
+            const details = add("details", card);
+            add("summary", details, "查看规则评分");
+            add(
+              "small",
+              details,
+              Object.entries(v.scores)
+                .map(([k, x]) => k + " " + x)
+                .join(" · "),
+            );
+          }
+        }
+        if (s.references.length) add("b", el, "同类广告写法参考");
+        for (const r of s.references) {
+          const p = add("small", el);
+          if (r.page.startsWith("https://")) {
+            const a = add("a", p, r.brand);
+            a.href = r.page;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          } else p.append(r.brand);
+          p.append("　" + r.move);
+        }
+      }
+      function show() {
+        showSelling();
+        $("source").hidden = hide || !current.source_available;
+        $("product").value = current.id;
+        for (const b of $("roles").children)
+          b.setAttribute("aria-pressed", String(b.dataset.role === role));
+        if (flips[key()] === undefined) flips[key()] = Math.random() < 0.5;
+        const full = role === "set";
+        $("series").hidden = !full;
+        document.querySelector(".pair").hidden = full;
+        if (full) {
+          overview();
+          $("info").textContent =
+            "依次为场景、卖点和细节图，点击任一画面进入配对比较。";
+          $("help").textContent =
+            "各款选用相同底图，三张宣传图等权计分。白底图可单独查看。";
+          return;
+        }
+        const reversed = hide && flips[key()];
+        display("left", reversed ? "new" : "old", "A");
+        display("right", reversed ? "old" : "new", "B");
+        for (const b of document.querySelectorAll("[data-vote]"))
+          b.classList.toggle("selected", votes[key()]?.side === b.dataset.vote);
+        $("info").textContent = hide
+          ? "已记录 " + Object.keys(votes).length + " 对 · 导出前请勿关闭页面"
+          : m.pending.includes(current.id)
+            ? "商品用途待复核，本次保留实物图"
+            : role === "feature" && m.omitted_features.includes(current.id)
+              ? "缺少具体卖点，当前卖点图仅保留实物"
+              : "三张宣传图均分变化　" +
+                (current.delta >= 0 ? "+" : "") +
+                current.delta.toFixed(3) +
+                "　·　" +
+                (current.new.frames[role].title || roles[role]);
+        $("help").textContent = hide
+          ? "每对图片独立打乱左右顺序，评分只留在本页，导出 JSON 后可复核。"
+          : "同一批商品与底库，未调用付费模型。内部模型分数不能代表消费者偏好或转化率。";
+      }
+      function mode(blind) {
+        hide = blind;
+        $("set").hidden = hide;
+        if (hide && role === "set") role = "feature";
+        document.body.classList.toggle("blind", hide);
+        for (const id of ["metrics", "order", "all", "notes"])
+          $(id).hidden = blind;
+        $("votes").hidden = !blind;
+        $("blind").setAttribute("aria-pressed", String(blind));
+        $("compare").setAttribute("aria-pressed", String(!blind));
+        if (blind) {
+          $("order").value = "id";
+          sort();
+        } else show();
+      }
+      if (p7) $("blind").textContent = "独立购买意愿盲测 ↗";
+      $("blind").onclick = () =>
+        p7 ? window.open("blind.html", "_blank", "noopener") : mode(true);
+      $("compare").onclick = () => mode(false);
+      $("product").onchange = (e) => {
+        current = rows.find((r) => r.id === e.target.value);
+        show();
+      };
+      function move(dir) {
+        current =
+          rows[(rows.indexOf(current) + dir + rows.length) % rows.length];
+        show();
+      }
+      $("next").onclick = () => move(1);
+      $("prev").onclick = () => move(-1);
+      $("order").onchange = sort;
+      for (const [k, title] of Object.entries(roles)) {
+        let b = add("button", $("roles"), title);
+        b.dataset.role = k;
+        b.onclick = () => {
+          role = k;
+          show();
+        };
+      }
+      const group = add("button", $("roles"), "整套");
+      group.id = "set";
+      group.dataset.role = "set";
+      group.onclick = () => {
+        role = "set";
+        show();
+      };
+      for (const b of document.querySelectorAll("[data-vote]"))
+        b.onclick = () => {
+          const side = b.dataset.vote;
+          const choice = ["tie", "neither"].includes(side)
+            ? side
+            : (side === "0") === flips[key()]
+              ? "new"
+              : "old";
+          votes[key()] = {
+            id: current.id,
+            role,
+            side,
+            choice,
+            swapped: flips[key()],
+            before: current.old.frames[role].hash,
+            after: current.new.frames[role].hash,
+          };
+          show();
+        };
+      $("export").onclick = () => {
+        const u = URL.createObjectURL(
+          new Blob(
+            [
+              JSON.stringify(
+                { base: data.base, run: data.run, votes: Object.values(votes) },
+                null,
+                2,
+              ),
+            ],
+            { type: "application/json" },
+          ),
+        );
+        const a = document.createElement("a");
+        a.href = u;
+        a.download = "mopian-p3-votes.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 2000);
+      };
+      for (const k of ["scene", "feature", "detail"]) {
+        const tr = add("tr", $("scores").tBodies[0]);
+        add("th", tr, roles[k]).scope = "row";
+        for (const ver of ["old", "new"])
+          add("td", tr, m[ver].roles[k].toFixed(3));
+        const delta = m.new.roles[k] - m.old.roles[k];
+        add(
+          "td",
+          tr,
+          (delta > 0 ? "+" : "") + delta.toFixed(3),
+          delta > 0 ? "high" : "low",
+        );
+      }
+      for (const text of [
+        "输入为同批 " +
+          m.size +
+          " 款、21 个品类，固定需求为「" +
+          data.prompt +
+          "」。这批样本已用于调优。盲选仅隐藏版本，未收集人工结论。",
+        "三张宣传图等权计算。逐款均分上升 " +
+          m.improved +
+          " 款，下降 " +
+          m.declined +
+          " 款。白底图 " +
+          m.white_equal +
+          " 款文件一致。颜色与构图变化也会影响内部评分。",
+        "宣传图与底图的平均 CLIP 余弦相似度从 " +
+          m.old.identity +
+          " 变为 " +
+          m.new.identity +
+          "。实物来源检查独立验证主体与取景素材，无法判断所有商品标签是否准确。",
+        "套内三对边缘分布相似度从 " +
+          m.old.similarity +
+          " 变为 " +
+          m.new.similarity +
+          "。数值较低说明结构差异较大，不能单独用来判定图片优劣。",
+        "改写数只统计有新文案的宣传图，不含撤字。需要复核用途的样本有 " +
+          m.pending.join("、") +
+          "。",
+      ])
+        add("p", $("explain"), text);
+      const [itemId, shot] = location.hash.slice(1).split("/");
+      current = rows.find((x) => x.id === itemId) || current;
+      if (itemId === "set" || shot === "set") role = "set";
+      else if (Object.hasOwn(roles, shot)) role = shot;
+      sort();
+    </script>
+  </body>
+</html>

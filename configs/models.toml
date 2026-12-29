@@ -1,0 +1,27 @@
+# 密钥从服务端环境读取。未设置对应环境变量时，该模型不会出现在菜单中。
+# name 和 id 对用户可见，对话模型的 endpoint 应为完整的 Chat Completions 地址。
+[[models]]
+id = "deepseek"
+name = "DeepSeek Flash"
+endpoint = "https://api.deepseek.com/chat/completions"
+model = "deepseek-flash"
+key_env = "STUDIO_DEEPSEEK_KEY"
+native_tools = true
+thinking = false
+
+[[models]]
+id = "qwen"
+name = "通义千问 Plus"
+endpoint = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+model = "qwen-plus"
+key_env = "STUDIO_QWEN_KEY"
+native_tools = true
+
+# 可选的额外生图模型。默认生图和图像编辑连接仍由 .env 提供。
+# 使用兼容 Images Generations 的完整地址，密钥只填在后端环境中。
+# [[image_models]]
+# id = "studio"
+# name = "影棚生图"
+# endpoint = "https://example.com/v1/images/generations"
+# model = "example-image"
+# key_env = "STUDIO_EXTRA_IMAGE_KEY"

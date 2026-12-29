@@ -1,0 +1,114 @@
+name: mopian
+x-code: &code
+  image: ${COMPOSE_PROJECT_NAME:-mopian}-studio:local
+  pull_policy: never
+  init: true
+x-local: &local
+  STUDIO_AUTO_CLEAN: "0"
+  STUDIO_DISCOVERY: ""
+  STUDIO_SHOPPING: "0"
+  STUDIO_PRODUCT_SYNC: "0"
+  STUDIO_MYSQL_INGEST: "0"
+  STUDIO_AGENT_DECISIONS: "0"
+  STUDIO_TRACE_EXPORT: "off"
+  MOPIAN_MODELS: ${MOPIAN_MODELS:-auto}
+
+services:
+  keys:
+    <<: *code
+    build: .
+    network_mode: none
+    volumes:
+      - credentials:/bootstrap-keys
+    command:
+      - python
+      - -c
+      - |
+        import pathlib, secrets, os
+        for key in ("root", "catalog"):
+            path = pathlib.Path("/bootstrap-keys") / key
+            if not path.exists():
+                tmp = path.with_suffix(".tmp")
+                tmp.write_text(secrets.token_hex(32))
+                tmp.chmod(0o444)
+                os.replace(tmp, path)
+            if len(path.read_text()) != 64:
+                raise SystemExit("Invalid credentials volume")
+
+  mysql:
+    image: mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+    depends_on:
+      keys: {condition: service_completed_successfully}
+    networks: [catalog]
+    environment:
+      MYSQL_DATABASE: mopian_catalog
+      MYSQL_USER: mopian
+      MYSQL_PASSWORD_FILE: /bootstrap-keys/catalog
+      MYSQL_ROOT_PASSWORD_FILE: /bootstrap-keys/root
+    volumes:
+      - credentials:/bootstrap-keys:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 4s
+      timeout: 4s
+      retries: 40
+      start_period: 15s
+
+  redis:
+    image: redis:7.2-bookworm@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    networks: [queue]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+
+  bootstrap:
+    <<: *code
+    command: ["python", "-m", "scripts.bootstrap_demo"]
+    depends_on:
+      mysql: {condition: service_healthy}
+    networks: [default, catalog]
+    environment:
+      <<: *local
+      MOPIAN_MYSQL_HOST: mysql
+      MOPIAN_PASSWORD_FILE: /bootstrap-keys/catalog
+      MOPIAN_OFFLINE: ${MOPIAN_OFFLINE:-0}
+    volumes:
+      - credentials:/bootstrap-keys:ro
+      - workspace:/opt/mopian/runtime
+
+  studio:
+    <<: *code
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    ports: ["127.0.0.1:${MOPIAN_PORT:-18126}:8126"]
+    networks: [default, queue]
+    volumes: [workspace:/opt/mopian/runtime]
+    environment:
+      <<: *local
+      STUDIO_QUEUE_BACKEND: redis
+      STUDIO_REDIS_URL: redis://redis:6379/0
+      STUDIO_QUEUE_WORKERS: ${MOPIAN_WORKERS:-2}
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python", "-m", "scripts.smoke_demo", "--health"]
+      interval: 10s
+      timeout: 8s
+      start_period: 90s
+      retries: 20
+
+networks:
+  catalog:
+    internal: true
+  queue:
+    internal: true
+volumes:
+  credentials:
+  mysql-data:
+  redis-data:
+  workspace:

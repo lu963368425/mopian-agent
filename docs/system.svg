@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="686" viewBox="0 0 1180 686" role="img" aria-labelledby="title desc" lang="zh">
+  <title id="title">墨片 Agent 单机部署与商品图生成链路</title>
+  <desc id="desc">FastAPI 先写任务账本再发布任务 ID 到 Redis Streams。独立 Worker 领取租约，在子进程中运行检索、设计和质检工具。先提交作品与对话，再确认消息。租约失效后核验断点和外部调用回执。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#506987" d="M0 0 L7 3.5 L0 7Z"/></marker>
+    <style>
+      text{font:16px "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#425870}
+      .head{font-size:21px;font-weight:650;fill:#152e49}
+      .step{font-size:14px;font-weight:650;letter-spacing:1.2px;fill:#176659}
+      .card{fill:white;stroke:#cbd9e5;stroke-width:1.4}
+      .link{fill:none;stroke:#506987;stroke-width:2;marker-end:url(#arrow)}
+      .light{fill:#d4e2ef}
+    </style>
+  </defs>
+  <rect width="1180" height="686" rx="20" fill="#f3f7fa"/>
+  <text x="32" y="38" class="step">01　请求与异步调度</text>
+  <text x="1148" y="38" text-anchor="end">默认单机部署　·　可独立运行</text>
+  <g transform="translate(32 58)">
+    <rect class="card" width="224" height="107" rx="12"/>
+    <text x="18" y="33" class="head">React 对话页</text>
+    <text x="18" y="63">上传底图与需求</text><text x="18" y="87">SSE 进度 · 作品下载</text>
+    <path class="link" d="M224 53H274"/>
+    <rect x="280" class="card" width="235" height="107" rx="12"/>
+    <text x="298" y="33" class="head">FastAPI</text>
+    <text x="298" y="63">校验输入与模型路由</text><text x="298" y="87">事务写入会话与任务</text>
+    <path class="link" d="M515 53H565"/>
+    <rect x="571" class="card" width="235" height="107" rx="12"/>
+    <text x="589" y="33" class="head">Redis Streams</text>
+    <text x="589" y="63">消息只传任务 ID</text><text x="589" y="87">消费组 · AOF 持久化</text>
+    <path class="link" d="M806 53H856"/>
+    <rect x="862" y="0" width="254" height="107" rx="12" fill="#e1f3ec" stroke="#87bfb1"/>
+    <text x="880" y="33" class="head">Worker × N</text>
+    <text x="880" y="63">领取租约 · 心跳续期</text><text x="880" y="87">每次尝试启动独立子进程</text>
+    <path class="link" d="M989 107V159"/>
+  </g>
+  <text class="step" x="32" y="200">02　每轮执行</text>
+  <rect x="32" y="222" width="1116" height="70" rx="12" fill="#18344f"/>
+  <text x="53" y="265" style="font-weight:650;font-size:21px;fill:white">主 Agent　/　Harness</text>
+  <text x="1128" y="264" class="light" text-anchor="end">AgentScope 工具注册　·　设计偏好　·　提示词版本　·　调用预算　·　检查点</text>
+  <path class="link" d="M190 292V320"/>
+  <g transform="translate(32 325)">
+    <rect class="card" width="325" height="121" rx="12"/>
+    <text x="19" y="35" class="head">商品理解与双库检索</text>
+    <text x="19" y="67">分割 · 包装 OCR · 多路向量</text>
+    <text x="19" y="94">主体与设计分开排序 · 加权 RRF</text>
+    <path class="link" d="M325 60H388"/>
+    <rect x="394" class="card" width="325" height="121" rx="12"/>
+    <text x="413" y="35" class="head">设计策划与实物合成</text>
+    <text x="413" y="67">分析参考图 · 设计 RAG · 文案</text>
+    <text x="413" y="94">分镜、空景、实物叠加与排版</text>
+    <path class="link" d="M719 60H785"/>
+    <rect x="791" class="card" width="325" height="121" rx="12"/>
+    <text x="810" y="35" class="head">质检与发布</text>
+    <text x="810" y="67">来源检查 · 审美评估 · 有限返工</text>
+    <text x="810" y="94">提交作品和对话后确认消息</text>
+  </g>
+  <text x="32" y="482" class="step">03　存储与追踪</text>
+  <text x="1148" y="482" text-anchor="end">租约过期时核验断点，外部调用结果不明时停止自动重试</text>
+  <rect x="32" y="504" width="1116" height="105" rx="12" fill="#e5edf6"/>
+  <path stroke="#bccddd" d="M398 523V589M773 523V589"/>
+  <text x="53" y="539" class="head">任务与作品</text>
+  <text x="53" y="575">SQLite 账本、断点与本地作品文件</text>
+  <text x="422" y="539" class="head">商品与知识</text>
+  <text x="422" y="575">本地索引 · 设计知识库 · 可选 MySQL</text>
+  <text x="796" y="539" class="head">执行观测</text>
+  <text x="796" y="575">OpenTelemetry · 可选 Langfuse</text>
+  <text x="32" y="654">集群模式共享 Redis 和独立 MySQL 任务库，节点仍需同步模型、素材、配置与检索索引。此次压测采用单机模式。</text>
+</svg>

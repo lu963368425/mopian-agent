@@ -1,0 +1,607 @@
+{
+  "version": 1,
+  "seed": "mopian/commerce-100/v1/",
+  "prompt": "请参考本地双库，帮我制作一套商品展示图。",
+  "cases": [
+    {
+      "id": "P001",
+      "key": "jd:100169809927",
+      "category": "背包",
+      "sha256": "71eede53cdac066e044fe39512e21e9b653150194c12031e7b7e1531c5390caa"
+    },
+    {
+      "id": "P002",
+      "key": "brand:8027511161021",
+      "category": "背包",
+      "sha256": "cca9671708b0cd0b85727fba2d68331bfdf67f2974dd8f3a71dc0ec58fbd91eb"
+    },
+    {
+      "id": "P003",
+      "key": "jd:100322123910",
+      "category": "背包",
+      "sha256": "ecba853f5f6151fd52c9f0e3dfd9b8f6316fe79c99fcf9073663fc8920404391"
+    },
+    {
+      "id": "P004",
+      "key": "jd:10209452024090",
+      "category": "背包",
+      "sha256": "9f67a47be614a33027c8e6ea9935ed42b1fd33d9b9255664077b21fd4d30f20c"
+    },
+    {
+      "id": "P005",
+      "key": "jd:3216664",
+      "category": "背包",
+      "sha256": "45a4066bfcd00fc7e48c6f5f232c2be88337ecd93a89b0c46d99e204643f3194"
+    },
+    {
+      "id": "P006",
+      "key": "jd:10038067335698",
+      "category": "充电器",
+      "sha256": "0be5f5f419dba5adbaede6b31c65e74deb31933723970e902b83672e0147f0ae"
+    },
+    {
+      "id": "P007",
+      "key": "brand:7078599196811",
+      "category": "充电器",
+      "sha256": "62c1f973b0d8d3358f87d4d1f050cb0789c02212fe67fe97671c9fc5a2502aee"
+    },
+    {
+      "id": "P008",
+      "key": "jd:10153262026209",
+      "category": "充电器",
+      "sha256": "f3fb6d485d5d80973b1fc1eed10d46a9e8322a06da7e5941d09debd8171704c9"
+    },
+    {
+      "id": "P009",
+      "key": "jd:10066209033934",
+      "category": "充电器",
+      "sha256": "cad24f90892d515c493d108baeafbabe0f79da99fe3b498625bc6c53405b1b18"
+    },
+    {
+      "id": "P010",
+      "key": "jd:100029350299",
+      "category": "充电器",
+      "sha256": "1623e39f219d38d3a405684e56a62d7b0ae3bbd2d8107b41838424351fd283a8"
+    },
+    {
+      "id": "P011",
+      "key": "jd:100306893812",
+      "category": "香水",
+      "sha256": "677920fdb66281ed33f356773f5ee33071d95d923be572fc617b1920a861ebe3"
+    },
+    {
+      "id": "P012",
+      "key": "jd:10121974152859",
+      "category": "香水",
+      "sha256": "36cfec44f7a57cefe54f5c1623a8a6089e3d909c3943c38cea1ac27d557fbac7"
+    },
+    {
+      "id": "P013",
+      "key": "jd:100090170411",
+      "category": "香水",
+      "sha256": "df4d5b6bed38a882530fc9e65d0bf86c45745bbc252364ee10080e3370505920"
+    },
+    {
+      "id": "P014",
+      "key": "amazon:B09X5BQ969",
+      "category": "香水",
+      "sha256": "5064bd33d5a3ac0576f8d1904789eee112b59f8f732a0e00b0746ee2b62fdef9"
+    },
+    {
+      "id": "P015",
+      "key": "jd:100076387117",
+      "category": "香水",
+      "sha256": "7ca5e161638f8c4119e763a58cebc73f8af32d05b63243a521c45cfa334a827f"
+    },
+    {
+      "id": "P016",
+      "key": "pdd:E9b2pThlqatGNlERwfDBBM-s1hez5goj6A_JQHk87Mveo",
+      "category": "小零食",
+      "sha256": "e4875a13f4f0d38bed0d72f98313e903e3a2ccd71c16c7e7626fd01b957b7cbb"
+    },
+    {
+      "id": "P017",
+      "key": "pdd:E9P2cUWGGuZGNlERwfDBBh17wXSRsXwFIA_JQ1a3qEPON",
+      "category": "小零食",
+      "sha256": "65cf3ab47ddebf8a9dc43b4c6b72cfddc1a2fe5e7a184408816063c851205515"
+    },
+    {
+      "id": "P018",
+      "key": "pdd:E972jme-lblGNlERwfDBC3cyKQIAJdhHIQ_JO8U5CaX3",
+      "category": "小零食",
+      "sha256": "fe27a502370fe1a9970935802b9da81d3729fbcadf5b6c3c4ee1bb91e08072d5"
+    },
+    {
+      "id": "P019",
+      "key": "pdd:E9j2c0bFJbdGNlERwfDBBLPL_6Ve0oxM1A_JQqbvcbjiB",
+      "category": "小零食",
+      "sha256": "d74e3fe456d0895be96818afe5d4236b6a7ce9d6613b10437341db309ea9770c"
+    },
+    {
+      "id": "P020",
+      "key": "pdd:E9_2BgwMjj1GNlERwfDBBK4sQWp4WbpHHg_JdPyfsgWU",
+      "category": "小零食",
+      "sha256": "111414b54a57b8dca7b3f03e26d7b18423c2b6af587e40b0fdadb344ca04e019"
+    },
+    {
+      "id": "P021",
+      "key": "jd:355457",
+      "category": "手表",
+      "sha256": "a2a20ecce9ca2b35f67470850c5a94882d5998ce0b0d2c5a024d53a5b24883c6"
+    },
+    {
+      "id": "P022",
+      "key": "brand:10239467749719",
+      "category": "手表",
+      "sha256": "dc5f5a4de4168ed004000831edd10cbf58281b72e2af88d79d090389d04d1a26"
+    },
+    {
+      "id": "P023",
+      "key": "jd:100075432057",
+      "category": "手表",
+      "sha256": "415e1a4059238d3ba2919cfd9453c6192468770b2734e33d79d5e02261b90285"
+    },
+    {
+      "id": "P024",
+      "key": "jd:10166549362522",
+      "category": "手表",
+      "sha256": "39c499c35e049d5840cf1cf10630005c794da56b16f6542e25d5d150c8645cf7"
+    },
+    {
+      "id": "P025",
+      "key": "brand:10239465619799",
+      "category": "手表",
+      "sha256": "9540cea5bd79906981bf3b2eab632a4e2bfdd88b11309d62adcef08446688ddc"
+    },
+    {
+      "id": "P026",
+      "key": "jd:10178242758920",
+      "category": "入耳式耳机",
+      "sha256": "99c3f4cce39153fa5f074238d2b147d39e2fe28b77271d090c987b011f6f8f52"
+    },
+    {
+      "id": "P027",
+      "key": "jd:10182742810602",
+      "category": "入耳式耳机",
+      "sha256": "b392c63e726cd92d26a46b623c3011ab5de193bf333e80c8a5e9bd719196275c"
+    },
+    {
+      "id": "P028",
+      "key": "jd:10119987440712",
+      "category": "入耳式耳机",
+      "sha256": "f72fea3271c7eec7a779de090775755d488930a7ce3c954751d8b8c12833cc4f"
+    },
+    {
+      "id": "P029",
+      "key": "brand:7248635592761",
+      "category": "入耳式耳机",
+      "sha256": "896b489c76eadc02ec25dc8bfe72935bdbe78f36f1261c6fdeb24369e0a29105"
+    },
+    {
+      "id": "P030",
+      "key": "brand:6960393355336",
+      "category": "入耳式耳机",
+      "sha256": "c51d2612d94186e25159ed99b762a1e882a8900539dc057a8c0188be53a2c65b"
+    },
+    {
+      "id": "P031",
+      "key": "brand:9825668137049",
+      "category": "键盘",
+      "sha256": "8ea6e092b3d29923ee46a776d1b0bd3f40671d6c890be2ed175ca4a17fcb5a85"
+    },
+    {
+      "id": "P032",
+      "key": "jd:100289050270",
+      "category": "键盘",
+      "sha256": "ec5eab9f8770407c0ba162c92c8e13f4c8005f26a4e9c13b04600cc1c0cb96a7"
+    },
+    {
+      "id": "P033",
+      "key": "jd:10182043167131",
+      "category": "键盘",
+      "sha256": "88ab60b8ea1f55a1d2680807f778c251c59d88b1fb887f4ce2880fd3e816aba5"
+    },
+    {
+      "id": "P034",
+      "key": "brand:9686641770585",
+      "category": "键盘",
+      "sha256": "bb0edc1a961ed6cd2eef5fc0a7816f0bffcbcd22adbc116600eb240b0e5cc58e"
+    },
+    {
+      "id": "P035",
+      "key": "jd:10143073471105",
+      "category": "键盘",
+      "sha256": "006b8c46c2aa1605b3b199424fa7c73a4974ab9ecdee05cf9bc53885c01ebfa9"
+    },
+    {
+      "id": "P036",
+      "key": "jd:100197277665",
+      "category": "彩妆",
+      "sha256": "64555b820ce12857068ddc9b93332686e999ab1dc4273ade390e0d4bc135e88f"
+    },
+    {
+      "id": "P037",
+      "key": "brand:8035305554165",
+      "category": "彩妆",
+      "sha256": "fe9cf2f432a9a09e07cb1bff670794888ec6f406a88aff51e7370bccc1dc14e1"
+    },
+    {
+      "id": "P038",
+      "key": "brand:8955892400373",
+      "category": "彩妆",
+      "sha256": "338cd6b1a7049abd4302807452c32fd57271340e62a66c4871caa3df40468366"
+    },
+    {
+      "id": "P039",
+      "key": "jd:10131158020277",
+      "category": "彩妆",
+      "sha256": "f4ff3b2dfad8755f0b450e8f47c47958fc683e6e6382bf30ff0ace1e19f40f90"
+    },
+    {
+      "id": "P040",
+      "key": "brand:8087462052085",
+      "category": "彩妆",
+      "sha256": "e754039c1cc3020bc4e143a3d106996613b034b2efda22978315db20c4e3e70f"
+    },
+    {
+      "id": "P041",
+      "key": "jd:100256777038",
+      "category": "手机壳",
+      "sha256": "8d28a92f29adf49c8481b21e12c73565d74af7fc8c11bfb0c449260467f64290"
+    },
+    {
+      "id": "P042",
+      "key": "jd:100234450157",
+      "category": "手机壳",
+      "sha256": "170d2c4596a3324158dd888022f56d1425a248a353e5978cd17ce1a7b4ea66d6"
+    },
+    {
+      "id": "P043",
+      "key": "amazon:B0G8QBGSJK",
+      "category": "手机壳",
+      "sha256": "215daa5c278dd862dd777d14b493cf13adcc49babed3269866566c3bfab8972e"
+    },
+    {
+      "id": "P044",
+      "key": "brand:7536302948491",
+      "category": "手机壳",
+      "sha256": "f341b3fc3a15fbeeb593ccce01ec8d4e22111e8c66eb8c9b80c2dd7bdc5669b1"
+    },
+    {
+      "id": "P045",
+      "key": "jd:100162585444",
+      "category": "手机壳",
+      "sha256": "f44a4df6bf83b58672b0c34c5e09b9ca71b6886c48b20b48f48043dd343a3d00"
+    },
+    {
+      "id": "P046",
+      "key": "jd:100120392900",
+      "category": "运动鞋",
+      "sha256": "9fa9e97bdb23c7ad0a50ce7b8b9be1bda09023730be94647d299541edf6e3568"
+    },
+    {
+      "id": "P047",
+      "key": "jd:100241347346",
+      "category": "运动鞋",
+      "sha256": "5814633d3e826d7502f8e5b437b0926813c6db47ce4c772f968bf7152695d3ba"
+    },
+    {
+      "id": "P048",
+      "key": "brand:6586109395024",
+      "category": "运动鞋",
+      "sha256": "22200e547f377dfc471a0c8777f76a360515191d314d3e6b0060119182808f19"
+    },
+    {
+      "id": "P049",
+      "key": "jd:100106328251",
+      "category": "运动鞋",
+      "sha256": "dab9591946a814dede5b500a7f243f0c4fbbe693adb2caa162beb32a3ee6e6a7"
+    },
+    {
+      "id": "P050",
+      "key": "amazon:B0DZX3XKT1",
+      "category": "运动鞋",
+      "sha256": "6f269d9654d3ce9ba03faf2845b84623dcb122f09996dee07b4299e59a07d2fa"
+    },
+    {
+      "id": "P051",
+      "key": "brand:8255637979381",
+      "category": "护肤品",
+      "sha256": "14583c622927ff7cd01b1400d3cf42c2a226e2425a74030bec47c9e83df9da79"
+    },
+    {
+      "id": "P052",
+      "key": "amazon:B01MYEZPC8",
+      "category": "护肤品",
+      "sha256": "b6c07ad871a46f0c204d55f29b4f9700bad82ff6f82a0354b5beed6690b4a5d7"
+    },
+    {
+      "id": "P053",
+      "key": "jd:100205402663",
+      "category": "护肤品",
+      "sha256": "079a23fc728af2f246f1ba501a1fc8af74ce8d3bc05959a8a28a29d2bb4bbbf1"
+    },
+    {
+      "id": "P054",
+      "key": "brand:9762941010165",
+      "category": "护肤品",
+      "sha256": "fe5ed008d842b93a90a5771dadaf805d1cf7120d3d179fe8b06bd86de1a5e5e7"
+    },
+    {
+      "id": "P055",
+      "key": "brand:8989311336693",
+      "category": "护肤品",
+      "sha256": "c6cf34a80151b37b04cb9465221fe8e18c447f2b554ebf5aef6352edf52fc6a5"
+    },
+    {
+      "id": "P056",
+      "key": "jd:100122174267",
+      "category": "音箱",
+      "sha256": "f1b3a677ebca36124c79e399e41306ca6269eb11e59611c70ebe1d6af96e9cf3"
+    },
+    {
+      "id": "P057",
+      "key": "jd:100286587628",
+      "category": "音箱",
+      "sha256": "f86e843c47655a3209115d0a1438ec5f4f5c5139fec2d8480e353398ce605448"
+    },
+    {
+      "id": "P058",
+      "key": "jd:10199821095004",
+      "category": "音箱",
+      "sha256": "c9fec066a7590f5567754f89cfe660a87cff8f5f6ea493a972419701bdb1a8a0"
+    },
+    {
+      "id": "P059",
+      "key": "jd:10109134230426",
+      "category": "音箱",
+      "sha256": "419683e15876aa6efcbba0fb5713ef70fee060e17d412841a48f13cb9c4b98c9"
+    },
+    {
+      "id": "P060",
+      "key": "brand:6972189737032",
+      "category": "音箱",
+      "sha256": "a67d295fdb73c9d6e4e02ffb016d713eee400aa41b616c8557b9822a5e890445"
+    },
+    {
+      "id": "P061",
+      "key": "jd:10182286148483",
+      "category": "游戏耳机",
+      "sha256": "43837151b5d2905af3ca5fce7a9ed27df766c3f218be2bc391be4b7688a7258f"
+    },
+    {
+      "id": "P062",
+      "key": "jd:10098026488297",
+      "category": "游戏耳机",
+      "sha256": "7f2fc7eb267769a6a6e744d1912708a39b4828480384c58ad647344e1cb6e7d3"
+    },
+    {
+      "id": "P063",
+      "key": "jd:10107192588511",
+      "category": "游戏耳机",
+      "sha256": "9b234a99edfcb6727c41c3921eab7448faa80b63d60185953ee940533be82795"
+    },
+    {
+      "id": "P064",
+      "key": "jd:100213450907",
+      "category": "游戏耳机",
+      "sha256": "946b992f74b36f6a38a2f32fcd1f2630cc3aac0c500baa1d36784d3e717bf095"
+    },
+    {
+      "id": "P065",
+      "key": "brand:7041132855368",
+      "category": "游戏耳机",
+      "sha256": "1d4a50ab677e351b1384e118cfe25265904787744d583db2036a2afc6bce4870"
+    },
+    {
+      "id": "P066",
+      "key": "amazon:B0FW34MF6F",
+      "category": "充电宝",
+      "sha256": "43c84dfa4b7e6e325daaba7af335d15537adf381ba61a5e77feafefb1b188d45"
+    },
+    {
+      "id": "P067",
+      "key": "jd:100312755760",
+      "category": "充电宝",
+      "sha256": "21866df499a99efdbfce5f7604380f3c1b7e3d73982a37cb8668a1f44e94acce"
+    },
+    {
+      "id": "P068",
+      "key": "jd:100138581901",
+      "category": "充电宝",
+      "sha256": "86356e0d07cd15afdcb4daec5e214f7b452a7804d6b6014fcc50b30469f0cc71"
+    },
+    {
+      "id": "P069",
+      "key": "jd:10187092583720",
+      "category": "充电宝",
+      "sha256": "62ff294c3d89f6edb8ededa663d6bcdaf1f310c7ca3f6daa48df70466102ef90"
+    },
+    {
+      "id": "P070",
+      "key": "jd:100172855773",
+      "category": "充电宝",
+      "sha256": "bf37321c5ae16f427977bdc3116d0be41adb82870a1a67e85c6d1f3ae52f709b"
+    },
+    {
+      "id": "P071",
+      "key": "jd:100044848692",
+      "category": "头戴式耳机",
+      "sha256": "a6598f779b930bddaf870d0cf1c1e59d65131c82b4667ffa051e75fdf4570c6e"
+    },
+    {
+      "id": "P072",
+      "key": "jd:10134689965278",
+      "category": "头戴式耳机",
+      "sha256": "33a56e0805a1bda3783ac9dc739aa95b1c7076e4748eedb5ee36497ba6655ffe"
+    },
+    {
+      "id": "P073",
+      "key": "jd:100022701924",
+      "category": "头戴式耳机",
+      "sha256": "b26ae09f9d0f633602fc067d30a90874bf9e379dfd88be7d332306560cac6739"
+    },
+    {
+      "id": "P074",
+      "key": "brand:8311500636217",
+      "category": "头戴式耳机",
+      "sha256": "e18c79cb1609af3713f50e3d90018f1349af4695d5564e54385f104ee3928482"
+    },
+    {
+      "id": "P075",
+      "key": "jd:10086152180461",
+      "category": "头戴式耳机",
+      "sha256": "60ac79ee194ecf8f8c69cfd2d4051e57d7f781cf84590157ce485c3b2957cdf2"
+    },
+    {
+      "id": "P076",
+      "key": "brand:14973308469608",
+      "category": "水瓶",
+      "sha256": "693bfb4c4c42841780fb5e439332497538675785c8e3ba6e924c4b63091d4def"
+    },
+    {
+      "id": "P077",
+      "key": "brand:8160862568575",
+      "category": "水瓶",
+      "sha256": "82416865e2906ce83515b5f3cb7dd1d39e8be3e3c135d5eede8cb17e16172b59"
+    },
+    {
+      "id": "P078",
+      "key": "jd:100052780967",
+      "category": "水瓶",
+      "sha256": "c6cd4fa267624446322bf27fa6300f5d4c0192731aaa652248cfb8a8dd4fc5bf"
+    },
+    {
+      "id": "P079",
+      "key": "jd:10097915714347",
+      "category": "水瓶",
+      "sha256": "c143c3d70f178599b475374f31a50d0a8ccdef639e421feaa71738399b0d0d26"
+    },
+    {
+      "id": "P080",
+      "key": "jd:10070377369513",
+      "category": "水瓶",
+      "sha256": "fec00d0e22fedbc9ab2fde604907709f7a21474f1b617cc3733b2c59885c41ec"
+    },
+    {
+      "id": "P081",
+      "key": "jd:100066168897",
+      "category": "唇妆",
+      "sha256": "fdc445fe1b3d177595d0aa9c5b4040428de83bbfa09e4cc7c8c469cce008f3e8"
+    },
+    {
+      "id": "P082",
+      "key": "jd:100094073825",
+      "category": "唇妆",
+      "sha256": "151548cd8520d9a9e49e81f09f4196aa119750e8cc5e568f178e578a41669351"
+    },
+    {
+      "id": "P083",
+      "key": "brand:9011109789941",
+      "category": "唇妆",
+      "sha256": "5eee5545dcdae5228693ee028ff23e69224bdeca53114609bafe67a0605d3865"
+    },
+    {
+      "id": "P084",
+      "key": "jd:100154311028",
+      "category": "唇妆",
+      "sha256": "a54896bc2c8a6bddca0d6c95d49c2a4f8e50d55e046cb400667bdab957885af4"
+    },
+    {
+      "id": "P085",
+      "key": "jd:100226522316",
+      "category": "随行杯",
+      "sha256": "e830047b5a4d5a6ba7ac2981cdeefca6694456476b23abd92a361adea99e27a8"
+    },
+    {
+      "id": "P086",
+      "key": "jd:100144960606",
+      "category": "随行杯",
+      "sha256": "1044b80035dd93be1bf153e09148861da5d1f373c991efa417ebb6ff7317da30"
+    },
+    {
+      "id": "P087",
+      "key": "jd:100215173086",
+      "category": "随行杯",
+      "sha256": "86e813f5c60b6a2108bc989cdade2eca3e8e1844953a6410d6231cc0c2b08c39"
+    },
+    {
+      "id": "P088",
+      "key": "brand:5019777269819",
+      "category": "随行杯",
+      "sha256": "a5118a184480fa78eca894cad70affbde14ab56eab8f60f43f5f5fcbda71f4ba"
+    },
+    {
+      "id": "P089",
+      "key": "brand:6696269807699",
+      "category": "运动裤",
+      "sha256": "653c9b2a92a68f3e0e634a68cee02ad82a4f7bdb134c665f3ba036b9f8dedbbd"
+    },
+    {
+      "id": "P090",
+      "key": "brand:7881119039571",
+      "category": "运动裤",
+      "sha256": "839df5a4c9767092c8d182b6fa0da5deeac333642d2efded4ff78df63e92dd16"
+    },
+    {
+      "id": "P091",
+      "key": "jd:100144092664",
+      "category": "运动裤",
+      "sha256": "f6ab2cb3c1c409f17072fb7511d7b2f140f3af682b8bd1d17d4283ecfc88ce60"
+    },
+    {
+      "id": "P092",
+      "key": "brand:7866965196883",
+      "category": "运动裤",
+      "sha256": "ee206e5da152e766b92dba599aa8e20624c7226074317575b24d57195257c483"
+    },
+    {
+      "id": "P093",
+      "key": "jd:100017274996",
+      "category": "鼠标",
+      "sha256": "ac6bcb028b7d207331fbb7e094b8d1de9c8887c46b8576561326817b424e08d2"
+    },
+    {
+      "id": "P094",
+      "key": "jd:10156234813362",
+      "category": "鼠标",
+      "sha256": "6112710fb4cacc6f0247ab8d2eac7f185f3dbaa6eeb1b1a615c442387045bdca"
+    },
+    {
+      "id": "P095",
+      "key": "jd:100082283900",
+      "category": "鼠标",
+      "sha256": "3b10fae3e477f056e1cbb1667a7f0293095343ebbf5bd0f3c55399846677af6c"
+    },
+    {
+      "id": "P096",
+      "key": "jd:10152273159357",
+      "category": "鼠标",
+      "sha256": "b5441c05582e76b9fe7bf8285b591eefaea38f66f41b03e4604acbf05dfed708"
+    },
+    {
+      "id": "P097",
+      "key": "brand:1568990036031",
+      "category": "手提包",
+      "sha256": "fa9a10b3c5fb963471f709dafc15a1324e2873b8517a23e4504718597052e19e"
+    },
+    {
+      "id": "P098",
+      "key": "brand:764997500991",
+      "category": "手提包",
+      "sha256": "4226c1c7a8fc675750b958489a3de33d60a2498f9f96d694f8beaee757849e65"
+    },
+    {
+      "id": "P099",
+      "key": "amazon:B0GVFCXP4F",
+      "category": "手提包",
+      "sha256": "1df3ea58614a49cc520a6a673f9c5e763474e846abe429395ed8f02cf21d96f8"
+    },
+    {
+      "id": "P100",
+      "key": "amazon:B0FKH85DPY",
+      "category": "手提包",
+      "sha256": "d2391ee75372cc9515203bb38453be33fe3b93669ecf9b970190a126aaa3c5dd"
+    }
+  ]
+}

@@ -1,0 +1,1340 @@
+{
+  "base": "p4-brand",
+  "run": "p5-evidence",
+  "prompt": "请参考本地双库，帮我制作一套商品展示图。",
+  "summary": {
+    "old": {
+      "ad": 3.7221,
+      "identity": 0.8104,
+      "similarity": 0.2272,
+      "passed": 168,
+      "text": 110,
+      "unique": 106,
+      "roles": {
+        "scene": 3.786,
+        "feature": 3.7208,
+        "detail": 3.6596
+      }
+    },
+    "new": {
+      "ad": 3.7278,
+      "identity": 0.8101,
+      "similarity": 0.2418,
+      "passed": 168,
+      "text": 110,
+      "unique": 105,
+      "roles": {
+        "scene": 3.786,
+        "feature": 3.7344,
+        "detail": 3.6629
+      }
+    },
+    "size": 42,
+    "improved": 6,
+    "declined": 7,
+    "changed": 13,
+    "revised_features": 13,
+    "omitted_features": [
+      "B003",
+      "B014",
+      "B022",
+      "B023",
+      "B029",
+      "B032",
+      "B036",
+      "B040",
+      "B041",
+      "B042"
+    ],
+    "feature_evidence": 32,
+    "white_equal": 42,
+    "pending": [
+      "B029",
+      "B036",
+      "B040"
+    ],
+    "brand": {
+      "runs": 42,
+      "trials": 23,
+      "switched": 5,
+      "choices": {
+        "日常对话": 8,
+        "消费场景": 8,
+        "未选稿": 10,
+        "原稿": 10,
+        "产品说明": 4,
+        "设计叙事": 2
+      },
+      "three": 32,
+      "hits": 39,
+      "references": 78,
+      "unique_cases": 44,
+      "candidates": 145,
+      "filtered": 1
+    },
+    "buyer": {
+      "hits": 39,
+      "applied": 19,
+      "reviews": 52,
+      "old": 15,
+      "new": 18,
+      "specs": 2,
+      "details": 3,
+      "adopted": 8,
+      "changed": 13,
+      "unique_reviews": 28
+    }
+  },
+  "scope": "相同快照与底图，离线四图复测。候选规则分只供排序，内部审美分不代表消费者偏好或转化率。",
+  "cases": [
+    {
+      "id": "B001",
+      "category": "入耳式耳机",
+      "old": {
+        "headline": "圆润耳塞",
+        "subtitle": "打开盒盖，两枚圆弧左右呼应"
+      },
+      "new": {
+        "headline": "耳边怎么搭？",
+        "subtitle": "圆形耳塞和耳饰一起看"
+      },
+      "primary": "圆形耳塞",
+      "angle": "耳边轮廓",
+      "review_ids": [
+        "1a06224ee63f7567",
+        "92e1b6715fe12400"
+      ],
+      "concern": "佩戴后轮廓会不会太抢眼",
+      "motive": "挑选与耳饰合拍的造型",
+      "choice": "日常对话",
+      "trial": "日常对话",
+      "cases": [
+        "AD044",
+        "AD005"
+      ],
+      "scores": {
+        "消费场景": 16,
+        "日常对话": 16,
+        "产品说明": 15,
+        "原稿": 13,
+        "设计叙事": 12
+      },
+      "ad_delta": 0.6212
+    },
+    {
+      "id": "B002",
+      "category": "手机壳",
+      "old": {
+        "headline": "镜头区全包设计",
+        "subtitle": "墨黑直边，细金纹勾出层次"
+      },
+      "new": {
+        "headline": "看清镜头四周",
+        "subtitle": "镜头区全包，墨黑直边配细金纹"
+      },
+      "primary": "镜头全包",
+      "angle": "镜头包边",
+      "review_ids": [
+        "20faa325278366db"
+      ],
+      "concern": "镜头周围哪些位置能包住",
+      "motive": "从背面确认镜头包边范围",
+      "choice": "消费场景",
+      "trial": "日常对话",
+      "cases": [
+        "AD039",
+        "AD040"
+      ],
+      "scores": {
+        "消费场景": 18,
+        "日常对话": 18,
+        "产品说明": 18,
+        "原稿": 16,
+        "设计叙事": 14
+      },
+      "ad_delta": -0.0821
+    },
+    {
+      "id": "B003",
+      "category": "运动鞋",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [
+        "6c1a4a38dca6d9f6"
+      ],
+      "concern": "周末总想赖床，缺个出门理由",
+      "motive": "赴约的活力",
+      "choice": "",
+      "trial": "",
+      "cases": [
+        "AD025",
+        "AD026"
+      ],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B004",
+      "category": "背包",
+      "old": {
+        "headline": "深灰包面，两笔红",
+        "subtitle": "一排深色背包里，认准两侧红线"
+      },
+      "new": {
+        "headline": "深灰包面，两笔红",
+        "subtitle": "一排深色背包里，认准两侧红线"
+      },
+      "primary": "深灰包面双侧红线",
+      "angle": "",
+      "review_ids": [
+        "d2f7f6bc332d9fa0"
+      ],
+      "concern": "深色背包并排时容易拿错",
+      "motive": "在一排背包里认出自己的",
+      "choice": "原稿",
+      "trial": "",
+      "cases": [
+        "AD029",
+        "AD042"
+      ],
+      "scores": {
+        "原稿": 21,
+        "日常对话": 11,
+        "设计叙事": 11,
+        "产品说明": 10
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B005",
+      "category": "游戏耳机",
+      "old": {
+        "headline": "猫耳造型",
+        "subtitle": "直播画面里，头顶露出两只尖耳"
+      },
+      "new": {
+        "headline": "猫耳造型",
+        "subtitle": "直播画面里，头顶露出两只尖耳"
+      },
+      "primary": "猫耳轮廓",
+      "angle": "直播造型",
+      "review_ids": [
+        "c3ea863c2f11acbd",
+        "72c5258153fa0232"
+      ],
+      "concern": "想在游戏画面里有自己的造型",
+      "motive": "用猫耳轮廓点出角色感",
+      "choice": "原稿",
+      "trial": "设计叙事",
+      "cases": [
+        "AD004",
+        "AD003"
+      ],
+      "scores": {
+        "原稿": 21,
+        "设计叙事": 21,
+        "消费场景": 21,
+        "日常对话": 19,
+        "产品说明": 16
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B006",
+      "category": "手表",
+      "old": {
+        "headline": "指针下的银灰光泽",
+        "subtitle": "转动手腕，盘面明暗随角度变换"
+      },
+      "new": {
+        "headline": "指针下的银灰光泽",
+        "subtitle": "转动手腕，盘面明暗随角度变换"
+      },
+      "primary": "银灰指针表盘",
+      "angle": "",
+      "review_ids": [
+        "bbf72c66231334fc",
+        "07ad116ae33d6c0a"
+      ],
+      "concern": "平面照片看不清表盘光泽",
+      "motive": "分辨指针与盘面的明暗反差",
+      "choice": "原稿",
+      "trial": "设计叙事",
+      "cases": [
+        "AD033",
+        "AD034"
+      ],
+      "scores": {
+        "原稿": 20,
+        "设计叙事": 18,
+        "日常对话": 15,
+        "产品说明": 12
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B007",
+      "category": "头戴式耳机",
+      "old": {
+        "headline": "深色弧形头梁",
+        "subtitle": "从头顶到耳侧，线条一气呵成"
+      },
+      "new": {
+        "headline": "深色弧形头梁",
+        "subtitle": "从头顶到耳侧，线条一气呵成"
+      },
+      "primary": "深调头梁",
+      "angle": "",
+      "review_ids": [
+        "ccaaab31cbf95cf8"
+      ],
+      "concern": "担心大耳机太显眼",
+      "motive": "与深色衣着自然搭配",
+      "choice": "原稿",
+      "trial": "原稿",
+      "cases": [
+        "AD002",
+        "AD043"
+      ],
+      "scores": {
+        "产品说明": 16,
+        "原稿": 16,
+        "设计叙事": 14,
+        "日常对话": 13
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B008",
+      "category": "键盘",
+      "old": {
+        "headline": "不换桌垫也能换色",
+        "subtitle": "浅色键帽间，粉橙交错"
+      },
+      "new": {
+        "headline": "浅色键帽，粉橙点亮",
+        "subtitle": "搭白色桌垫，也能看清撞色"
+      },
+      "primary": "浅色键帽粉橙配色",
+      "angle": "桌搭配色",
+      "review_ids": [
+        "4c8027523e0919f8"
+      ],
+      "concern": "担心键帽颜色和已有桌面不搭",
+      "motive": "看清亮色键帽和底色如何搭配",
+      "choice": "消费场景",
+      "trial": "",
+      "cases": [
+        "AD015",
+        "AD016"
+      ],
+      "scores": {
+        "消费场景": 25,
+        "日常对话": 19,
+        "产品说明": 18,
+        "原稿": 16,
+        "设计叙事": 15
+      },
+      "ad_delta": -0.0765
+    },
+    {
+      "id": "B009",
+      "category": "鼠标",
+      "old": {
+        "headline": "黑色鼠身，一点蓝",
+        "subtitle": "小面积点色，呼应蓝色桌搭"
+      },
+      "new": {
+        "headline": "黑色鼠身，一点蓝",
+        "subtitle": "和笔记本摆在一起看配色"
+      },
+      "primary": "黑色鼠身蓝色点缀",
+      "angle": "外设搭配",
+      "review_ids": [
+        "74e1adcc28574879"
+      ],
+      "concern": "外设颜色和电脑不搭",
+      "motive": "看清鼠标与桌面搭配的效果",
+      "choice": "消费场景",
+      "trial": "产品说明",
+      "cases": [
+        "AD014",
+        "AD013"
+      ],
+      "scores": {
+        "消费场景": 16,
+        "产品说明": 14,
+        "原稿": 13,
+        "设计叙事": 12,
+        "日常对话": 10
+      },
+      "ad_delta": -0.0328
+    },
+    {
+      "id": "B010",
+      "category": "充电宝",
+      "old": {
+        "headline": "线跟电源一起走",
+        "subtitle": "自带充电线，行李少一件零散物"
+      },
+      "new": {
+        "headline": "出差少收一根线",
+        "subtitle": "自带充电线，和电源一起装包"
+      },
+      "primary": "自带线",
+      "angle": "少带线",
+      "review_ids": [
+        "8c14d96e0f76b7c9",
+        "35256989cfe5c03d",
+        "a91e96e819e7295f"
+      ],
+      "concern": "出门容易忘带充电线",
+      "motive": "出差打包时少收一根线",
+      "choice": "消费场景",
+      "trial": "原稿",
+      "cases": [
+        "AD037",
+        "AD038"
+      ],
+      "scores": {
+        "消费场景": 28,
+        "原稿": 26,
+        "日常对话": 22,
+        "设计叙事": 21,
+        "产品说明": 18
+      },
+      "ad_delta": 0.0503
+    },
+    {
+      "id": "B011",
+      "category": "水瓶",
+      "old": {
+        "headline": "装进包前，扣上锁",
+        "subtitle": "杯盖带安全锁扣，多一步防误开"
+      },
+      "new": {
+        "headline": "杯盖安全锁扣",
+        "subtitle": "合盖后锁上，减少误开"
+      },
+      "primary": "安全锁扣",
+      "angle": "误开",
+      "review_ids": [
+        "328587ce0fe3a70b"
+      ],
+      "concern": "水杯放包里怕误开",
+      "motive": "合盖后可以再锁一道",
+      "choice": "产品说明",
+      "trial": "",
+      "cases": [
+        "AD012",
+        "AD011"
+      ],
+      "scores": {
+        "产品说明": 27,
+        "消费场景": 22,
+        "日常对话": 20,
+        "原稿": 20,
+        "设计叙事": 17
+      },
+      "ad_delta": -0.133
+    },
+    {
+      "id": "B012",
+      "category": "护肤品",
+      "old": {
+        "headline": "洗漱台上那抹深蓝",
+        "subtitle": "一排白瓶间，深蓝包装好辨认"
+      },
+      "new": {
+        "headline": "洗漱台上那抹深蓝",
+        "subtitle": "一排白瓶间，深蓝包装好辨认"
+      },
+      "primary": "深蓝包装",
+      "angle": "",
+      "review_ids": [
+        "932ffae3c6371b6b"
+      ],
+      "concern": "洗漱台上瓶罐太多",
+      "motive": "凭包装颜色找到常用的一件",
+      "choice": "日常对话",
+      "trial": "",
+      "cases": [
+        "AD021",
+        "AD022"
+      ],
+      "scores": {
+        "日常对话": 18,
+        "原稿": 15,
+        "设计叙事": 15,
+        "产品说明": 14
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B013",
+      "category": "唇妆",
+      "old": {
+        "headline": "唇色深浅对照",
+        "subtitle": "并排看试色，再选日常用色"
+      },
+      "new": {
+        "headline": "挑唇色，别只看膏体",
+        "subtitle": "对照试色，选你想要的深浅"
+      },
+      "primary": "唇妆试色",
+      "angle": "试色",
+      "review_ids": [
+        "05ff98b3f64b2ed7"
+      ],
+      "concern": "膏体颜色和上唇观感可能不同",
+      "motive": "挑色时把试色和膏体放在一起看",
+      "choice": "消费场景",
+      "trial": "日常对话",
+      "cases": [
+        "AD020",
+        "AD019"
+      ],
+      "scores": {
+        "消费场景": 21,
+        "日常对话": 19,
+        "原稿": 18,
+        "产品说明": 18,
+        "设计叙事": 15
+      },
+      "ad_delta": 0.1051
+    },
+    {
+      "id": "B014",
+      "category": "彩妆",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [
+        "c929af114b08659a"
+      ],
+      "concern": "白天和晚上的造型想有区分",
+      "motive": "切换心情的期待",
+      "choice": "",
+      "trial": "",
+      "cases": [
+        "AD023",
+        "AD024"
+      ],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B015",
+      "category": "随行杯",
+      "old": {
+        "headline": "开完会别拿错",
+        "subtitle": "一排水杯里，认准浅粉瓶身"
+      },
+      "new": {
+        "headline": "开完会别拿错",
+        "subtitle": "一排水杯里，认准浅粉瓶身"
+      },
+      "primary": "浅粉瓶身",
+      "angle": "",
+      "review_ids": [
+        "328587ce0fe3a70b"
+      ],
+      "concern": "办公室里的杯子容易混淆",
+      "motive": "在一排杯子中凭配色辨认",
+      "choice": "日常对话",
+      "trial": "设计叙事",
+      "cases": [
+        "AD011",
+        "AD012"
+      ],
+      "scores": {
+        "日常对话": 14,
+        "设计叙事": 13,
+        "产品说明": 12,
+        "原稿": 11
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B016",
+      "category": "音箱",
+      "old": {
+        "headline": "桌面少绕几道线",
+        "subtitle": "一根 USB 线接上电脑"
+      },
+      "new": {
+        "headline": "笔记本旁少绕线",
+        "subtitle": "一根 USB 线接好，桌面更清爽"
+      },
+      "primary": "USB一线通",
+      "angle": "桌面接线",
+      "review_ids": [
+        "e754eac8c76b3a11"
+      ],
+      "concern": "笔记本旁不想多绕线",
+      "motive": "桌面接线更简单",
+      "choice": "消费场景",
+      "trial": "",
+      "cases": [
+        "AD007",
+        "AD008"
+      ],
+      "scores": {
+        "消费场景": 28,
+        "日常对话": 22,
+        "原稿": 20,
+        "产品说明": 15,
+        "设计叙事": 15
+      },
+      "ad_delta": 0.1422
+    },
+    {
+      "id": "B017",
+      "category": "小零食",
+      "old": {
+        "headline": "紫米面包配热奶",
+        "subtitle": "赶早班，早餐就选这两样"
+      },
+      "new": {
+        "headline": "紫米面包配热奶",
+        "subtitle": "赶早班，早餐就选这两样"
+      },
+      "primary": "紫米面包",
+      "angle": "",
+      "review_ids": [
+        "e065aeae942ece1f"
+      ],
+      "concern": "早晨没时间准备复杂早餐",
+      "motive": "搭配牛奶或咖啡解决早饭",
+      "choice": "产品说明",
+      "trial": "设计叙事",
+      "cases": [
+        "AD045",
+        "AD046"
+      ],
+      "scores": {
+        "产品说明": 17,
+        "设计叙事": 15,
+        "日常对话": 13,
+        "原稿": 13
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B018",
+      "category": "香水",
+      "old": {
+        "headline": "莓紫渐淡，瓶底透亮",
+        "subtitle": "一道光穿过瓶身，浓淡分明"
+      },
+      "new": {
+        "headline": "放在窗边看一眼",
+        "subtitle": "莓紫渐变，越靠近瓶底越透亮"
+      },
+      "primary": "莓紫渐变瓶身",
+      "angle": "梳妆台",
+      "review_ids": [
+        "0522cd0a0934a4c4"
+      ],
+      "concern": "想知道瓶子放在梳妆台上的观感",
+      "motive": "用瓶身细节搭配日常陈设",
+      "choice": "日常对话",
+      "trial": "日常对话",
+      "cases": [
+        "AD017",
+        "AD018"
+      ],
+      "scores": {
+        "消费场景": 20,
+        "日常对话": 18,
+        "原稿": 16,
+        "设计叙事": 16,
+        "产品说明": 14
+      },
+      "ad_delta": 0.1395
+    },
+    {
+      "id": "B019",
+      "category": "充电器",
+      "old": {
+        "headline": "哪一个是我的？",
+        "subtitle": "共用插排，认准浅粉外壳"
+      },
+      "new": {
+        "headline": "一排白色里的浅粉",
+        "subtitle": "靠外壳颜色，分清各自的充电头"
+      },
+      "primary": "浅粉外壳",
+      "angle": "充电头辨认",
+      "review_ids": [
+        "5730abe2040bc16c",
+        "f05c2238310a7995"
+      ],
+      "concern": "出门收拾插排时容易漏拿",
+      "motive": "靠颜色认出自己的充电头",
+      "choice": "设计叙事",
+      "trial": "消费场景",
+      "cases": [
+        "AD035",
+        "AD036"
+      ],
+      "scores": {
+        "设计叙事": 23,
+        "消费场景": 22,
+        "日常对话": 22,
+        "原稿": 17,
+        "产品说明": 15
+      },
+      "ad_delta": -0.1067
+    },
+    {
+      "id": "B020",
+      "category": "手提包",
+      "old": {
+        "headline": "上肩后的长度",
+        "subtitle": "从肩头到包底，对照穿搭比例"
+      },
+      "new": {
+        "headline": "上肩后的长度",
+        "subtitle": "从肩头到包底，对照穿搭比例"
+      },
+      "primary": "上肩效果",
+      "angle": "上肩",
+      "review_ids": [
+        "91162c1d135eb35d",
+        "6fde5d7a283bf279"
+      ],
+      "concern": "只看平铺图不易判断上肩位置",
+      "motive": "参考肩带长度和包底位置",
+      "choice": "原稿",
+      "trial": "原稿",
+      "cases": [
+        "AD032",
+        "AD031"
+      ],
+      "scores": {
+        "消费场景": 22,
+        "原稿": 22,
+        "日常对话": 22,
+        "设计叙事": 21,
+        "产品说明": 18
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B021",
+      "category": "运动裤",
+      "old": {
+        "headline": "宽松裤型",
+        "subtitle": "顺着裤腿，看到裤脚落在鞋面哪里"
+      },
+      "new": {
+        "headline": "宽松裤型",
+        "subtitle": "顺着裤腿，看到裤脚落在鞋面哪里"
+      },
+      "primary": "宽松裤型",
+      "angle": "裤脚落点",
+      "review_ids": [
+        "1f69a7c4e0140fd9"
+      ],
+      "concern": "担心裤脚盖住鞋面甚至拖地",
+      "motive": "对照裤脚落点选择鞋型",
+      "choice": "产品说明",
+      "trial": "原稿",
+      "cases": [
+        "AD028",
+        "AD027"
+      ],
+      "scores": {
+        "产品说明": 21,
+        "原稿": 19,
+        "消费场景": 16,
+        "日常对话": 16,
+        "设计叙事": 16
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B022",
+      "category": "入耳式耳机",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [
+        "92e1b6715fe12400",
+        "1a06224ee63f7567"
+      ],
+      "concern": "好听的歌想当面分享",
+      "motive": "一起听的快乐",
+      "choice": "",
+      "trial": "",
+      "cases": [
+        "AD044",
+        "AD005"
+      ],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B023",
+      "category": "手机壳",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [
+        "20faa325278366db"
+      ],
+      "concern": "穿搭太素，又不想太张扬",
+      "motive": "低调的个性",
+      "choice": "",
+      "trial": "",
+      "cases": [
+        "AD039",
+        "AD040"
+      ],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B024",
+      "category": "运动鞋",
+      "old": {
+        "headline": "浅底勾边",
+        "subtitle": "配深色裤脚，鞋底的线条更鲜明"
+      },
+      "new": {
+        "headline": "浅底勾边",
+        "subtitle": "配深色裤脚，鞋底的线条更鲜明"
+      },
+      "primary": "浅色鞋底",
+      "angle": "",
+      "review_ids": [
+        "6c1a4a38dca6d9f6"
+      ],
+      "concern": "深色裤装容易显得沉闷",
+      "motive": "用浅色鞋底提亮裤脚",
+      "choice": "原稿",
+      "trial": "日常对话",
+      "cases": [
+        "AD026",
+        "AD025"
+      ],
+      "scores": {
+        "原稿": 17,
+        "日常对话": 16,
+        "产品说明": 15,
+        "设计叙事": 14
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B025",
+      "category": "背包",
+      "old": {
+        "headline": "衬衫换成卫衣",
+        "subtitle": "深色包面，两套衣服都好配"
+      },
+      "new": {
+        "headline": "衬衫换成卫衣",
+        "subtitle": "深色包面，两套衣服都好配"
+      },
+      "primary": "深色包面",
+      "angle": "",
+      "review_ids": [
+        "d2f7f6bc332d9fa0"
+      ],
+      "concern": "通勤和周末不想换包",
+      "motive": "让日常衣服好搭配",
+      "choice": "日常对话",
+      "trial": "设计叙事",
+      "cases": [
+        "AD029",
+        "AD030"
+      ],
+      "scores": {
+        "日常对话": 16,
+        "设计叙事": 15,
+        "产品说明": 14,
+        "原稿": 13
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B026",
+      "category": "游戏耳机",
+      "old": {
+        "headline": "深色里露出一抹蓝",
+        "subtitle": "让蓝色点缀呼应桌面配色"
+      },
+      "new": {
+        "headline": "深色里露出一抹蓝",
+        "subtitle": "让蓝色点缀呼应桌面配色"
+      },
+      "primary": "深色配蓝",
+      "angle": "",
+      "review_ids": [
+        "72c5258153fa0232",
+        "c3ea863c2f11acbd"
+      ],
+      "concern": "想搭配游戏桌的灯色",
+      "motive": "用小面积蓝色呼应桌面",
+      "choice": "原稿",
+      "trial": "",
+      "cases": [
+        "AD004",
+        "AD003"
+      ],
+      "scores": {
+        "原稿": 20,
+        "产品说明": 15,
+        "日常对话": 14,
+        "设计叙事": 11
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B027",
+      "category": "手表",
+      "old": {
+        "headline": "支持蓝牙通话",
+        "subtitle": "手表接来电，手机留在包里"
+      },
+      "new": {
+        "headline": "支持蓝牙通话",
+        "subtitle": "手表接来电，手机留在包里"
+      },
+      "primary": "蓝牙通话",
+      "angle": "接听",
+      "review_ids": [
+        "bbf72c66231334fc",
+        "07ad116ae33d6c0a"
+      ],
+      "concern": "手机放在包里，来电时要翻找",
+      "motive": "通勤中腾不开手时从腕上接听",
+      "choice": "产品说明",
+      "trial": "",
+      "cases": [
+        "AD033",
+        "AD034"
+      ],
+      "scores": {
+        "产品说明": 27,
+        "原稿": 24,
+        "消费场景": 21,
+        "日常对话": 18,
+        "设计叙事": 12
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B028",
+      "category": "头戴式耳机",
+      "old": {
+        "headline": "撞色落在耳罩上",
+        "subtitle": "一身素色，也有鲜明的侧面轮廓"
+      },
+      "new": {
+        "headline": "撞色落在耳罩上",
+        "subtitle": "一身素色，也有鲜明的侧面轮廓"
+      },
+      "primary": "撞色耳罩",
+      "angle": "",
+      "review_ids": [
+        "ccaaab31cbf95cf8"
+      ],
+      "concern": "担心造型和日常穿搭冲突",
+      "motive": "用撞色细节搭配素色衣服",
+      "choice": "原稿",
+      "trial": "产品说明",
+      "cases": [
+        "AD002",
+        "AD001"
+      ],
+      "scores": {
+        "原稿": 14,
+        "产品说明": 13,
+        "设计叙事": 12,
+        "日常对话": 11
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B029",
+      "category": "键盘",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [],
+      "concern": "图片与品类不符",
+      "motive": "中性",
+      "choice": "",
+      "trial": "",
+      "cases": [],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B030",
+      "category": "鼠标",
+      "old": {
+        "headline": "黑色鼠身",
+        "subtitle": "和深色键盘并排，桌面配色更统一"
+      },
+      "new": {
+        "headline": "键盘已经选了黑色？",
+        "subtitle": "配黑色鼠身，桌面少一种杂色"
+      },
+      "primary": "黑色鼠身",
+      "angle": "外设搭配",
+      "review_ids": [
+        "74e1adcc28574879"
+      ],
+      "concern": "外设颜色和电脑不搭",
+      "motive": "看清鼠标与桌面搭配的效果",
+      "choice": "日常对话",
+      "trial": "原稿",
+      "cases": [
+        "AD013",
+        "AD014"
+      ],
+      "scores": {
+        "日常对话": 19,
+        "原稿": 18,
+        "设计叙事": 18,
+        "产品说明": 12
+      },
+      "ad_delta": 0.0325
+    },
+    {
+      "id": "B031",
+      "category": "充电宝",
+      "old": {
+        "headline": "少带一根线",
+        "subtitle": "自带充电线，出门少操心"
+      },
+      "new": {
+        "headline": "出差少收一根线",
+        "subtitle": "自带充电线，和电源一起装包"
+      },
+      "primary": "自带线",
+      "angle": "少带线",
+      "review_ids": [
+        "8c14d96e0f76b7c9",
+        "35256989cfe5c03d",
+        "a91e96e819e7295f"
+      ],
+      "concern": "出门容易忘带充电线",
+      "motive": "出差打包时少收一根线",
+      "choice": "消费场景",
+      "trial": "原稿",
+      "cases": [
+        "AD037",
+        "AD038"
+      ],
+      "scores": {
+        "消费场景": 28,
+        "原稿": 26,
+        "日常对话": 22,
+        "设计叙事": 21,
+        "产品说明": 18
+      },
+      "ad_delta": -0.0084
+    },
+    {
+      "id": "B032",
+      "category": "水瓶",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [
+        "891bdebf2d2fe0a8"
+      ],
+      "concern": "没时间坐下喝完早餐饮品",
+      "motive": "忙中有缓",
+      "choice": "",
+      "trial": "",
+      "cases": [
+        "AD009",
+        "AD010"
+      ],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B033",
+      "category": "护肤品",
+      "old": {
+        "headline": "化妆台配什么色？",
+        "subtitle": "浅粉包装搭白瓷，深浅刚好"
+      },
+      "new": {
+        "headline": "化妆台配什么色？",
+        "subtitle": "浅粉包装搭白瓷，深浅刚好"
+      },
+      "primary": "浅粉包装",
+      "angle": "",
+      "review_ids": [
+        "932ffae3c6371b6b"
+      ],
+      "concern": "化妆台上不同产品不好辨认",
+      "motive": "用柔和配色区分日常用品",
+      "choice": "日常对话",
+      "trial": "设计叙事",
+      "cases": [
+        "AD022",
+        "AD021"
+      ],
+      "scores": {
+        "日常对话": 16,
+        "设计叙事": 16,
+        "原稿": 13,
+        "产品说明": 12
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B034",
+      "category": "唇妆",
+      "old": {
+        "headline": "唇色入礼盒",
+        "subtitle": "把挑给她的颜色，留到开盒时揭晓"
+      },
+      "new": {
+        "headline": "唇色入礼盒",
+        "subtitle": "把挑给她的颜色，留到开盒时揭晓"
+      },
+      "primary": "礼盒外观",
+      "angle": "",
+      "review_ids": [
+        "05ff98b3f64b2ed7"
+      ],
+      "concern": "送礼想确认拆开时的观感",
+      "motive": "让收礼人有开盒的惊喜",
+      "choice": "原稿",
+      "trial": "产品说明",
+      "cases": [
+        "AD020",
+        "AD019"
+      ],
+      "scores": {
+        "原稿": 18,
+        "产品说明": 17,
+        "设计叙事": 16,
+        "日常对话": 13
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B035",
+      "category": "彩妆",
+      "old": {
+        "headline": "长柄刷头",
+        "subtitle": "握点往后移，镜中看清刷尖"
+      },
+      "new": {
+        "headline": "握点往后移",
+        "subtitle": "长柄刷头，镜中更好看清落笔处"
+      },
+      "primary": "长柄刷头",
+      "angle": "握笔",
+      "review_ids": [
+        "c929af114b08659a"
+      ],
+      "concern": "握刷时担心手挡住镜子",
+      "motive": "留出调整握位的空间",
+      "choice": "消费场景",
+      "trial": "产品说明",
+      "cases": [
+        "AD023",
+        "AD024"
+      ],
+      "scores": {
+        "消费场景": 17,
+        "产品说明": 15,
+        "日常对话": 15,
+        "原稿": 13,
+        "设计叙事": 11
+      },
+      "ad_delta": -0.0803
+    },
+    {
+      "id": "B036",
+      "category": "随行杯",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [],
+      "concern": "担心和手边的东西不搭",
+      "motive": "选择时更有把握",
+      "choice": "",
+      "trial": "",
+      "cases": [],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B037",
+      "category": "音箱",
+      "old": {
+        "headline": "书架也能放音乐",
+        "subtitle": "方正书格，配圆形箱体"
+      },
+      "new": {
+        "headline": "书架也能放音乐",
+        "subtitle": "方正书格，配圆形箱体"
+      },
+      "primary": "圆形箱体",
+      "angle": "",
+      "review_ids": [
+        "e754eac8c76b3a11"
+      ],
+      "concern": "书架上直线太多",
+      "motive": "让音箱融入室内陈设",
+      "choice": "日常对话",
+      "trial": "日常对话",
+      "cases": [
+        "AD008",
+        "AD007"
+      ],
+      "scores": {
+        "原稿": 16,
+        "日常对话": 15,
+        "设计叙事": 13,
+        "产品说明": 12
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B038",
+      "category": "小零食",
+      "old": {
+        "headline": "多种口味，同桌分享",
+        "subtitle": "每个人都挑一份喜欢的"
+      },
+      "new": {
+        "headline": "多种口味，同桌分享",
+        "subtitle": "每个人都挑一份喜欢的"
+      },
+      "primary": "多种口味可选",
+      "angle": "口味选择",
+      "review_ids": [
+        "e065aeae942ece1f"
+      ],
+      "concern": "一起买零食，大家口味不同",
+      "motive": "分享时各选喜欢的一味",
+      "choice": "设计叙事",
+      "trial": "",
+      "cases": [
+        "AD046",
+        "AD045"
+      ],
+      "scores": {
+        "设计叙事": 28,
+        "日常对话": 22,
+        "产品说明": 21,
+        "消费场景": 20,
+        "原稿": 19
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B039",
+      "category": "香水",
+      "old": {
+        "headline": "瓶颈上的蝴蝶结",
+        "subtitle": "连同瓶身一起，送出一份心意"
+      },
+      "new": {
+        "headline": "瓶颈上的蝴蝶结",
+        "subtitle": "连同瓶身一起，送出一份心意"
+      },
+      "primary": "蝴蝶结",
+      "angle": "梳妆台",
+      "review_ids": [
+        "0522cd0a0934a4c4"
+      ],
+      "concern": "想知道瓶子放在梳妆台上的观感",
+      "motive": "用瓶身细节搭配日常陈设",
+      "choice": "原稿",
+      "trial": "",
+      "cases": [
+        "AD017",
+        "AD018"
+      ],
+      "scores": {
+        "原稿": 15,
+        "产品说明": 12,
+        "设计叙事": 11,
+        "日常对话": 8
+      },
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B040",
+      "category": "充电器",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [],
+      "concern": "担心和手边的东西不搭",
+      "motive": "选择时更有把握",
+      "choice": "",
+      "trial": "",
+      "cases": [],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B041",
+      "category": "手提包",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [
+        "91162c1d135eb35d",
+        "6fde5d7a283bf279"
+      ],
+      "concern": "想给简单造型增加一个焦点",
+      "motive": "出游的好心情",
+      "choice": "",
+      "trial": "",
+      "cases": [
+        "AD031",
+        "AD032"
+      ],
+      "scores": {},
+      "ad_delta": 0.0
+    },
+    {
+      "id": "B042",
+      "category": "运动裤",
+      "old": null,
+      "new": null,
+      "primary": "",
+      "angle": "",
+      "review_ids": [
+        "1f69a7c4e0140fd9"
+      ],
+      "concern": "一个人容易把锻炼拖到明天",
+      "motive": "一起动起来的动力",
+      "choice": "",
+      "trial": "",
+      "cases": [
+        "AD027",
+        "AD028"
+      ],
+      "scores": {},
+      "ad_delta": 0.0
+    }
+  ]
+}

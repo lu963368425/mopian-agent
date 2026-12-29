@@ -1,0 +1,105 @@
+{
+  "inputs": {
+    "gallery": {
+      "visual-library.sqlite3": "63fe63ae40dca96d163251af28ee63def2fcba1e4f4715a62e80bedf130c8aff",
+      "semantic-v1.npz": "d563c1ebb4138faaab54e67d27779b0502d7ee89a17428a1297420c49c44e266",
+      "design-ocr-v1.json": "d0ed3fda2b07772aa009b4e4fb101166e2c9ca2017a07d375661f821606eee90"
+    },
+    "suites": [
+      "f75dbe05f7e4067ae4744cee4335869639b3b038bd52bb759a4167b3ac8d9589",
+      "a411b959179edc1d0e2e4b33ede4026c83cd50313f988c12cbf5885c0121bb24"
+    ],
+    "prompt": "请参考本地双库，帮我制作一套商品展示图。"
+  },
+  "mode": "offline",
+  "clip": "clip-b32:6b7c523703ae26e39be4b03774966f8571c7f523:rgb-pad224-v1",
+  "paired": "siglip2-pad256+dino2-cls-pad224-v1:5858448aa7cac212c0a2eea67fbb5ec315c8d5a98d710431387e3c009fb127c0",
+  "protocol": "P21 gallery, original holdout rules, top-5 category precision, fixed denominator",
+  "arms": {
+    "clip": "7b55f9e6920fafd2c33e159236ef4b6722c99b4f0a902fcc50145c4fd94b7252",
+    "rrf": "91ca9f0203d469f899a9d4c07b5a0d40be848ad40c52288dfe670a526935c567"
+  },
+  "cases_sha256": "8f46b77bfd55ffb782330cae6a28322a78996e3f227d0e30c45c171d20c16630",
+  "metrics": {
+    "P": {
+      "clip": {
+        "count": 100,
+        "identified": 100,
+        "subject": 499,
+        "subject_missing": 0,
+        "design": 498,
+        "design_missing": 0,
+        "median_tool_seconds": 2.033,
+        "nonempty_ocr": 0
+      },
+      "rrf": {
+        "count": 100,
+        "identified": 100,
+        "subject": 500,
+        "subject_missing": 0,
+        "design": 498,
+        "design_missing": 0,
+        "median_tool_seconds": 2.625,
+        "nonempty_ocr": 73
+      },
+      "identified_changes": {
+        "up": 0,
+        "down": 0
+      },
+      "subject_changes": {
+        "up": 1,
+        "down": 0,
+        "first": 46,
+        "membership": 83,
+        "new_images": 144
+      },
+      "design_changes": {
+        "up": 0,
+        "down": 0,
+        "first": 59,
+        "membership": 89,
+        "new_images": 150
+      }
+    },
+    "B": {
+      "clip": {
+        "count": 42,
+        "identified": 39,
+        "subject": 195,
+        "subject_missing": 0,
+        "design": 193,
+        "design_missing": 0,
+        "median_tool_seconds": 2.228,
+        "nonempty_ocr": 0
+      },
+      "rrf": {
+        "count": 42,
+        "identified": 40,
+        "subject": 200,
+        "subject_missing": 0,
+        "design": 197,
+        "design_missing": 0,
+        "median_tool_seconds": 2.135,
+        "nonempty_ocr": 33
+      },
+      "identified_changes": {
+        "up": 1,
+        "down": 0
+      },
+      "subject_changes": {
+        "up": 1,
+        "down": 0,
+        "first": 14,
+        "membership": 34,
+        "new_images": 57
+      },
+      "design_changes": {
+        "up": 1,
+        "down": 1,
+        "first": 24,
+        "membership": 37,
+        "new_images": 68
+      }
+    }
+  }
+}

@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>墨片 · 商品卖点实测</title>
+    <style>
+      :root {
+        --ink: #162e33;
+        --muted: #506664;
+        --bg: #f3f4ef;
+        --line: #d5dfd8;
+        --green: #066a57;
+        --loss: #a7452c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: var(--ink);
+        background: var(--bg);
+        margin: 0;
+        font:
+          16px/1.62 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1480px;
+        margin: auto;
+        padding: 26px 3% 46px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(25px, 3.2vw, 44px);
+        letter-spacing: -0.035em;
+        line-height: 1.25;
+        margin: 12px 0 6px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      p,
+      small {
+        color: var(--muted);
+      }
+      small {
+        font-size: 14px;
+      }
+      header,
+      .row,
+      nav,
+      .menu {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      .row {
+        justify-content: space-between;
+      }
+      .eyebrow {
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        font-weight: 700;
+        color: var(--green);
+      }
+      a,
+      button {
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        padding: 9px 16px;
+        display: inline-block;
+        color: var(--green);
+        background: white;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+      }
+      .primary,
+      button[aria-pressed="true"] {
+        color: white;
+        background: #105346;
+        border-color: #105346;
+      }
+      a:hover,
+      button:hover {
+        box-shadow: 0 0 0 2px #75c8b3;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #d98250;
+        outline-offset: 2px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-block: 1px solid #b8ccc3;
+        padding: 19px 0;
+        gap: 14px;
+        margin: 22px 0 16px;
+      }
+      .metric {
+        border-left: 3px solid #7fa99c;
+        padding-left: 16px;
+      }
+      .metric b {
+        display: block;
+        font-weight: 660;
+        letter-spacing: -0.025em;
+        font-size: clamp(18px, 2vw, 30px);
+      }
+      .metric small {
+        display: block;
+      }
+      .metric:nth-child(2) {
+        border-color: #c5795a;
+      }
+      .menu {
+        margin: 18px 0 12px;
+        gap: 6px;
+      }
+      .menu button {
+        border-radius: 8px;
+        padding: 7px 13px;
+        background: transparent;
+        border-color: transparent;
+      }
+      .menu [aria-pressed="true"] {
+        color: #fff;
+        background: #11644f;
+      }
+      .menu a {
+        margin-left: auto;
+        background: transparent;
+        border: 0;
+        font-size: 15px;
+      }
+      #gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+      article,
+      .paper {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 19px;
+        border-radius: 16px;
+        min-width: 0;
+      }
+      article .row {
+        gap: 3px;
+      }
+      .up {
+        color: var(--green);
+      }
+      .down {
+        color: var(--loss);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 12px 0 4px;
+      }
+      .pic {
+        min-width: 0;
+      }
+      .pic button {
+        padding: 0;
+        border: 0;
+        width: 100%;
+        display: block;
+        cursor: zoom-in;
+        overflow: hidden;
+        margin: 4px 0 9px;
+      }
+      .pic img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+      }
+      .pic b {
+        font-size: 18px;
+        display: block;
+        line-height: 1.4;
+      }
+      .pic p {
+        margin-top: 4px;
+        font-size: 15px;
+      }
+      .evidence {
+        display: block;
+        border-top: 1px solid #e4ebe5;
+        margin-top: 12px;
+        padding-top: 8px;
+        color: var(--green);
+      }
+      .paper {
+        margin-top: 20px;
+        padding: 24px;
+      }
+      .paper p {
+        margin-top: 8px;
+      }
+      .paper .row {
+        align-items: baseline;
+      }
+      .tag {
+        color: var(--green);
+        font-size: 14px;
+        font-weight: 600;
+        background: #eff7f2;
+        border-radius: 6px;
+        padding: 4px 9px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+      }
+      th,
+      td {
+        padding: 12px 12px 12px 0;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid #e1e9e2;
+      }
+      th {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #live {
+        scroll-margin-top: 12px;
+      }
+      #liveRows article {
+        padding: 20px 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        margin-top: 15px;
+      }
+      #liveRows .pic {
+        background: #f5f6f3;
+        padding: 16px;
+        border-radius: 12px;
+      }
+      #liveRows .pic:last-child {
+        background: #eff7f3;
+      }
+      #liveRows .pic b {
+        margin-top: 6px;
+        font-size: clamp(18px, 2vw, 25px);
+      }
+      #liveRows .pic small:last-child {
+        display: block;
+        margin-top: 12px;
+      }
+      #liveRows summary {
+        padding: 10px 0 0;
+        color: var(--green);
+        cursor: pointer;
+      }
+      #liveRows td:first-child {
+        white-space: normal;
+        min-width: 146px;
+      }
+      @media (max-width: 660px) {
+        #liveRows .pair {
+          grid-template-columns: 1fr;
+        }
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      dialog {
+        background: none;
+        padding: 0;
+        border: none;
+        max-width: 95vw;
+      }
+      dialog img {
+        display: block;
+        width: min(94vw, 88vh);
+        border-radius: 16px;
+      }
+      dialog::backdrop {
+        background: #112423ed;
+      }
+      footer {
+        font-size: 14px;
+        margin-top: 15px;
+        line-height: 1.8;
+        color: #526764;
+      }
+      @media (max-width: 910px) {
+        #gallery {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .metric b {
+          font-size: 22px;
+        }
+        .menu {
+          gap: 4px;
+        }
+        .menu a {
+          margin: 0;
+        }
+        .paper {
+          padding: 17px;
+        }
+      }
+      @media (max-width: 530px) {
+        main {
+          padding: 15px 10px;
+        }
+        .metric {
+          padding-left: 9px;
+        }
+        .metric b {
+          font-size: 18px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+        article {
+          padding: 12px;
+        }
+        .pair {
+          gap: 9px;
+        }
+        .pic b {
+          font-size: 16px;
+        }
+        .pic p,
+        small {
+          font-size: 13px;
+        }
+        nav a,
+        .menu button {
+          font-size: 14px;
+          padding: 7px 9px;
+        }
+        .menu a {
+          width: 100%;
+          padding: 3px 0;
+        }
+        .stats {
+          gap: 12px;
+        }
+        .paper p,
+        header p {
+          font-size: 14px;
+        }
+        h3 {
+          font-size: 16px;
+        }
+        .row small {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">墨片　/　文案实验　　P6 → P7</div>
+          <h1>哪一句更能帮顾客做选择？</h1>
+          <p>42 款商品 · 同一批底图、提示词与知识快照 · 168 张离线成图</p>
+        </div>
+        <nav>
+          <a href="#live">三款实测 ↓</a><a href="report.html">逐款查看套图 ↗</a
+          ><a class="primary" href="blind.html" target="_blank" rel="noopener"
+            >开始匿名盲测 ↗</a
+          >
+        </nav>
+      </header>
+      <div class="stats" id="metrics"></div>
+      <p id="finding"></p>
+      <div class="menu" id="tabs">
+        <a href="#people">人工盲测与模型实测 ↓</a>
+      </div>
+      <div id="gallery"></div>
+      <section class="paper" id="people">
+        <div class="row">
+          <h2>人工盲测</h2>
+          <span class="tag" id="n"></span>
+        </div>
+        <p>
+          建议先让评审者单独打开
+          blind.html。两版文案使用相同的商品白底图和排版，避免背景差异干扰。问卷隐藏版本和评分，随机打乱商品与左右顺序。每组只比较有变化的文案。
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>评价维度</th>
+                <th>偏好 P6</th>
+                <th>偏好 P7</th>
+                <th>差不多</th>
+                <th>都不选</th>
+              </tr>
+            </thead>
+            <tbody id="votes"></tbody>
+          </table>
+        </div>
+        <p id="peopleNote"></p>
+      </section>
+      <section class="paper" id="live">
+        <div class="row">
+          <h2>真实模型 · 独立小样</h2>
+          <span class="tag" id="liveTitle"></span>
+        </div>
+        <p id="liveInfo"></p>
+        <div id="liveRows"></div>
+        <p id="liveNote"></p>
+      </section>
+      <footer>
+        每组右上角显示卖点图内部评分变化，满分 5
+        分。广告图均分统计场景、卖点、细节三个位置。<span id="equal"></span
+        ><br />本批用于开发和回归，曾用于检查评分规则。匿名盲测评估主观意愿，不能代表真实平台点击率或购买转化率。
+      </footer>
+    </main>
+    <dialog id="zoom" aria-label="查看原图，点击关闭">
+      <img id="large" alt="商品卖点大图" />
+    </dialog>
+    <script>
+      const data = __DATA__,
+        $ = (id) => document.getElementById(id),
+        m = data.summary;
+      const el = (p, t, text, cls) => {
+        let x = document.createElement(t);
+        if (cls) x.className = cls;
+        if (text != null) x.textContent = text;
+        p.append(x);
+        return x;
+      };
+      const metric = (label, value) => {
+        const n = el($("metrics"), "div", null, "metric");
+        el(n, "small", label);
+        el(n, "b", value);
+      };
+      const num = (v, n = 4) => v.toFixed(n),
+        score = (k) => m[k].roles.feature;
+      const changed = data.cases.filter((r) => r.changed),
+        same = data.cases.filter((r) => !r.changed && r.values[1].text),
+        empty = data.cases.filter((r) => !r.values[1].text);
+      metric("卖点图均分", num(score("old")) + " → " + num(score("new")));
+      metric("广告图均分", num(m.old.ad) + " → " + num(m.new.ad));
+      metric(
+        "提升 / 持平 / 下降",
+        m.improved +
+          " / " +
+          (m.size - m.improved - m.declined) +
+          " / " +
+          m.declined,
+      );
+      metric("实物来源检查", m.new.passed + " / 168");
+      $("equal").textContent =
+        "与 P6 文件完全相同的有白底图 " +
+        data.equal.white +
+        " 张、场景图 " +
+        data.equal.scene +
+        " 张、细节图 " +
+        data.equal.detail +
+        " 张。卖点图变化可能触发整套重排。";
+      $("finding").textContent =
+        data.cases.filter((x) => x.tried).length +
+        " 款有定向改稿通过核验，" +
+        data.cases.filter((x) => x.edit).length +
+        " 款最终采用改写稿。其余变化来自原有候选重新排序及试排。";
+      const groups = [
+        ["文案变化", changed],
+        ["保留原稿", same],
+        ["未加卖点文字", empty],
+      ];
+      function render(i) {
+        for (const [j, b] of [
+          ...$("tabs").querySelectorAll("button"),
+        ].entries())
+          b.setAttribute("aria-pressed", String(i === j));
+        $("gallery").replaceChildren();
+        for (const r of groups[i][1]) {
+          const box = el($("gallery"), "article"),
+            head = el(box, "div", null, "row");
+          el(head, "h3", r.id + "　" + r.category);
+          const delta = r.values[1].ad - r.values[0].ad;
+          el(
+            head,
+            "small",
+            "卖点图 " + (delta > 0 ? "+" : "") + num(delta),
+            delta > 0 ? "up" : delta < 0 ? "down" : "",
+          );
+          const pair = el(box, "div", null, "pair");
+          r.values.forEach((v, j) => {
+            const col = el(pair, "div", null, "pic");
+            el(
+              col,
+              "small",
+              (j ? "P7" : "P6") + "　" + num(v.ad, 2) + " / 5",
+              j ? "up" : "",
+            );
+            const btn = el(col, "button"),
+              img = el(btn, "img");
+            img.src = (j ? "" : "../p6-consumer/") + r.id + "/feature.jpg";
+            img.alt = r.category + (j ? " P7" : " P6");
+            btn.onclick = () => {
+              $("large").src = img.src;
+              $("zoom").showModal();
+            };
+            el(col, "b", v.text?.headline || "实物展示");
+            el(col, "p", v.text?.subtitle || "");
+          });
+          el(
+            box,
+            "small",
+            r.fact
+              ? "本品依据 · " +
+                  r.fact +
+                  "　 /　" +
+                  (r.edit || r.choice || "维持实物展示")
+              : "无可确认的差异化卖点，保留实物",
+            "evidence",
+          );
+        }
+      }
+      groups.forEach(([label, rows], i) => {
+        let b = document.createElement("button");
+        b.textContent = label + " " + rows.length;
+        b.onclick = () => render(i);
+        $("tabs").insertBefore(b, $("tabs").querySelector("a"));
+      });
+      render(0);
+      $("zoom").onclick = () => $("zoom").close();
+      const human = data.human;
+      $("n").textContent =
+        human.sessions + " 份答卷 · " + human.responses + " 组有效选择";
+      for (const [key, label] of Object.entries({
+        buy: "想点进商品页",
+        proof: "理由更可信",
+        voice: "读起来更自然",
+      })) {
+        const tr = el($("votes"), "tr");
+        el(tr, "td", label);
+        for (const k of ["old", "new", "tie", "neither"])
+          el(tr, "td", human.responses ? human.axes[key][k] || 0 : "—");
+      }
+      $("peopleNote").textContent = human.responses
+        ? "同一会话的重复文件不能重复计票。这里统计作品对数，未按人群加权。"
+        : "暂未导入真人答卷。内部评分、模拟响应与模型审稿均不计入人票。";
+      const pilot = data.live;
+      if (!pilot?.new.length) {
+        $("liveTitle").textContent = "暂无本轮记录";
+        $("liveInfo").textContent =
+          "P6 的三款商品均未采用视觉新稿。42 款离线回归不包含真实模型请求，无法由此推算线上采用率。";
+      } else {
+        const rate = (v) =>
+          v.rate == null ? "无有效样本" : v.selected + "/" + v.eligible;
+        const now = pilot.adoption.new;
+        $("liveTitle").textContent =
+          "有效视觉稿采用　P6 " +
+          rate(pilot.adoption.old) +
+          " → P7 " +
+          rate(now);
+        $("liveInfo").textContent =
+          "P7 智谱视觉返回候选 " +
+          now.returned +
+          "/" +
+          now.attempts +
+          " 款，DeepSeek 独立评审完成 " +
+          now.reviewed +
+          "/" +
+          now.attempts +
+          " 款。" +
+          (now.eligible
+            ? "采用率仅统计返回视觉候选并完成评审的商品。"
+            : "缺少可评估的视觉候选，无法计算采用率。") +
+          " 以下两版均使用 P7 同一轮的匿名评分，依次为辨识度、购买理由、自然度，各项满分 3 分。";
+        if (pilot.previous_429 != null) {
+          const ok = pilot.new.filter((r) => r.transport_ok).length;
+          const n429 = pilot.new.filter((r) => r.status === 429).length;
+          const received = pilot.new.reduce((n, r) => n + r.lines.length, 0);
+          const kept = pilot.new.reduce((n, r) => n + r.finalists, 0);
+          $("liveInfo").textContent =
+            "智谱 HTTP 429　首次 " +
+            pilot.previous_429 +
+            " 次 → 本轮 " +
+            n429 +
+            " 次。首次未留业务码，历史原因无法追溯。本轮视觉接口成功 " +
+            ok +
+            "/" +
+            now.attempts +
+            " 次，共解析 " +
+            received +
+            " 条稿件，独立评审后保留 " +
+            kept +
+            " 条，最终采用 " +
+            now.selected +
+            " 款。" +
+            $("liveInfo").textContent;
+        }
+        const same = (a, b) =>
+          !!a && !!b && a.headline === b.headline && a.subtitle === b.subtitle;
+        const source = (v) =>
+          v.model
+            ? v.edited
+              ? "视觉稿改写"
+              : "视觉原稿"
+            : v.choice
+              ? "本地 · " + v.choice
+              : "未选稿";
+        for (const row of pilot.new) {
+          const old = pilot.old.find((r) => r.id === row.id);
+          const box = el($("liveRows"), "article"),
+            head = el(box, "div", null, "row");
+          el(
+            head,
+            "h3",
+            row.id +
+              "　" +
+              row.category +
+              "　·　" +
+              (same(old.copy, row.copy) ? "保留原稿" : "更新文案"),
+          );
+          el(
+            head,
+            "small",
+            (row.status
+              ? "智谱 HTTP " +
+                row.status +
+                (row.business_code ? " / " + row.business_code : "")
+              : "智谱 " + row.writing) +
+              "　·　" +
+              row.review,
+            row.status ? "down" : "",
+          );
+          const pair = el(box, "div", null, "pair");
+          for (const [version, item] of [
+            ["P6", old],
+            ["P7", row],
+          ]) {
+            const pic = el(pair, "div", null, "pic");
+            el(pic, "small", version + "　" + source(item));
+            el(pic, "b", item.copy?.headline || "—");
+            el(pic, "p", item.copy?.subtitle || "");
+            const rated = row.scores.find((v) => same(v.copy, item.copy));
+            el(
+              pic,
+              "small",
+              rated
+                ? "辨识度 " +
+                    rated.grades[0] +
+                    "　购买理由 " +
+                    rated.grades[1] +
+                    "　自然度 " +
+                    rated.grades[2]
+                : "本轮无对应评分",
+            );
+          }
+          if (row.lines?.length) {
+            const raw = el(box, "details");
+            const reasons = Object.entries(row.checked)
+              .map(([label, n]) => label + " " + n + " 条")
+              .join("，");
+            el(
+              raw,
+              "summary",
+              "查看智谱原稿 " +
+                row.lines.length +
+                " 条　·　" +
+                (reasons || "初筛通过 " + row.accepted + " 条"),
+            );
+            for (const line of row.lines) el(raw, "p", line);
+            if (row.verified.length) {
+              el(raw, "b", "通过初筛的视觉稿");
+              for (const pair of row.verified)
+                el(raw, "p", pair.headline + "｜" + pair.subtitle);
+            }
+          }
+          if (!row.scores.length) continue;
+          const list = el(box, "details");
+          el(
+            list,
+            "summary",
+            "查看 P7 通过审核的 " + row.scores.length + " 条候选及综合排序",
+          );
+          const grid = el(el(list, "div", null, "scroll"), "table");
+          const titles = el(el(grid, "thead"), "tr");
+          for (const h of [
+            "标题与副句",
+            "来源",
+            "辨识度",
+            "购买理由",
+            "自然度",
+            "综合分",
+          ])
+            el(titles, "th", h);
+          const body = el(grid, "tbody");
+          for (const item of row.scores) {
+            const tr = el(body, "tr");
+            const label = el(tr, "td");
+            el(label, "b", item.copy.headline);
+            el(label, "p", item.copy.subtitle);
+            for (const val of [item.choice, ...item.grades, item.total])
+              el(tr, "td", String(val));
+          }
+          el(
+            list,
+            "small",
+            "综合分包含本地规则和加权的评审分，仅用于同一商品内的选稿。",
+          );
+        }
+        $("liveNote").textContent =
+          "P7 记录到 " +
+          pilot.tokens.toLocaleString("zh-CN") +
+          " token。" +
+          (pilot.known_cost == null
+            ? ""
+            : "已知用量按项目价格估算 ¥" + pilot.known_cost + "。") +
+          (pilot.unpriced
+            ? "另有 " + pilot.unpriced + " 次请求费用未知。"
+            : "") +
+          "未调用生图。模型分数不能替代消费者投票。";
+      }
+    </script>
+  </body>
+</html>

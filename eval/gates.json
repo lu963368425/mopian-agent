@@ -1,0 +1,12 @@
+{
+  "count": 100,
+  "min_success": 1.0,
+  "max_drop": {
+    "subject": 0.02,
+    "design": 0.02,
+    "consistency": 0.01,
+    "aesthetic": 0.05
+  },
+  "max_render_p95_ratio": 1.25,
+  "max_api_cny": 0
+}

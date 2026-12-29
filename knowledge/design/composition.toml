@@ -1,0 +1,93 @@
+version = "v1"
+
+[[card]]
+id = "slim"
+role = "craft"
+aspect = "tall"
+scale = 92
+split = 53
+lift = 0
+typeface = "bold"
+light_axis = "diagonal"
+title = "修长包装"
+tags = "竖版 高挑 包装 瓶身"
+guidance = "沿长边放大完整主体，标题分行置于另一侧，保留上下封口。"
+
+[[card]]
+id = "wide"
+role = "craft"
+aspect = "wide"
+scale = 91
+split = 63
+lift = -2
+typeface = "bold"
+light_axis = "window"
+title = "宽幅横陈"
+tags = "横版 横向 长条"
+guidance = "主海报优先上下分区，标题靠上，按实物宽度确定缩放。"
+
+[[card]]
+id = "balanced"
+role = "craft"
+aspect = "square"
+scale = 87
+split = 59
+lift = -1
+typeface = "serif"
+light_axis = "halo"
+title = "环形聚焦"
+tags = "方形 居中 轮廓"
+guidance = "让柔光落在主体后方，标题与商品之间留出清晰间距。"
+
+[[card]]
+id = "contrast"
+role = "craft"
+aspect = "any"
+scale = 91
+split = 54
+lift = 3
+typeface = "bold"
+light_axis = "diagonal"
+title = "大字节奏"
+tags = "大字 大标题 对比 醒目 撞色 海报"
+guidance = "用较粗的短标题形成视觉重心，副标题让出空间。"
+
+[[card]]
+id = "quiet"
+role = "craft"
+aspect = "any"
+scale = 81
+split = 57
+lift = 1
+typeface = "serif"
+light_axis = "window"
+title = "柔光留白"
+tags = "极简 清淡 留白 优雅 文艺 柔和"
+guidance = "收敛标题与装饰范围，以柔和窗光拉开空间层次。"
+
+[[card]]
+id = "close"
+role = "craft"
+aspect = "any"
+scale = 86
+split = 52
+lift = -3
+typeface = "bold"
+light_axis = "halo"
+title = "细节优先"
+tags = "特写 放大 细节 近看 局部"
+guidance = "标题上移给实拍细节留出窗口，保护局部和完整主体之间的间隔。"
+
+[[card]]
+id = "serve"
+role = "craft"
+aspect = "tall"
+scale = 89
+split = 51
+lift = -2
+typeface = "bold"
+light_axis = "diagonal"
+title = "实拍配盘"
+tags = "散装实拍 陶盘 纸船 托盘"
+guidance = "盘或纸船放在标题下方，只陈列已通过校验的实物。"
+loose = true

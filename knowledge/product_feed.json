@@ -1,0 +1,524 @@
+[
+  {
+    "source": {
+      "category": "小零食",
+      "sku": "annies:92352764",
+      "page": "https://www.target.com/p/-/A-92352764"
+    },
+    "captured": 1798295217,
+    "spec": [],
+    "detail": [
+      "水果味",
+      "多种口味",
+      "小袋",
+      "饼干"
+    ],
+    "reviews": []
+  },
+  {
+    "source": {
+      "category": "香水",
+      "sku": "arden:2656206",
+      "page": "https://www.ulta.com/p/eternal-aura-eau-de-parfum-pimprod2057715"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "花香调",
+      "玫瑰香调",
+      "甜香调",
+      "香水"
+    ],
+    "detail": [
+      "花香调",
+      "香水"
+    ],
+    "reviews": [
+      {
+        "digest": "a587bf41602791e8e2e41a26737ff90a518b69c836345da04e577de5f7a6a9d1",
+        "topics": [
+          "梳妆台"
+        ],
+        "sentiment": "neutral"
+      },
+      {
+        "digest": "c4cc4ecef28ee731588cdb10f080f3d8afb0575259041e7d1e2be7141ebdbba1",
+        "topics": [
+          "梳妆台"
+        ],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "1c233572482ce3a409272dc0b3382f4837f2013f05ca27f48e804d1eb4a268f8",
+        "topics": [
+          "梳妆台"
+        ],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "afd24b7d7e4ba06415fdb22b1e36f820d69551e321ce18c0a52fc2c8df5615f0",
+        "topics": [],
+        "sentiment": "neutral"
+      },
+      {
+        "digest": "d77464c9e0bad07bd71769afef3cd3e2954dc10e8dde2cf7cb7a58fba0965408",
+        "topics": [],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "护肤品",
+      "sku": "bubble:2610161",
+      "page": "https://www.ulta.com/p/slam-dunk-hydrating-moisturizer-pimprod2035460?sku=2610161"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "保湿霜",
+      "敏感肌分类",
+      "干性肤质分类"
+    ],
+    "detail": [
+      "保湿霜",
+      "日常护理"
+    ],
+    "reviews": [
+      {
+        "digest": "8e5ad2f7eba66b6f87e07f7179c92e8ae8e9498d5d72ee2020fca1b92fcaab10",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "41113d898b6d8ff8a5afd62097607ddd6635e3f5fb7b5e008eee7da49378ee04",
+        "topics": [
+          "包装辨认"
+        ],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "3bf678d6113df1ff52bad8a13986a2e6192feacdcdb224a0656917803a85e1cf",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "abaa9079cfd6a22f784543000fb2279ac841a5b8c818be27ce83fa8e0eda9af5",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "1ec7b51ea58ada98edf30781ef42a748dca4f4334e8bec93083fc67b2eed39e8",
+        "topics": [],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "护肤品",
+      "sku": "bubble:2640129",
+      "page": "https://www.ulta.com/p/power-wave-super-hydrating-moisturizer-pimprod2052289?sku=2640129"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "保湿霜",
+      "敏感肌分类",
+      "干性肤质分类"
+    ],
+    "detail": [
+      "保湿霜",
+      "干性肤质分类"
+    ],
+    "reviews": [
+      {
+        "digest": "7ab695026c3db3af76f06b51c47f42de095200ccf800ec80c4ddfcae77b9957c",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "452af20922bafd1b15049146e3e6e71822cc11db08278160a4ac4e251ce55c63",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "a1e8a697a5e8d5edb506e28f458e1bd7ab94456e8825fc2b4748e36f6444fa29",
+        "topics": [],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "d641f98e567971928eda64befb64b69ebfdbc041ab32802ca909881bfca7d5f0",
+        "topics": [],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "7cc748ce35dd1211541deb15d51869d4873d7ff1715a48a758207fc85abc4e78",
+        "topics": [],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "唇妆",
+      "sku": "clinique:2153395",
+      "page": "https://www.ulta.com/p/almost-lipstick-xlsImpprod10792007?sku=2153395"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "紫色系",
+      "红色系",
+      "透色"
+    ],
+    "detail": [
+      "唇妆",
+      "透色"
+    ],
+    "reviews": [
+      {
+        "digest": "c132fa01770e28e00df372ddcb0666fefa665b0128a15a2dd0632db55d7358e8",
+        "topics": [
+          "试色"
+        ],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "39d7317b441172fb34011d75ec0417ecd08f376f328d0fcd9f969b3e256ade49",
+        "topics": [],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "9f6720c6ceefe3dc1761a7a9f72f99bb44315cab25430d2c64463a398577a0c5",
+        "topics": [
+          "试色"
+        ],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "52e1f8f9334b5c5581c29feaf4849606760f339efa47d6dab511766b1dc4f518",
+        "topics": [],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "ab3dcb6d59b8d4c67cd128dea20f1b52897be7b596888b5a57eb0dd00df6b6ab",
+        "topics": [
+          "试色"
+        ],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "香水",
+      "sku": "dior:2643924",
+      "page": "https://www.ulta.com/p/miss-dior-essence-pimprod2053866?sku=2643924"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "花香调",
+      "香水"
+    ],
+    "detail": [
+      "茉莉香调"
+    ],
+    "reviews": [
+      {
+        "digest": "5b8788a9cdd5ca2d5dae1cc37aac3786596bf6efd3f2f7a2cbffc575ea7bed05",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "129e41527367a79ce4807b4cef11cf62fa516b3f45d34c7597d0be62bb027b4f",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "6083cdcb0284d307d40f29c382bafc655cde984a42b2649601af9e4d2fb7b64e",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "40617e9b4fdd486bf1a10b9b8648be6977dac6dc075a7079ab3e02a26debd556",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "4c335a0e4fd131cf72a0e3ea6a820fbb179b310998aebef8560c49a6f92a7ca8",
+        "topics": [],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "香水",
+      "sku": "dior:2658950",
+      "page": "https://www.ulta.com/p/miss-dior-eau-de-parfum-pimprod2060794?sku=2658950"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "花香调",
+      "玫瑰香调",
+      "甜香调",
+      "香水"
+    ],
+    "detail": [],
+    "reviews": [
+      {
+        "digest": "130520f468aa228c7ff176c557062e6ae5fbdbd9d78bd67d5aa6322e719689af",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "b00f97bdd4c38625689080cb16b4662ea49fb3d121c19affa6fddd6466fcf146",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "017132af80dfd3184350472bb0e9142181ffb7f6bd749cba96e4e51f295358d9",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "e493977116a782201f6da912374210f03d0f68e7f16f818acde40a307bdd9690",
+        "topics": [
+          "梳妆台"
+        ],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "04463d05c6c76349cf14263eaa19722f043ead0da3e1628011fa5bc3470a8d4d",
+        "topics": [],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "护肤品",
+      "sku": "laroche:2539628",
+      "page": "https://www.ulta.com/p/toleriane-dermallergo-night-moisturizer-sensitive-skin-pimprod2002094?pr_rd_page=10&sku=2539628"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "保湿霜",
+      "敏感肌分类",
+      "干性肤质分类"
+    ],
+    "detail": [
+      "保湿霜",
+      "晚间使用",
+      "面部护理",
+      "敏感肌分类",
+      "干性肤质分类"
+    ],
+    "reviews": [
+      {
+        "digest": "dca6d7d0c5a3acdc3ba7d2955d4d98e0afac2804c02a17e0a7526e3bdc5aaa57",
+        "topics": [
+          "取用量",
+          "包装辨认"
+        ],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "3c8c659e5ea2fda547df574ead1d363af05aa016915b69a483c4533a2a12e463",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "efa25add6b2f707602a69b4edc49b7bf644b4ff06ba210a0fb7b9f5cc06b6c65",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "797f270796418e8d360eb786fd270dcb2e7db387458820321c45f79996cb4198",
+        "topics": [],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "f1aa0c05e6524966d3d4bc3c04a70bc7746603f2679f5eb89446bba39410dbf1",
+        "topics": [],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "水瓶",
+      "sku": "owala:94796991",
+      "page": "https://www.target.com/p/-/A-94796991"
+    },
+    "captured": 1798295217,
+    "spec": [
+      "锁扣",
+      "不锈钢",
+      "水瓶"
+    ],
+    "detail": [
+      "锁扣",
+      "不锈钢",
+      "吸管",
+      "水瓶"
+    ],
+    "reviews": []
+  },
+  {
+    "source": {
+      "category": "水瓶",
+      "sku": "owala:95106159",
+      "page": "https://www.target.com/p/-/A-95106159"
+    },
+    "captured": 1798295217,
+    "spec": [
+      "不锈钢",
+      "吸管"
+    ],
+    "detail": [
+      "锁扣",
+      "不锈钢",
+      "吸管",
+      "水瓶"
+    ],
+    "reviews": []
+  },
+  {
+    "source": {
+      "category": "彩妆",
+      "sku": "realtech:2649110",
+      "page": "https://www.ulta.com/p/blending-crease-brush-pimprod2056749?sku=2649110"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "晕染刷",
+      "刷具"
+    ],
+    "detail": [
+      "眼妆",
+      "晕染刷",
+      "刷具"
+    ],
+    "reviews": [
+      {
+        "digest": "67e45c6f9b82b76d291d9b3cd720a7e716effe18279f0e3431d3a4048be7f6c9",
+        "topics": [
+          "局部上妆"
+        ],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "0e7b2245042352c98a686969363b7c14ba4f919d31196d502b0b3599a55a3c36",
+        "topics": [
+          "局部上妆"
+        ],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "手提包",
+      "sku": "sak:1005576655",
+      "page": "https://www.target.com/p/-/A-1005576655"
+    },
+    "captured": 1798295217,
+    "spec": [
+      "肩带",
+      "拉链"
+    ],
+    "detail": [
+      "肩带",
+      "拉链",
+      "手提包"
+    ],
+    "reviews": []
+  },
+  {
+    "source": {
+      "category": "唇妆",
+      "sku": "smashbox:2306278",
+      "page": "https://www.ulta.com/p/always-on-longwear-matte-liquid-lipstick-xlsImpprod14411007?sku=2306278"
+    },
+    "captured": 1798295133,
+    "spec": [
+      "粉色系",
+      "红色系",
+      "哑光",
+      "液体唇妆"
+    ],
+    "detail": [
+      "唇妆",
+      "哑光",
+      "液体唇妆"
+    ],
+    "reviews": [
+      {
+        "digest": "48a0cc6defa4c10b0f86d1c313e30f7c8b5bee8b7fa167b2187a1e31a24db158",
+        "topics": [
+          "试色"
+        ],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "0f0ed5d2cc700c8151cd5a9515199463172b35d5badc152b89ebad2f60411622",
+        "topics": [
+          "试色"
+        ],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "5d8c69fa22727b54391a4836a41f0c2100d0889cc32d524a4511797c373da474",
+        "topics": [
+          "试色"
+        ],
+        "sentiment": "negative"
+      },
+      {
+        "digest": "370be300c7ab18aea917cb5112d0f0cb483d2ffdfbec7caf96bfd21c5900aa7c",
+        "topics": [],
+        "sentiment": "positive"
+      },
+      {
+        "digest": "3e7d4bfbc61dbf9ddb5575f8d26707d8ce52244f180f3c06609174240d7cd26c",
+        "topics": [
+          "试色"
+        ],
+        "sentiment": "positive"
+      }
+    ]
+  },
+  {
+    "source": {
+      "category": "随行杯",
+      "sku": "stanley:94940699",
+      "page": "https://www.target.com/p/-/A-94940699"
+    },
+    "captured": 1798295255,
+    "spec": [
+      "不锈钢",
+      "吸管"
+    ],
+    "detail": [
+      "不锈钢",
+      "手柄"
+    ],
+    "reviews": []
+  },
+  {
+    "source": {
+      "category": "运动裤",
+      "sku": "target:1011979185",
+      "page": "https://www.target.com/p/-/A-1011979185"
+    },
+    "captured": 1798295217,
+    "spec": [
+      "口袋",
+      "腰头"
+    ],
+    "detail": [
+      "口袋",
+      "腰头",
+      "长裤"
+    ],
+    "reviews": []
+  }
+]

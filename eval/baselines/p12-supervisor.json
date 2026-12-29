@@ -1,0 +1,610 @@
+{
+  "versions": {
+    "p11": {
+      "inputs.json": "c585feb316d6c07b6025af0f5e4588354b3edac8e43acb7f6d6a270a67138ba3",
+      "manifest.json": "bbbb21564687beb017ccd0d5df913ade8aed303084181f1cdef854e03c74416e"
+    },
+    "p12": {
+      "inputs.json": "435593129fc177ccce2a0fab2a9bf28285bf35109155a04c03b2beee4dd84dfd",
+      "manifest.json": "4d086156f8b0b35acb3e8ea391839c941813b8c6fce6d22465a28e63f0b97a29"
+    }
+  },
+  "results": {
+    "all": {
+      "arms": [
+        {
+          "n": 142,
+          "success": 142,
+          "manual": 0,
+          "identified": 0.9859154929577465,
+          "api_cny": 0.0,
+          "unknown_cost": 0,
+          "requests": 0,
+          "tokens": 0,
+          "subject_p1": 0.9859154929577465,
+          "subject_coverage": 1.0,
+          "design_p1": 0.9859154929577465,
+          "design_coverage": 1.0,
+          "subject": 0.9859154929577465,
+          "design": 0.9788732394366197,
+          "consistency": 0.8228805862676056,
+          "aesthetic": 3.7777558685446007,
+          "render": 15.88623028169014,
+          "render_p50": 15.59525,
+          "render_p95": 22.5306,
+          "elapsed": 22.78467394366197,
+          "elapsed_p50": 22.2257,
+          "elapsed_p95": 30.1665,
+          "views": {
+            "scene": {
+              "consistency": 0.8233772605633803,
+              "aesthetic": 3.8407190140845073
+            },
+            "white": {
+              "consistency": 0.8380938661971831,
+              "aesthetic": null
+            },
+            "feature": {
+              "consistency": 0.8142159859154929,
+              "aesthetic": 3.774559154929577
+            },
+            "detail": {
+              "consistency": 0.8158352323943662,
+              "aesthetic": 3.717989436619719
+            }
+          }
+        },
+        {
+          "n": 142,
+          "success": 142,
+          "manual": 0,
+          "identified": 0.9859154929577465,
+          "api_cny": 0.0,
+          "unknown_cost": 0,
+          "requests": 0,
+          "tokens": 0,
+          "subject_p1": 0.9859154929577465,
+          "subject_coverage": 1.0,
+          "design_p1": 0.9859154929577465,
+          "design_coverage": 1.0,
+          "subject": 0.9859154929577465,
+          "design": 0.9788732394366197,
+          "consistency": 0.8228805862676056,
+          "aesthetic": 3.7777558685446007,
+          "render": 21.203578873239437,
+          "render_p50": 20.2551,
+          "render_p95": 30.4418,
+          "elapsed": 30.66802957746479,
+          "elapsed_p50": 30.37095,
+          "elapsed_p95": 41.5899,
+          "views": {
+            "scene": {
+              "consistency": 0.8233772605633803,
+              "aesthetic": 3.8407190140845073
+            },
+            "white": {
+              "consistency": 0.8380938661971831,
+              "aesthetic": null
+            },
+            "feature": {
+              "consistency": 0.8142159859154929,
+              "aesthetic": 3.774559154929577
+            },
+            "detail": {
+              "consistency": 0.8158352323943662,
+              "aesthetic": 3.717989436619719
+            }
+          }
+        }
+      ],
+      "changes": {
+        "subject": {
+          "n": 142,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "design": {
+          "n": 142,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "consistency": {
+          "n": 142,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "aesthetic": {
+          "n": 142,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "render": {
+          "n": 142,
+          "delta": 5.317348591549296,
+          "ci95": [
+            4.533012112676057,
+            6.124011021126761
+          ],
+          "up": 127,
+          "down": 15
+        },
+        "elapsed": {
+          "n": 142,
+          "delta": 7.883355633802817,
+          "ci95": [
+            6.88390568661972,
+            8.873192499999998
+          ],
+          "up": 131,
+          "down": 11
+        }
+      },
+      "steps": 2762,
+      "workers": {
+        "product": 284,
+        "retrieval": 426,
+        "marketing": 568,
+        "visual": 774,
+        "quality": 710
+      },
+      "repaired_sets": 52,
+      "repairs": 64,
+      "routes": 14,
+      "same_images": 568,
+      "same_copy": 142,
+      "same_rank": 142,
+      "misses": {
+        "B015": [
+          "随行杯",
+          "水瓶"
+        ],
+        "B032": [
+          "水瓶",
+          "随行杯"
+        ]
+      },
+      "roles_per_task": {
+        "5": 142
+      }
+    },
+    "normal": {
+      "arms": [
+        {
+          "n": 100,
+          "success": 100,
+          "manual": 0,
+          "identified": 1.0,
+          "api_cny": 0.0,
+          "unknown_cost": 0,
+          "requests": 0,
+          "tokens": 0,
+          "subject_p1": 1.0,
+          "subject_coverage": 1.0,
+          "design_p1": 1.0,
+          "design_coverage": 1.0,
+          "subject": 1.0,
+          "design": 0.996,
+          "consistency": 0.82627727,
+          "aesthetic": 3.788165333333333,
+          "render": 15.811539,
+          "render_p50": 15.59525,
+          "render_p95": 22.4302,
+          "elapsed": 22.957551,
+          "elapsed_p50": 22.33795,
+          "elapsed_p95": 30.3104,
+          "views": {
+            "scene": {
+              "consistency": 0.82506518,
+              "aesthetic": 3.84764
+            },
+            "white": {
+              "consistency": 0.84441599,
+              "aesthetic": null
+            },
+            "feature": {
+              "consistency": 0.81759498,
+              "aesthetic": 3.7693659999999998
+            },
+            "detail": {
+              "consistency": 0.81803293,
+              "aesthetic": 3.7474900000000004
+            }
+          }
+        },
+        {
+          "n": 100,
+          "success": 100,
+          "manual": 0,
+          "identified": 1.0,
+          "api_cny": 0.0,
+          "unknown_cost": 0,
+          "requests": 0,
+          "tokens": 0,
+          "subject_p1": 1.0,
+          "subject_coverage": 1.0,
+          "design_p1": 1.0,
+          "design_coverage": 1.0,
+          "subject": 1.0,
+          "design": 0.996,
+          "consistency": 0.82627727,
+          "aesthetic": 3.788165333333333,
+          "render": 22.10829,
+          "render_p50": 21.862499999999997,
+          "render_p95": 31.1492,
+          "elapsed": 32.17729,
+          "elapsed_p50": 31.4095,
+          "elapsed_p95": 42.5191,
+          "views": {
+            "scene": {
+              "consistency": 0.82506518,
+              "aesthetic": 3.84764
+            },
+            "white": {
+              "consistency": 0.84441599,
+              "aesthetic": null
+            },
+            "feature": {
+              "consistency": 0.81759498,
+              "aesthetic": 3.7693659999999998
+            },
+            "detail": {
+              "consistency": 0.81803293,
+              "aesthetic": 3.7474900000000004
+            }
+          }
+        }
+      ],
+      "changes": {
+        "subject": {
+          "n": 100,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "design": {
+          "n": 100,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "consistency": {
+          "n": 100,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "aesthetic": {
+          "n": 100,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "render": {
+          "n": 100,
+          "delta": 6.296751,
+          "ci95": [
+            5.372879450000001,
+            7.367929724999998
+          ],
+          "up": 89,
+          "down": 11
+        },
+        "elapsed": {
+          "n": 100,
+          "delta": 9.219738999999999,
+          "ci95": [
+            8.019020325,
+            10.5346048
+          ],
+          "up": 91,
+          "down": 9
+        }
+      },
+      "steps": 1947,
+      "workers": {
+        "product": 200,
+        "retrieval": 300,
+        "marketing": 400,
+        "visual": 547,
+        "quality": 500
+      },
+      "repaired_sets": 37,
+      "repairs": 47,
+      "routes": 13,
+      "same_images": 400,
+      "same_copy": 100,
+      "same_rank": 100,
+      "misses": {},
+      "roles_per_task": {
+        "5": 100
+      }
+    },
+    "blind": {
+      "arms": [
+        {
+          "n": 42,
+          "success": 42,
+          "manual": 0,
+          "identified": 0.9523809523809523,
+          "api_cny": 0.0,
+          "unknown_cost": 0,
+          "requests": 0,
+          "tokens": 0,
+          "subject_p1": 0.9523809523809523,
+          "subject_coverage": 1.0,
+          "design_p1": 0.9523809523809523,
+          "design_coverage": 1.0,
+          "subject": 0.9523809523809523,
+          "design": 0.9380952380952381,
+          "consistency": 0.8147932440476191,
+          "aesthetic": 3.7529714285714286,
+          "render": 16.064066666666665,
+          "render_p50": 15.4496,
+          "render_p95": 22.5306,
+          "elapsed": 22.373061904761904,
+          "elapsed_p50": 21.80605,
+          "elapsed_p95": 28.5064,
+          "views": {
+            "scene": {
+              "consistency": 0.8193584047619047,
+              "aesthetic": 3.824240476190476
+            },
+            "white": {
+              "consistency": 0.8230411904761904,
+              "aesthetic": null
+            },
+            "feature": {
+              "consistency": 0.8061707619047619,
+              "aesthetic": 3.7869238095238096
+            },
+            "detail": {
+              "consistency": 0.8106026190476191,
+              "aesthetic": 3.64775
+            }
+          }
+        },
+        {
+          "n": 42,
+          "success": 42,
+          "manual": 0,
+          "identified": 0.9523809523809523,
+          "api_cny": 0.0,
+          "unknown_cost": 0,
+          "requests": 0,
+          "tokens": 0,
+          "subject_p1": 0.9523809523809523,
+          "subject_coverage": 1.0,
+          "design_p1": 0.9523809523809523,
+          "design_coverage": 1.0,
+          "subject": 0.9523809523809523,
+          "design": 0.9380952380952381,
+          "consistency": 0.8147932440476191,
+          "aesthetic": 3.7529714285714286,
+          "render": 19.049504761904764,
+          "render_p50": 18.3784,
+          "render_p95": 28.1109,
+          "elapsed": 27.074552380952383,
+          "elapsed_p50": 26.4705,
+          "elapsed_p95": 39.9893,
+          "views": {
+            "scene": {
+              "consistency": 0.8193584047619047,
+              "aesthetic": 3.824240476190476
+            },
+            "white": {
+              "consistency": 0.8230411904761904,
+              "aesthetic": null
+            },
+            "feature": {
+              "consistency": 0.8061707619047619,
+              "aesthetic": 3.7869238095238096
+            },
+            "detail": {
+              "consistency": 0.8106026190476191,
+              "aesthetic": 3.64775
+            }
+          }
+        }
+      ],
+      "changes": {
+        "subject": {
+          "n": 42,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "design": {
+          "n": 42,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "consistency": {
+          "n": 42,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "aesthetic": {
+          "n": 42,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "up": 0,
+          "down": 0
+        },
+        "render": {
+          "n": 42,
+          "delta": 2.9854380952380954,
+          "ci95": [
+            2.256084464285714,
+            3.7530508928571424
+          ],
+          "up": 38,
+          "down": 4
+        },
+        "elapsed": {
+          "n": 42,
+          "delta": 4.701490476190476,
+          "ci95": [
+            3.6942009523809527,
+            5.714390833333332
+          ],
+          "up": 40,
+          "down": 2
+        }
+      },
+      "steps": 815,
+      "workers": {
+        "product": 84,
+        "retrieval": 126,
+        "marketing": 168,
+        "visual": 227,
+        "quality": 210
+      },
+      "repaired_sets": 15,
+      "repairs": 17,
+      "routes": 11,
+      "same_images": 168,
+      "same_copy": 42,
+      "same_rank": 42,
+      "misses": {
+        "B015": [
+          "随行杯",
+          "水瓶"
+        ],
+        "B032": [
+          "水瓶",
+          "随行杯"
+        ]
+      },
+      "roles_per_task": {
+        "5": 42
+      }
+    }
+  },
+  "crossover": {
+    "sample": {
+      "P001": {
+        "batch": 0,
+        "p11": 13.3723,
+        "p12": 15.2287,
+        "delta": 1.8564
+      },
+      "P051": {
+        "batch": 0,
+        "p11": 11.596,
+        "p12": 11.1934,
+        "delta": -0.4026
+      },
+      "B001": {
+        "batch": 0,
+        "p11": 20.0994,
+        "p12": 19.3664,
+        "delta": -0.733
+      },
+      "B021": {
+        "batch": 0,
+        "p11": 11.8924,
+        "p12": 11.3407,
+        "delta": -0.5517
+      },
+      "P026": {
+        "batch": 1,
+        "p11": 10.7103,
+        "p12": 12.6537,
+        "delta": 1.9434
+      },
+      "P076": {
+        "batch": 1,
+        "p11": 9.6432,
+        "p12": 9.4569,
+        "delta": -0.1863
+      },
+      "B011": {
+        "batch": 1,
+        "p11": 13.2245,
+        "p12": 15.4411,
+        "delta": 2.2166
+      },
+      "B031": {
+        "batch": 1,
+        "p11": 10.4159,
+        "p12": 10.4467,
+        "delta": 0.0308
+      }
+    },
+    "stats": {
+      "p11": {
+        "median": 11.7442,
+        "mean": 12.6193
+      },
+      "p12": {
+        "median": 11.9972,
+        "mean": 13.141
+      },
+      "delta": {
+        "median": -0.0777,
+        "mean": 0.5217
+      }
+    },
+    "order": [
+      "p11/0",
+      "p12/0",
+      "p12/1",
+      "p11/1"
+    ],
+    "workers": 1,
+    "unit": "seconds"
+  }
+}

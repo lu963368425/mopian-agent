@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨片 · DeepSeek Flash 长对话实测</title>
+<style>
+:root{--ink:#142941;--muted:#50657a;--line:#d9e3e8;--bg:#f2f6f8;--a:#596e99;--b:#007662;--teal:#048a76;--amber:#994619;--sand:#fff4e7}
+*{box-sizing:border-box}body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);margin:0;background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1216px;margin:auto;padding:24px 32px 55px}header,.head,.line,.key,nav,.controls,.stamp{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:0 0 14px;border-bottom:1px solid #b9cbd2}.stamp{font-size:14px;letter-spacing:1px;color:var(--b);font-weight:700}.stamp i{height:24px;width:24px;border:6px solid var(--teal);border-radius:12px 12px 12px 2px;box-shadow:inset 0 0 0 3px white;background:var(--ink)}
+small,.sub,p,footer{color:var(--muted);font-size:14px}h1{font-size:clamp(25px,3vw,36px);line-height:1.3;margin:18px 0 7px;letter-spacing:-.025em}h2{font-size:19px;margin:0;letter-spacing:-.015em}p{margin:4px 0 0}a{color:var(--b);text-underline-offset:3px}button,select{font:inherit;font-size:14px;padding:7px 12px;cursor:pointer;background:white;color:var(--muted);border:1px solid var(--line);border-radius:8px}button:hover,select:hover{border-color:var(--b)}
+nav{justify-content:start;gap:5px}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.head{margin:19px 0 12px}.key{font-size:13px;gap:18px;justify-content:start;font-weight:600}.key span:before{content:"";display:inline-block;height:10px;width:10px;border-radius:2px;background:currentColor;margin-right:6px}
+.a{color:var(--a)}.b{color:var(--b)}.err{color:var(--amber)}
+.cards,.duo{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}.duo{grid-template-columns:1.08fr 1fr;margin-top:14px}
+section,article,aside{border:1px solid var(--line);border-radius:14px;background:white;padding:20px 22px;min-width:0}
+article{padding:16px 18px}.label{font-size:14px;color:var(--muted);font-weight:600}
+.big{font-size:clamp(23px,2.45vw,30px);font-weight:680;letter-spacing:-.03em;margin:5px 0 2px;line-height:1.36}.delta{font-size:13px;font-weight:550;min-height:22px}
+.bar{display:grid;grid-template-columns:28px 1fr 77px;align-items:center;gap:6px;font-size:13px;line-height:1.4;margin-top:8px}.bar strong{text-align:right;font-weight:600;color:var(--ink)}.bar i{background:#e9eff3;height:8px;border-radius:3px}.bar em{display:block;border-radius:3px;background:currentColor;height:100%}
+.hint{font-size:13px;line-height:1.65;margin-top:10px;color:var(--muted)}
+.matrix{display:grid;grid-template-columns:80px repeat(8,minmax(0,1fr));gap:5px;margin:15px 0 10px;align-items:center;font-size:13px;text-align:center}.matrix div{font-size:12px;color:var(--muted);line-height:1.5}
+.matrix b{font-size:13px;font-weight:600;text-align:left}.matrix span{border-radius:5px;padding:5px 0}.matrix .part{background:var(--sand);color:var(--amber)}.matrix .yes{background:#dbf3ec;color:#006650}.matrix .miss{background:#edf1f5;color:#536476}
+.note{font-size:14px;color:#7e411d;background:var(--sand);padding:12px 16px;border-radius:10px;border-left:4px solid #d68749;margin-top:14px}.note b{margin-right:9px}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;white-space:nowrap}td,th{padding:9px 6px;border-bottom:1px solid #e4eaef}th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:0}tr:last-child td{border-bottom:none}td:last-child,th:last-child{padding-right:0}#cost td{padding:6px 0}#cost td:nth-child(2){color:var(--a)}#cost td:last-child{color:var(--b);font-weight:600}#cost tr:last-child td{font-weight:600}
+section{margin-top:16px}.scroll{overflow:auto;max-height:650px}.scroll th{position:sticky;top:0;background:white;z-index:1}.controls{font-size:14px;justify-content:flex-start}.controls a{margin-left:6px}svg{display:block;width:100%;height:auto}svg text{font-family:inherit;font-size:13px;fill:#53647b}#curve{margin-top:10px}#checkpoints{display:flex;flex-wrap:wrap;gap:10px}#checkpoints span{background:#edf5f5;padding:6px 10px;font-size:13px;border-radius:6px}
+details{margin-top:20px;padding:12px 0}summary{font-weight:650;cursor:pointer}details p{margin-top:8px;max-width:94ch}footer{margin-top:12px;border-top:1px solid var(--line);padding:12px 0;font-size:13px}
+@media(max-width:940px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}main{padding:18px}#curve{overflow-x:auto}svg{min-width:760px}}
+@media(max-width:620px){#cost{font-size:12px}#cost td,#cost th{padding:6px 1px}.matrix{grid-template-columns:40px repeat(8,minmax(0,1fr));gap:3px}.matrix div,.matrix b,.matrix span{font-size:11px}.cards{gap:8px}.bar{grid-template-columns:25px 1fr 63px;font-size:11px}.delta{font-size:12px}main{padding:13px}section,aside{padding:15px}article{padding:12px}button{padding:6px 9px;font-size:13px}.big{font-size:21px}p,small,.note{font-size:13px}.stamp{font-size:12px}h2{font-size:17px}}
+@media(max-width:354px){.cards{grid-template-columns:1fr}}
+@media print{body{background:white}.controls,nav{display:none}main{padding:0}*{print-color-adjust:exact}.scroll{max-height:none;overflow:visible}tr,article,aside,#series{break-inside:avoid}table{font-size:11px}}
+</style></head>
+<body><main>
+<div id="overview">
+<header><div class="stamp"><i></i>墨片 AGENT　/　长对话回归</div><small id="stamp"></small></header>
+<h1>DeepSeek Flash 实测 · P13 与 P14</h1>
+<p id="lead"></p>
+<div class="head"><nav id="tabs" aria-label="选择测试分组">
+<button data-group="long" aria-pressed="true">长历史 24 组</button><button data-group="short">短历史 8 组</button><button data-group="fixed">全部固定 32 组</button><button data-group="all">全程 136 次</button>
+</nav><div class="key"><span class="a">P13 最近六轮</span><span class="b">P14 动态上下文</span></div></div>
+<div id="metrics" class="cards" aria-live="polite"></div>
+<div class="duo">
+<aside><h2>哪些任务做对了？</h2>
+<p id="matrixLabel"></p><div id="matrix" class="matrix"></div>
+<div class="hint" id="failures"></div><div class="hint">保留率统计请求里能读到的要求。完成率以返回的图片、修改后的标题或尺寸答案为准。</div></aside>
+<aside><h2>缓存如何影响费用？</h2>
+<table id="cost"></table><div class="hint" id="impact"></div></aside>
+</div>
+<div class="note" id="risk"></div>
+<div class="hint" id="bill"></div>
+</div>
+<section id="series">
+<div class="line"><h2>连续 36 轮 · 逐轮用量</h2><select id="unit" aria-label="逐轮指标"><option value="total_tokens">总 Token</option><option value="input_tokens">输入 Token</option><option value="cached_tokens">缓存命中 Token</option><option value="cost">用量计价（厘）</option></select></div>
+<p>每版在同一条会话中连续提交 36 次，让上轮真实回复进入下一轮。第 19 轮从白底主图改为细节特写。</p>
+<div id="curve"></div><div id="checkpoints"></div><p class="hint" id="seriesNote"></p>
+</section>
+<section>
+<div class="line"><h2>配对明细</h2><div class="controls">
+<select id="depth" aria-label="选择轮数"><option value="long">长历史</option><option value="4">4 轮</option><option value="12">12 轮</option><option value="32">32 轮</option><option value="64">64 轮</option><option value="fixed">全部固定历史</option><option value="series">连续 36 轮</option><option value="all">全部样本</option></select>
+<label><input type="checkbox" id="only"> 只看 P14 错误</label><a href="pairs.csv" download>下载 CSV</a><a href="summary.json" download>汇总数据</a></div></div>
+<p class="hint" id="count"></p><div class="scroll"><table><thead><tr><th>用例</th><th>任务</th><th>目标</th><th>P13 结果</th><th>P14 结果</th><th>约束 P13 → P14</th><th>Token P13 → P14</th><th>计价变化</th></tr></thead><tbody id="details"></tbody></table></div>
+</section>
+<details open><summary>如何读这份实测</summary>
+<p>两版使用同一款示例耳机、同一工具集和提示词，仅切换 Supervisor 上下文策略。P13 用最近六轮，P14 窗口为 12,288 个估算 Token，启用滚动摘要、约束保护、BGE 召回和素材摘要。两版都使用原生工具、关闭思考模式、温度设为 0，按样本交替先后顺序，每题每版只请求一次。</p>
+<p>固定历史由预先编写的问答构成，每个深度各有 8 类任务，只有最后一轮调用真实模型。约束按请求中仍能逐字读到的有效要求计数，残留已作废的要求扣 1 项。保留率不衡量模型是否遵守，也不代表全部商品上的表现。全程汇总只对固定组统计约束。</p>
+<p>取图需版本与目标正确且能打开 1600 × 1600 图片。改标题需保留原版，生成不同的新海报并核对计划标题。原图尺寸允许自然语言包裹正确尺寸，不得出现冲突尺寸。连续回放沿用原有 6 个交付检查点。其余 30 轮咨询另查是否误调看图，未计入原任务分母。所有调用都计入全程 Token 和费用。</p>
+<p>用量包括系统提示、工具定义、本轮输入、历史和输出，计数取自官方 usage。账单可能受两版共享前缀、服务端缓存与结算时间影响。无缓存计算仅将命中输入按未命中价格重算，其余条件不变。价格来自 <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 公开定价</a>。<span id="rate"></span></p>
+</details>
+<footer>墨片 · 隔离测试库　/　一次真实模型回放　/　未上传图片、未调用外部生图或付费子任务</footer>
+</main>
+<script>
+const {report:R,rows,queries}=__DATA__;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('zh-CN'), pc=(n,d=2)=>(100*n).toFixed(d)+'%',money=n=>'¥'+Number(n).toFixed(5);
+const sign=n=>n>0?'+':'', delta=(a,b)=>sign(b-a)+pc(b/a-1);
+const esc=x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const names={scene:'场景海报',white:'白底主图',detail:'细节特写',feature:'卖点展示'};
+const nameOf=k=>names[k]||k||'文字建议';
+const pairs=rows.filter(r=>r.arm==='p13').map(a=>[a,rows.find(b=>b.arm==='p14'&&b.id===a.id)]);
+const continuous=pairs.filter(([r])=>r.suite==='series');
+const wrong=r=>r.done===false||r.op==='discuss'&&r.tools.length===1&&r.tools[0]==='show_product_image';
+const amount=r=>fmt(r.completed)+'/'+r.tested;
+const switchText=(a,b)=>(b>a?'增加 ':b<a?'减少 ':'持平')+(b===a?'':pc(Math.abs(b/a-1)));
+const cells=l=>l.map(k=>'<td>'+k+'</td>').join('');
+const {p13:left,p14:right}=R.series;
+$('stamp').textContent=rows[0].start.slice(0,10)+'　·　真实请求 '+rows.length+' 次　·　不重试';
+$('lead').textContent='在 12、32、64 轮历史后，P14 比 P13 多完成 '+(R.long.p14.completed-R.long.p13.completed)+' 项任务，末轮总 Token '+switchText(R.long.p13.total_tokens,R.long.p14.total_tokens)+'。';
+$('risk').innerHTML='<b>连续对话仍有误判</b>6 次交付检查，P13 通过 '+amount(left)+'，P14 通过 '+amount(right)+'。另有 30 轮询问建议，'+(left.discussion_show===30&&right.discussion_show===30?'两版每次都调用了看图工具，没有给出文字建议。':'P13 有 '+left.discussion_show+' 轮、P14 有 '+right.discussion_show+' 轮调用看图工具。');
+$('bill').textContent='全程 '+fmt(R.all.p13.total_tokens+R.all.p14.total_tokens)+' Token，按用量合计 ¥'+Number(R.check.estimate).toFixed(8)+'。'+(R.check.delta===null?'未获取余额差额。':'余额接口即时差额 ¥'+R.check.delta+'。')+'分组金额按用量计算，平台实际扣款未单独核实。';
+$('rate').textContent=[...new Set(rows.map(r=>r.rate))].map(k=>(k==='offpeak'?'空闲时段':'高峰时段')+'每百万 Token 的缓存命中输入、未命中输入和输出依次为 '+R.rates[k].join('、')+' 元。').join('');
+function card(label,x,y,f,units,higher=false){
+ const w=Math.max(x,y,1e-9),diff=higher?(y-x)*100:y/x-1;
+ const change=higher?sign(diff)+diff.toFixed(2)+' 个百分点':switchText(x,y);
+ const bars=[x,y].map((v,i)=>'<div class="bar '+(i?'b':'a')+'"><b>P'+(i+13)+'</b><i><em style="width:'+pc(v/(higher?1:w))+'"></em></i><strong>'+units[i]+'</strong></div>').join('');
+ return '<article><div class="label">'+label+'</div><div class="big">'+f(y)+'</div><div class="delta '+((higher?diff:-diff)<0?'err':'b')+'">'+change+'</div>'+bars+'</article>';
+}
+function render(tab){
+ const {p13:a,p14:b}=R[tab];
+ document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.group===tab));
+ $('metrics').innerHTML=card('任务完成率',a.completion,b.completion,pc,[amount(a),amount(b)],true)
+ +card('关键约束保留率',a.retention,b.retention,pc,[a.kept+'/'+a.total,b.kept+'/'+b.total],true)
+ +card('总 Token',a.total_tokens,b.total_tokens,fmt,[fmt(a.total_tokens),fmt(b.total_tokens)])
+ +card('按用量计价 · 元',+a.cost_cny,+b.cost_cny,money,[money(a.cost_cny),money(b.cost_cny)]);
+ const fixed=pairs.filter(([r])=>r.suite!=='series'&&(tab==='fixed'||tab==='all'||r.suite===tab));
+ const groups=[...new Set(fixed.map(([r])=>r.group))];
+ $('matrixLabel').textContent='固定历史每类 '+fixed.length/8+' 组，格内为完成数 / 题数。';
+ let mat='<div></div>'+groups.map(g=>'<div>'+g.slice(0,2)+'<br>'+g.slice(2)+'</div>').join('');
+ for(let j=0;j<2;j++){
+   mat+='<b class="'+(j?'b':'a')+'">P'+(j+13)+'</b>';
+   for(const g of groups){
+     const subset=fixed.map(p=>p[j]).filter(r=>r.group===g),n=subset.filter(r=>r.done).length;
+     mat+='<span class="'+(n===subset.length?'yes':n?'part':'miss')+'">'+n+'/'+subset.length+'</span>';
+   }
+ }
+ $('matrix').innerHTML=mat;
+ const failed=fixed.map(p=>p[1]).filter(wrong);
+ $('failures').textContent=failed.length?'P14 未通过 '+failed.length+' 组。'+failed.map(r=>r.id+' 要求'+nameOf(r.expected)+'，实际'+nameOf(r.actual)+'。').join(' '):'本组固定任务全部通过。';
+ if(tab==='all')$('failures').textContent+='全程另计 6 次交付检查，30 次讨论只计消耗。';
+ const titles=['输入 / 输出 Token','缓存命中输入','未命中输入','按无缓存重算','按用量计价'];
+ const entries=[r=>fmt(r.input_tokens)+' / '+fmt(r.output_tokens),r=>fmt(r.cached_tokens)+' · '+pc(r.cached_tokens/r.input_tokens,1),r=>fmt(r.input_tokens-r.cached_tokens),r=>money(r.no_cache_cny),r=>money(r.cost_cny)];
+ $('cost').innerHTML='<thead><tr><th>每版 '+a.requests+' 次请求</th><th>P13</th><th>P14</th></tr></thead><tbody>'+entries.map((fn,i)=>'<tr>'+cells([titles[i],fn(a),fn(b)])+'</tr>').join('')+'</tbody>';
+ $('impact').textContent='若全部输入按未命中计算，费用'+switchText(+a.no_cache_cny,+b.no_cache_cny)+'。本轮缓存可复用，不能将全部费用变化归因于上下文压缩。';
+ $('depth').value=tab==='short'?'4':tab;$('only').checked=false;table();
+}
+function table(){
+ const d=$('depth').value,visible=pairs.filter(([a,b])=> (d==='all'||a.suite===d||a.suite!=='series'&&(d==='fixed'||a.depth===Number(d)))&&(!$('only').checked||wrong(b)));
+ $('count').textContent='显示 '+visible.length+' 组。每行对应同一条用户输入，鼠标悬停可查看问题。';
+ const outcome=r=>'<span class="'+(wrong(r)?'err':r.done?'b':'')+'">'+(wrong(r)?'× ':r.done?'✓ ':'')+(r.op==='discuss'&&wrong(r)?'误调看图':esc(nameOf(r.actual)))+'</span>';
+ $('details').innerHTML=visible.map(([a,b])=>'<tr title="'+esc(queries[a.id])+'">'+cells([a.id,a.group,esc(nameOf(a.expected)),outcome(a),outcome(b),a.total?a.kept+'/'+a.total+' → '+b.kept+'/'+b.total:'—',fmt(a.total_tokens)+' → '+fmt(b.total_tokens),delta(+a.cost,+b.cost)])+'</tr>').join('');
+}
+function plot(){
+ const k=$('unit').value, val=r=>k==='cost'?1000*Number(r.cost):r[k];
+ const vs=continuous.flat().map(val), stride=k==='cost'?0.2:100;
+ const low=Math.max(0,Math.floor(Math.min(...vs)/stride)*stride),top=Math.ceil(Math.max(...vs)/stride)*stride,span=Math.max(top-low,stride);
+ const x=n=>58+(n-1)*952/35, y=r=>177-146*(val(r)-low)/span;
+ let svg='<svg viewBox="0 0 1040 214" role="img" aria-label="两版本连续回放逐轮消耗"><rect x="'+x(19)+'" y="23" width="'+(1010-x(19))+'" height="154" fill="#ecf7f3"/>';
+ for(let i=0;i<=4;i++){
+   let h=177-146*i/4;
+   svg+='<path d="M58 '+h+'H1010" stroke="#d7e2e6"/><text x="47" y="'+(h+5)+'" text-anchor="end">'+(low+span*i/4).toFixed(k==='cost'?2:0)+'</text>';
+ }
+ for(const n of [1,5,12,18,23,30,36])svg+='<text x="'+x(n)+'" y="202" text-anchor="middle">第'+n+'轮</text>';
+ svg+='<text x="'+(x(19)+6)+'" y="15">交付改为细节特写</text>';
+ for(let j=0;j<2;j++){
+   let ink=j?'#00816c':'#596e99', points=continuous.map(p=>p[j]);
+   svg+='<polyline points="'+points.map(r=>x(r.depth)+','+y(r)).join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="2.6" '+(j?'':'stroke-dasharray="6 4"')+'/>';
+   for(const r of points)svg+='<circle cx="'+x(r.depth)+'" cy="'+y(r)+'" r="'+(r.done===null?2:4)+'" fill="'+ink+'"><title>'+r.arm.toUpperCase()+' · 第'+r.depth+'轮 · '+fmt(val(r))+'</title></circle>';
+ }
+ $('curve').innerHTML=svg+'</svg>';
+}
+$('checkpoints').innerHTML=continuous.filter(([r])=>r.done!==null).map(([a,b])=>'<span>第 '+a.depth+' 轮　'+nameOf(a.expected)+'　P13 '+(a.done?'✓':'×')+'　P14 '+(b.done?'✓':'×')+'</span>').join('');
+$('seriesNote').textContent='蓝灰虚线为 P13，绿色实线为 P14。两版总用量依次为 '+fmt(left.total_tokens)+' 和 '+fmt(right.total_tokens)+' Token，'+switchText(left.total_tokens,right.total_tokens)+'。咨询多次返回简短看图结果，无法代表正常长回答的节省幅度。';
+document.querySelectorAll('nav button').forEach(t=>t.onclick=()=>render(t.dataset.group));
+$('unit').onchange=plot;$('depth').onchange=table;$('only').onchange=table;render('long');plot();
+</script></body></html>

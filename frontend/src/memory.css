@@ -1,0 +1,229 @@
+.used-memory {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #576783;
+}
+.used-memory summary {
+  display: inline-flex;
+  cursor: pointer;
+  gap: 6px;
+  align-items: center;
+}
+.used-memory summary::-webkit-details-marker {
+  display: none;
+}
+.used-memory svg {
+  width: 15px;
+  height: 15px;
+}
+.used-memory[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.used-memory span {
+  display: block;
+  margin: 5px 0 0 21px;
+}
+dialog:has(.memory-panel) {
+  width: min(94vw, 552px);
+}
+.memory-panel small {
+  display: block;
+  margin-top: 3px;
+}
+.memory-panel p {
+  font-size: 13px;
+  margin: 13px 0;
+  line-height: 1.55;
+}
+.memory-switch {
+  background: #f5f7ff;
+  border: 1px solid #e7ebfb;
+  border-radius: 14px;
+  padding: 13px 15px;
+}
+.memory-switch button {
+  width: 39px;
+  height: 23px;
+  border-radius: 20px;
+  background: #a4abba;
+  justify-content: flex-start;
+  padding: 3px;
+  flex: none;
+}
+.memory-switch button span {
+  display: block;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #18275633;
+}
+.memory-switch [aria-checked="true"] {
+  justify-content: flex-end;
+  background: var(--accent);
+}
+.memory-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-top: 10px;
+}
+.memory-tabs button {
+  flex: 1;
+  font-size: 13px;
+  padding: 12px 0;
+  color: #626d83;
+  border-bottom: 2px solid transparent;
+}
+.memory-tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+  border-color: currentColor;
+}
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+  margin-top: 15px;
+}
+.memory-grid label {
+  font-size: 13px;
+  color: #434c61;
+  font-weight: 500;
+}
+.memory-panel select,
+.memory-panel input {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #dce1ec;
+  border-radius: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  height: 39px;
+  margin: 0;
+}
+.memory-panel select:focus-visible {
+  outline: 2px solid #98b1ff;
+  outline-offset: 1px;
+}
+.memory-grid label > div {
+  position: relative;
+  margin-top: 4px;
+}
+.with-tint i {
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  box-shadow: inset 0 0 0 1px #14182713;
+  pointer-events: none;
+}
+.with-tint select {
+  padding-left: 28px;
+}
+.memory-brands {
+  margin-bottom: 12px;
+}
+.memory-brands button {
+  flex: none;
+}
+.memory-confirm,
+.memory-actions {
+  border-top: 1px solid var(--line);
+  margin: 22px 0 12px;
+  padding-top: 16px;
+}
+.memory-actions button:first-child {
+  color: #8c4550;
+  font-size: 13px;
+}
+.memory-actions .primary {
+  padding: 9px 19px;
+}
+.memory-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+  background: #f7f8fc;
+  color: var(--muted);
+  padding: 26px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+.memory-empty svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.memory-history {
+  max-height: 36dvh;
+  overflow: auto;
+}
+.memory-history .row {
+  padding: 8px 0;
+  gap: 12px;
+}
+.memory-history img {
+  width: 58px;
+  height: 58px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+.memory-history .row > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.memory-reasons {
+  margin: 12px 0;
+  display: grid;
+}
+.memory-reasons button {
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 9px;
+}
+.memory-reasons button:hover,
+.memory-status:hover,
+.mini.memory-like[aria-pressed="true"] {
+  background: #eef2ff;
+  border-color: #ccd9ff;
+  color: #3157d9;
+}
+.memory-status {
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 7px 10px;
+  color: #596781;
+  background: var(--soft);
+}
+.memory-status span {
+  max-width: min(26vw, 160px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  .memory-grid {
+    gap: 11px 9px;
+  }
+  .memory-grid select {
+    font-size: 13px;
+    padding-right: 2px;
+  }
+  .memory-switch {
+    padding: 10px;
+  }
+  .memory-tabs button {
+    font-size: 12px;
+  }
+  .memory-panel .primary {
+    font-size: 13px;
+  }
+}

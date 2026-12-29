@@ -1,0 +1,117 @@
+{
+  "suite": "a411b959179edc1d0e2e4b33ede4026c83cd50313f988c12cbf5885c0121bb24",
+  "prompt": "请参考本地双库，帮我制作一套商品展示图。",
+  "mode": "local",
+  "baseline": "marketing-release",
+  "run": "ad-verified",
+  "manifest_sha256": "0001f56870df2ad5de36d2f01c5d67ffb783b813d8873bf3681481233d7912f4",
+  "pairs_sha256": "7cabfa2bbb6d7db8ac2889d625a9aa805c975543fe1bd9bdf33a4e5c003d04c0",
+  "previous_manifest_sha256": "9afd4b2cf84bf03f1ff94cd4afd3716219f2a3776fcb17698588b38da43b7677",
+  "ad_cases_sha256": "a019de12d20e49e9183c595b876a844c6d0277fb5a46244b0b8f9af0f1e1fbfe",
+  "stats": {
+    "old": {
+      "unique_sets": 37,
+      "unique_headlines": 103,
+      "names": 0,
+      "inside": 0,
+      "ad": 3.694,
+      "median_s": 12.85,
+      "feature_titles": 34
+    },
+    "new": {
+      "unique_sets": 39,
+      "unique_headlines": 112,
+      "names": 0,
+      "inside": 0,
+      "ad": 3.695,
+      "median_s": 11.82,
+      "feature_titles": 37
+    },
+    "count": 42,
+    "groups": 236,
+    "same_retrieval": 42,
+    "same_white": 42,
+    "changed": 60,
+    "mismatched": [
+      "B015",
+      "B032",
+      "B036"
+    ],
+    "all_roles_applied": 42,
+    "safe": 168,
+    "cases": 46,
+    "brands": 12,
+    "recalled": 39,
+    "selected_cases": 14,
+    "review_swaps": 8,
+    "photo_cues": 18,
+    "feature_changes": 17,
+    "products_changed": 31,
+    "live": [
+      {
+        "id": "B002",
+        "category": "手机壳",
+        "model": "glm-4.6v-flash",
+        "status": 429,
+        "error": "model_http",
+        "tokens": null,
+        "elapsed_ms": 319,
+        "outcome": "请求失败",
+        "selected": "案例改写",
+        "rejected": {},
+        "written": []
+      },
+      {
+        "id": "B004",
+        "category": "背包",
+        "model": "glm-4.6v-flash",
+        "status": 429,
+        "error": "model_http",
+        "tokens": null,
+        "elapsed_ms": 255,
+        "outcome": "请求失败",
+        "selected": "消费场景",
+        "rejected": {},
+        "written": []
+      },
+      {
+        "id": "B026",
+        "category": "游戏耳机",
+        "model": "glm-4.6v-flash",
+        "status": null,
+        "error": "",
+        "tokens": 728,
+        "elapsed_ms": 15213,
+        "outcome": "候选未通过",
+        "selected": "消费场景",
+        "rejected": {
+          "视觉候选缺项或含风险表达": 2
+        },
+        "written": []
+      }
+    ]
+  },
+  "changed_by_role": {
+    "feature": 17,
+    "detail": 19,
+    "scene": 24
+  },
+  "unchanged": [
+    "B004",
+    "B009",
+    "B010",
+    "B014",
+    "B016",
+    "B017",
+    "B022",
+    "B026",
+    "B030",
+    "B031",
+    "B036"
+  ],
+  "no_cases": [
+    "B029",
+    "B036",
+    "B040"
+  ]
+}

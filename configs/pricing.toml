@@ -1,0 +1,26 @@
+# 单位为人民币。仅匹配指定主机和模型，运营商折扣、免费额度与套餐以账单为准。
+# 如需在 Langfuse 显示美元估算，设置 usd_cny 为每美元兑换的人民币数。
+# usd_cny = "7.00"
+# 指定中国节假日（空闲价），按供应商调价时间更新并重启。
+holidays = []
+
+# https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+[[rates]]
+host = "api.deepseek.com"
+model = "deepseek-flash"
+input_million = "2"
+cached_million = "0.04"
+output_million = "8"
+offpeak_multiplier = "0.5"
+
+# https://docs.bigmodel.cn/cn/guide/models/image-generation/glm-image
+[[rates]]
+host = "open.bigmodel.cn"
+model = "glm-image"
+per_request = "0.10"
+
+# https://docs.bigmodel.cn/cn/guide/start/pricing
+[[rates]]
+host = "open.bigmodel.cn"
+model = "glm-4.6v-flash"
+per_request = "0"

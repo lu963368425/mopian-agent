@@ -1,0 +1,101 @@
+{
+  "suite": "a411b959179edc1d0e2e4b33ede4026c83cd50313f988c12cbf5885c0121bb24",
+  "prompt": "请参考本地双库，帮我制作一套商品展示图。",
+  "mode": "local",
+  "baseline": "copy-final",
+  "run": "marketing-release",
+  "manifest_sha256": "9afd4b2cf84bf03f1ff94cd4afd3716219f2a3776fcb17698588b38da43b7677",
+  "pairs_sha256": "de7bf979d4f1b72a665fc0d1dadd474b14869676770365a979dac9598ee3929f",
+  "stats": {
+    "old": {
+      "unique_sets": 35,
+      "unique_headlines": 85,
+      "names": 0,
+      "inside": 0,
+      "ad": 3.689,
+      "median_s": 13.43
+    },
+    "new": {
+      "unique_sets": 37,
+      "unique_headlines": 103,
+      "names": 0,
+      "inside": 0,
+      "ad": 3.694,
+      "median_s": 12.85
+    },
+    "count": 42,
+    "groups": 129,
+    "same_retrieval": 42,
+    "same_white": 42,
+    "changed": 120,
+    "mismatched": [
+      "B015",
+      "B032",
+      "B036"
+    ],
+    "all_roles_applied": 42,
+    "safe": 168
+  },
+  "extra": [
+    {
+      "id": "B004",
+      "category": "背包",
+      "kind": "feature",
+      "request_suffix": "面向周末出游的人，想腾出手拍照。",
+      "same_retrieval": true,
+      "default": {
+        "headline": "咖啡不用放下",
+        "subtitle": "一手拿杯，一手看路线"
+      },
+      "targeted": {
+        "headline": "两手留给相机",
+        "subtitle": "背上行李，随时举手取景"
+      }
+    },
+    {
+      "id": "B026",
+      "category": "游戏耳机",
+      "kind": "scene",
+      "request_suffix": "给喜欢在宿舍和朋友组队的玩家，想强调一起开黑的默契。",
+      "same_retrieval": true,
+      "default": {
+        "headline": "关掉表格，开局",
+        "subtitle": "同一张桌，今晚归你"
+      },
+      "targeted": {
+        "headline": "就等你上线",
+        "subtitle": "今晚，老位置见"
+      }
+    },
+    {
+      "id": "B020",
+      "category": "手提包",
+      "kind": "scene",
+      "request_suffix": "给爱看展拍照的顾客，周末出游用。",
+      "same_retrieval": true,
+      "default": {
+        "headline": "下班，直接赴约",
+        "subtitle": "早上拎的这只，晚上接着搭"
+      },
+      "targeted": {
+        "headline": "今天拎着去看展",
+        "subtitle": "你和画，都在镜头里"
+      }
+    },
+    {
+      "id": "B002",
+      "category": "手机壳",
+      "kind": "scene",
+      "request_suffix": "给喜欢对镜自拍的人，想让照片更有个性。",
+      "same_retrieval": true,
+      "default": {
+        "headline": "一身素，也抢镜",
+        "subtitle": "抬手接电话，露一点个性"
+      },
+      "targeted": {
+        "headline": "镜子前，别藏手",
+        "subtitle": "自拍时，背面也要入镜"
+      }
+    }
+  ]
+}

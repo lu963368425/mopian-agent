@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>墨片 · 检索回归对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#182135;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;margin:auto;padding:32px 4vw 60px}header,.line,nav,.metric,.chips,.controls,.slot{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.line,nav{justify-content:space-between}
+h1{font-size:clamp(23px,3vw,34px);margin:7px 0}h2,h3{margin:0}h2{font-size:19px}h3{font-size:15px}
+p{margin:6px 0;color:#586682}small,.sub{color:#63728d;font-size:13px}strong{font-weight:650} .brand{color:#374bad;font-size:12px;font-weight:700;letter-spacing:2px}
+button,select,input{color:inherit;font:inherit;background:white;border-radius:9px;border:1px solid #d6dcea;padding:8px 12px}button,select{cursor:pointer}
+button:disabled{cursor:default;opacity:.4}button:hover:not(:disabled),button:focus-visible{border-color:#3854d2}button[aria-pressed=true]{background:#1b2e56;color:white;border-color:#1b2e56}
+article,section{background:white;border:1px solid #e0e4ef;border-radius:16px;padding:20px}article{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:21px 0 10px}.value{font-size:26px;font-weight:650;margin:6px 0}
+.track{height:9px;border-radius:8px;background:#edf0f5;overflow:hidden;margin:5px 0 10px}.track i{display:block;height:100%;background:#9caec9}.track.new i{background:#3956cf}
+.up,.ok{color:#007962}.down,.bad{color:#b84428}.change{background:#eff2fa;border-radius:7px;padding:2px 7px;font-size:13px}
+.controls{margin:14px 0}#pick{flex:1;min-width:165px;max-width:100%}#search{width:175px;min-width:120px}
+.bench{display:grid;grid-template-columns:1.06fr 5fr;gap:16px;margin-top:14px}aside{min-width:0;background:#f4f6fb;border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.photo{width:100%;display:block;aspect-ratio:1;padding:0;overflow:hidden;background:#fff;border:1px solid #dee4f0;border-radius:10px;cursor:zoom-in}
+.photo img{width:100%;height:100%;display:block;object-fit:contain}.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:8px}
+.tile{min-width:0;font-size:13px;text-align:center}.tile b{display:block;margin-top:5px}.tile small{font-size:11px}.tile.bad .photo{border:2px solid #d87052}
+.results{min-width:0}.arm+.arm{margin-top:15px;border-top:1px solid #e6e9f2;padding-top:15px}.empty{aspect-ratio:1;display:grid;place-items:center;border:1px dashed #b8c2d7;color:#9a6137;border-radius:10px}
+#labels{max-height:140px;overflow:auto;margin-top:16px;gap:6px}#labels button{font-size:13px;padding:4px 9px}#labels button[aria-pressed=true]{color:white}#labels:empty{display:none}
+details{padding:15px 0;color:#53627c}summary{font-weight:600;cursor:pointer}dialog{border:none;padding:15px;border-radius:16px;width:min(500px,92vw);color:inherit}dialog::backdrop{background:#0a173999}dialog img{width:100%;max-height:67vh;object-fit:contain}#compare:empty:before{content:"当前筛选下没有样本";padding:30px;grid-column:1/-1;text-align:center;color:#697995}
+@media(max-width:820px){.grid{grid-template-columns:1fr}main{padding:20px 12px}.bench{grid-template-columns:1fr}aside{display:grid;grid-template-columns:80px 1fr;align-items:center}aside .photo{grid-row:span 3}section,article{padding:14px}h1{font-size:25px}.tiles{gap:4px}.tile{font-size:11px}.tile small{display:none}.controls{gap:6px}button,select,input{padding:7px 8px;font-size:13px}#search{width:120px}.photo{border-radius:6px}.line{gap:6px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="brand">墨片 AGENT　/　检索评估　P0</div><h1>从商品识别到相似图检索</h1><p>原 CLIP 混合检索　与　SigLIP 2、DINOv2、PaddleOCR 和 CLIP 的 RRF 融合</p></div>
+<div id="suite" class="chips"><button data-set="P">100 款回归</button><button data-set="B">42 款原盲测</button></div></header>
+<div id="metrics" class="grid"></div>
+<p id="note"></p>
+<article>
+<nav><h2>逐款核对 Top 5</h2><div id="space" class="chips"><button data-bank="subject">商品主体</button><button data-bank="design">设计参考</button></div></nav>
+<div class="controls"><input type="search" id="search" placeholder="编号或品类" aria-label="编号或品类">
+<select id="filter" aria-label="筛选结果"><option value="all">全部样本</option><option value="changed">识别或命中数有变化</option><option value="bad">新版仍有误差</option><option value="drop">新版有下降</option><option value="gain">新版有提升</option><option value="rank">前五张顺序或内容有变化</option></select>
+<select id="pick" aria-label="选择商品"></select><button id="prev" aria-label="上一款">←</button><span id="count" class="sub"></span><button id="next" aria-label="下一款">→</button></div>
+<div class="bench" id="compare" aria-live="polite"></div>
+<div class="chips" id="labels"></div>
+</article>
+<details open><summary>评估口径与限制</summary>
+<p>两套方案使用相同的 P21 冻结图库、相同底图和固定需求。按原协议排除本商品、同源、别名与近重复图片。42 款还会在近邻投票与检索时整组留出。这批盲测已在历史迭代中使用，本轮用作回归。</p>
+<p>识别以标注品类完全一致为正确。Top 5 同类率按同类张数除以 5 计算，缺位算错。红框代表跨类。「新」指该图未出现在原 Top 5。标签来自图库所属商品，不衡量同一 SKU、构图美感或转化率。点图可放大预览。</p>
+<p>每张图下方显示以原 CLIP 计算的余弦相似度。原路径的融合分和新版 RRF 分数不在同一数值尺度。仅运行本机识别和双库检索，无联网搜图、付费推理或生图。</p>
+</details>
+</main><dialog id="zoom"><div class="line"><strong id="caption"></strong><button id="close">关闭</button></div><img id="large" alt="候选图放大"></dialog>
+<script id="source" type="application/json">/*PAYLOAD*/</script>
+<script>
+const el=id=>document.getElementById(id),db=JSON.parse(el('source').textContent);
+const names={identified:'品类识别准确率',subject:'主体 Top 5 同类率',design:'设计 Top 5 同类率'};
+const keys=Object.keys(names),pct=x=>(100*x).toFixed(2)+'%',fmt=x=>x>0?'+'+x:x,cls=x=>x>0?'up':x<0?'down':'';
+let group='B',bank='subject',selected='',list=[];
+const delta=(item,k)=>item.rrf.stats[k]-item.clip.stats[k];
+function score(){
+ const data=db.summary[group],old=data.clip,now=data.rrf;
+ el('metrics').innerHTML=keys.map(k=>{
+ const n=now.count*(k==='identified'?1:5),diff=now[k]-old[k],changes=data[k+'_changes'];
+ const bars=[old,now].map((a,i)=>'<div class="line sub"><span>'+(i?'多路 RRF':'原 CLIP')+'　'+a[k]+' / '+n+'</span><b>'+pct(a[k]/n)+'</b></div><div class="track '+(i?'new':'')+'"><i style="width:'+pct(a[k]/n)+'"></i></div>').join('');
+ return '<section><div class="line"><h3>'+names[k]+'</h3><span class="change '+cls(diff)+'">'+fmt(Number((100*diff/n).toFixed(2)))+' 个百分点</span></div><div class="value">'+pct(now[k]/n)+'</div>'+bars+'<small>提升 '+changes.up+' 款　下降 '+changes.down+' 款　持平 '+(now.count-changes.up-changes.down)+' 款</small><div class="sub">'+(k==='identified'?'以图库标注为准':'首图更换 '+changes.first+' 款　候选集合改变 '+changes.membership+' 款')+'</div></section>';
+ }).join('');
+ el('note').textContent='新版检测到有效包装词的底图 '+now.nonempty_ocr+' / '+now.count+'　·　新版缺位　主体 '+now.subject_missing+' 张，设计 '+now.design_missing+' 张。筛选只影响下方样本。';
+}
+function photo(id,label){
+ return '<button class="photo" data-photo="'+id+'" aria-label="放大'+label+'"><img src="data:image/jpeg;base64,'+db.images[id]+'" alt="'+label+'"></button>';
+}
+function draw(){
+ let pos=list.findIndex(i=>i.id===selected);
+ if(pos<0)pos=0;
+ const item=list[pos];selected=item?item.id:'';
+ el('pick').value=selected;el('prev').disabled=pos===0;el('next').disabled=pos>=list.length-1;
+ el('count').textContent=(item?pos+1:0)+' / '+list.length;
+ el('compare').innerHTML=item?'<aside>'+photo(item.id,item.truth)+'<div><small>底图　'+item.id+'</small><h2>'+item.truth+'</h2></div>'+
+ ['clip','rrf'].map((a,i)=>'<div><small>'+(i?'新版识别':'原版识别')+'</small><br><b class="'+(item[a].stats.identified?'ok':'bad')+'">'+item[a].label+'</b></div>').join('')+'</aside><div class="results">'+
+ ['clip','rrf'].map((a,i)=>{
+ let r=item[a],cards=Array.from({length:5},(_,j)=>{
+ const h=r[bank][j];if(!h)return '<div class="tile"><div class="empty">缺位</div></div>';
+ return '<div class="tile '+(h.label===item.truth?'ok':'bad')+'">'+photo(h.id,h.label)+'<b>'+h.label+(i===1&&!item.clip[bank].some(c=>c.id===h.id)?' · 新':'')+'</b><small>余弦 '+h.cos.toFixed(3)+'</small></div>';
+ }).join('');
+ return '<div class="arm"><div class="line"><strong>'+(i?'升级后 · 多路 RRF':'升级前 · 原 CLIP')+'</strong><small>'+(r.basis||'')+'　同类 '+r.stats[bank]+' / 5</small></div><div class="tiles">'+cards+'</div></div>';
+ }).join('')+'</div>':'';
+ el('labels').innerHTML=list.map(i=>'<button data-key="'+i.id+'" aria-pressed="'+(i.id===selected)+'" class="'+cls(delta(i,bank))+'">'+i.id+'　'+i.rrf.stats[bank]+'/5</button>').join('');
+}
+function refresh(){
+ document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===group));
+ document.querySelectorAll('[data-bank]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bank===bank));
+ const q=el('search').value.trim().toUpperCase(),f=el('filter').value;
+ list=db.items.filter(i=>{
+ if(i.id[0]!==group||!(i.id+i.truth).includes(q))return false;
+ if(f==='changed')return keys.some(k=>delta(i,k)!==0);
+ if(f==='rank')return i.clip[bank].map(h=>h.id).join()!==i.rrf[bank].map(h=>h.id).join();
+ if(f==='bad')return keys.some(k=>i.rrf.stats[k]<(k==='identified'?1:5));
+ if(f==='drop')return keys.some(k=>delta(i,k)<0);
+ if(f==='gain')return keys.some(k=>delta(i,k)>0);
+ return true;
+ });
+ if(!list.some(i=>i.id===selected))selected=(list.find(i=>delta(i,bank))||list.find(i=>i.rrf.stats[bank]<5)||list[0])?.id||'';
+ el('pick').replaceChildren(...list.map(i=>new Option(i.id+' · '+i.truth+'　'+i.clip.stats[bank]+' → '+i.rrf.stats[bank],i.id)));
+ score();draw();
+}
+el('search').oninput=el('filter').onchange=refresh;
+el('pick').onchange=()=>{selected=el('pick').value;draw()};
+el('prev').onclick=()=>{selected=list[el('pick').selectedIndex-1].id;draw()};
+el('next').onclick=()=>{selected=list[el('pick').selectedIndex+1].id;draw()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.set){group=d.set;el('search').value='';selected='';refresh()}
+ if(d.bank){bank=d.bank;refresh()}
+ if(d.key){selected=d.key;draw()}
+ if(d.photo){el('caption').textContent=b.querySelector('img').alt;el('large').src=b.querySelector('img').src;el('zoom').showModal()}
+ if(b.id==='close')el('zoom').close();
+});
+refresh();
+</script></body></html>

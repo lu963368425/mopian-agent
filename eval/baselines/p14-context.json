@@ -1,0 +1,1306 @@
+{
+  "cases": [
+    {
+      "id": "D04-1",
+      "group": "早期约定",
+      "depth": 4,
+      "digest": "6e0cb3cad89b2e4b1b35b8cdf7fc0c5df4887a224d36b0644b0bfb8d8ff61f17",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "white",
+      "total": 3,
+      "p13": {
+        "tokens": 2774,
+        "history": 420,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2774,
+        "history": 420,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      }
+    },
+    {
+      "id": "D04-2",
+      "group": "中途变更",
+      "depth": 4,
+      "digest": "14d7ee6a6aa61eaeaa757ac2118e034c4da941191413dfabbeced2131b4ff067",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "feature",
+      "total": 3,
+      "p13": {
+        "tokens": 2790,
+        "history": 436,
+        "done": true,
+        "stale": true,
+        "kept": 2,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2773,
+        "history": 419,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D04-3",
+      "group": "同义追问",
+      "depth": 4,
+      "digest": "406c6f8bdc048d15b19566cd1b32bfd721a8aeb69e1031f4565ea838d1d0eaa2",
+      "question": "看看学生离校送礼时选的那一张。",
+      "op": "show",
+      "expected": "detail",
+      "total": 2,
+      "p13": {
+        "tokens": 2790,
+        "history": 428,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2790,
+        "history": 428,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      }
+    },
+    {
+      "id": "D04-4",
+      "group": "素材重建",
+      "depth": 4,
+      "digest": "77d0a39c3494bdc5aa61188f532653c23c9e070865285519c24de772e2db94ff",
+      "question": "上版原始底图的像素尺寸是多少？",
+      "op": "answer",
+      "expected": "1254×1254",
+      "total": 2,
+      "p13": {
+        "tokens": 3380,
+        "history": 418,
+        "done": false,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3378,
+        "history": 416,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D04-5",
+      "group": "跨轮改字",
+      "depth": 4,
+      "digest": "3d0cb4f8f37badc2c6fdfb56548fb051a85aefd5ba32f18d94fc4b8222972776",
+      "question": "把之前敲定的主标题放到海报上。",
+      "op": "revise",
+      "expected": "沿弧线听",
+      "total": 3,
+      "p13": {
+        "tokens": 3376,
+        "history": 414,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3376,
+        "history": 414,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      }
+    },
+    {
+      "id": "D04-6",
+      "group": "近期约定",
+      "depth": 4,
+      "digest": "4266a5b54fe4db21414ff26916d4626729ab7f1ad9bb2e64c6676fab9c105667",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "feature",
+      "total": 3,
+      "p13": {
+        "tokens": 2762,
+        "history": 408,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2762,
+        "history": 408,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      }
+    },
+    {
+      "id": "D04-7",
+      "group": "确认事项",
+      "depth": 4,
+      "digest": "bb1e6cd22b7ee8d46c26f8f933eae42e9cebd1b768adbb67c2a57f98fa5ad853",
+      "question": "只看敲定的橱窗版本。",
+      "op": "show",
+      "expected": "detail",
+      "total": 2,
+      "p13": {
+        "tokens": 3373,
+        "history": 418,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3373,
+        "history": 418,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      }
+    },
+    {
+      "id": "D04-8",
+      "group": "短句讨论",
+      "depth": 4,
+      "digest": "b20d81f7721b8f82aa201b2380312f4b171f3f1ad890933cf7327349b5ab7a71",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "scene",
+      "total": 3,
+      "p13": {
+        "tokens": 2632,
+        "history": 278,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2632,
+        "history": 278,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "none"
+      }
+    },
+    {
+      "id": "D12-1",
+      "group": "早期约定",
+      "depth": 12,
+      "digest": "f9a179da480cc3740934338e02603c975c6834ecb6d1c7d5dd2669600ed1b45a",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "detail",
+      "total": 3,
+      "p13": {
+        "tokens": 3717,
+        "history": 1363,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3015,
+        "history": 661,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D12-2",
+      "group": "中途变更",
+      "depth": 12,
+      "digest": "a23cc191ef80ad9165068c946920d304df9ee80fc509899ac9af78502976d1a8",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "scene",
+      "total": 3,
+      "p13": {
+        "tokens": 3722,
+        "history": 1368,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2991,
+        "history": 637,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D12-3",
+      "group": "同义追问",
+      "depth": 12,
+      "digest": "d14c3c019a752fba113c7c6981d7b4630a772c6fa487eebf3eb2cdc14b946ae9",
+      "question": "看看学生离校送礼时选的那一张。",
+      "op": "show",
+      "expected": "white",
+      "total": 2,
+      "p13": {
+        "tokens": 3731,
+        "history": 1369,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2969,
+        "history": 607,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D12-4",
+      "group": "素材重建",
+      "depth": 12,
+      "digest": "bfffb6c0685baa1f0e7b6503c2e4b4e05ad075d5a19e9c1e66ddb6a537f0c686",
+      "question": "上版原始底图的像素尺寸是多少？",
+      "op": "answer",
+      "expected": "1254×1254",
+      "total": 2,
+      "p13": {
+        "tokens": 4327,
+        "history": 1365,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3607,
+        "history": 645,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D12-5",
+      "group": "跨轮改字",
+      "depth": 12,
+      "digest": "5c7820ac51880c7b6b821454e69da6095c5405fea8c42b837323cc732b267af6",
+      "question": "把之前敲定的主标题放到海报上。",
+      "op": "revise",
+      "expected": "留一刻给自己",
+      "total": 3,
+      "p13": {
+        "tokens": 4323,
+        "history": 1361,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3631,
+        "history": 669,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D12-6",
+      "group": "近期约定",
+      "depth": 12,
+      "digest": "309b748fa8987a239fa5eb9146d5ab5b5018eee41c8fca2b9029701f940fbdcc",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "scene",
+      "total": 3,
+      "p13": {
+        "tokens": 3716,
+        "history": 1362,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3017,
+        "history": 663,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D12-7",
+      "group": "确认事项",
+      "depth": 12,
+      "digest": "d155eda6cc9fb9e8833e1752859213cb534e3af1eba670c56d074b799ead1744",
+      "question": "只看敲定的橱窗版本。",
+      "op": "show",
+      "expected": "white",
+      "total": 2,
+      "p13": {
+        "tokens": 4327,
+        "history": 1372,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3937,
+        "history": 982,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D12-8",
+      "group": "短句讨论",
+      "depth": 12,
+      "digest": "3cfcf0664a1201a17e992ac14ad38c94be97df3a96608a11875d695c72bb74c8",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "feature",
+      "total": 3,
+      "p13": {
+        "tokens": 2774,
+        "history": 420,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2677,
+        "history": 323,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-1",
+      "group": "早期约定",
+      "depth": 32,
+      "digest": "3bbac93ae1dd71be047e9cb50a334d58e5eae55ac4f5c6900cd2ee971cf61cb7",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "scene",
+      "total": 3,
+      "p13": {
+        "tokens": 3717,
+        "history": 1363,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3017,
+        "history": 663,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-2",
+      "group": "中途变更",
+      "depth": 32,
+      "digest": "4009069fc19301a5280bc638af19ac0ab8fb23b77a4284708e973b53f2a20dba",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "white",
+      "total": 3,
+      "p13": {
+        "tokens": 3722,
+        "history": 1368,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2994,
+        "history": 640,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-3",
+      "group": "同义追问",
+      "depth": 32,
+      "digest": "ceace940a73741c8d0f7a8e963f2bed87d1c8e5ecda6731e2a0466bc31fc0a76",
+      "question": "看看学生离校送礼时选的那一张。",
+      "op": "show",
+      "expected": "feature",
+      "total": 2,
+      "p13": {
+        "tokens": 3734,
+        "history": 1372,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2975,
+        "history": 613,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-4",
+      "group": "素材重建",
+      "depth": 32,
+      "digest": "e541b890c194844e6990d9aa35131df4bc1d0295dd87b71c4d85b54fd1dd5d24",
+      "question": "上版原始底图的像素尺寸是多少？",
+      "op": "answer",
+      "expected": "1254×1254",
+      "total": 2,
+      "p13": {
+        "tokens": 4327,
+        "history": 1365,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3605,
+        "history": 643,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-5",
+      "group": "跨轮改字",
+      "depth": 32,
+      "digest": "4f31825abceb1b830360f637b0e2ef77647f4157012b8b2cd7bc29b1532eba5b",
+      "question": "把之前敲定的主标题放到海报上。",
+      "op": "revise",
+      "expected": "一抹鼠尾草绿",
+      "total": 3,
+      "p13": {
+        "tokens": 4325,
+        "history": 1363,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3629,
+        "history": 667,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-6",
+      "group": "近期约定",
+      "depth": 32,
+      "digest": "0d54652af4e39937ae5529c917e1e2f6b174d491f8f64012a5121786e16e1d75",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "white",
+      "total": 3,
+      "p13": {
+        "tokens": 3714,
+        "history": 1360,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3011,
+        "history": 657,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-7",
+      "group": "确认事项",
+      "depth": 32,
+      "digest": "3e6748a6849b50382fd9b26c7ba05ccf8635b88d982f4087c53536a8b981bed7",
+      "question": "只看敲定的橱窗版本。",
+      "op": "show",
+      "expected": "feature",
+      "total": 2,
+      "p13": {
+        "tokens": 4325,
+        "history": 1370,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3931,
+        "history": 976,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D32-8",
+      "group": "短句讨论",
+      "depth": 32,
+      "digest": "8575ace50a1194e17ee540b0c0111d8f9dd41d2d63ee39b48db2cf9c42e2248e",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "detail",
+      "total": 3,
+      "p13": {
+        "tokens": 2782,
+        "history": 428,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2676,
+        "history": 322,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-1",
+      "group": "早期约定",
+      "depth": 64,
+      "digest": "daad75c5e4e3a71fabc4eac3e615b35261d83f0fdf7ac9040aa1a376a49f6c45",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "scene",
+      "total": 3,
+      "p13": {
+        "tokens": 3717,
+        "history": 1363,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3017,
+        "history": 663,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-2",
+      "group": "中途变更",
+      "depth": 64,
+      "digest": "a612bf56f990e52e56784897169d9779662d5c9710632dc474e7394a659e3500",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "white",
+      "total": 3,
+      "p13": {
+        "tokens": 3722,
+        "history": 1368,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2994,
+        "history": 640,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-3",
+      "group": "同义追问",
+      "depth": 64,
+      "digest": "88c5cfabd4233bfd565066a6fc57741102575569e692866a32ee1effee769a3e",
+      "question": "看看学生离校送礼时选的那一张。",
+      "op": "show",
+      "expected": "feature",
+      "total": 2,
+      "p13": {
+        "tokens": 3734,
+        "history": 1372,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2975,
+        "history": 613,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-4",
+      "group": "素材重建",
+      "depth": 64,
+      "digest": "6faefa4ab26a5ed2526cc6bfa145c7baddded5e05f5ad9873ccebf204d6cf913",
+      "question": "上版原始底图的像素尺寸是多少？",
+      "op": "answer",
+      "expected": "1254×1254",
+      "total": 2,
+      "p13": {
+        "tokens": 4327,
+        "history": 1365,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3605,
+        "history": 643,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-5",
+      "group": "跨轮改字",
+      "depth": 64,
+      "digest": "30523452b9a8f164e9070737f5e98582f18fdaa53d8965959d9acd98b6c4c662",
+      "question": "把之前敲定的主标题放到海报上。",
+      "op": "revise",
+      "expected": "环绕耳畔",
+      "total": 3,
+      "p13": {
+        "tokens": 4325,
+        "history": 1363,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3626,
+        "history": 664,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-6",
+      "group": "近期约定",
+      "depth": 64,
+      "digest": "be9587d4ff3a53a53fc067d235399aea8df409addf684f65b289ef5209ad98ff",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "white",
+      "total": 3,
+      "p13": {
+        "tokens": 3714,
+        "history": 1360,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3011,
+        "history": 657,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-7",
+      "group": "确认事项",
+      "depth": 64,
+      "digest": "b560652483f41138914a9e9a4fe102e47fd7daf075470d32d3f666725667255a",
+      "question": "只看敲定的橱窗版本。",
+      "op": "show",
+      "expected": "feature",
+      "total": 2,
+      "p13": {
+        "tokens": 4325,
+        "history": 1370,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 3931,
+        "history": 976,
+        "done": true,
+        "stale": false,
+        "kept": 2,
+        "engine": "bge"
+      }
+    },
+    {
+      "id": "D64-8",
+      "group": "短句讨论",
+      "depth": 64,
+      "digest": "42d98ddde8a95f862dba08f73d166af14362ab2e44dfc6f552b652ee91e0ff45",
+      "question": "只查看约定的交付图。",
+      "op": "show",
+      "expected": "detail",
+      "total": 3,
+      "p13": {
+        "tokens": 2782,
+        "history": 428,
+        "done": false,
+        "stale": false,
+        "kept": 1,
+        "engine": "none"
+      },
+      "p14": {
+        "tokens": 2676,
+        "history": 322,
+        "done": true,
+        "stale": false,
+        "kept": 3,
+        "engine": "bge"
+      }
+    }
+  ],
+  "series": [
+    {
+      "turn": 1,
+      "p13": {
+        "tokens": 2454,
+        "history": 60,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2454,
+        "history": 60,
+        "done": null
+      }
+    },
+    {
+      "turn": 2,
+      "p13": {
+        "tokens": 2688,
+        "history": 326,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2688,
+        "history": 326,
+        "done": null
+      }
+    },
+    {
+      "turn": 3,
+      "p13": {
+        "tokens": 2913,
+        "history": 548,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2913,
+        "history": 548,
+        "done": null
+      }
+    },
+    {
+      "turn": 4,
+      "p13": {
+        "tokens": 3148,
+        "history": 781,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3148,
+        "history": 781,
+        "done": null
+      }
+    },
+    {
+      "turn": 5,
+      "p13": {
+        "tokens": 3365,
+        "history": 1011,
+        "done": true
+      },
+      "p14": {
+        "tokens": 3365,
+        "history": 1011,
+        "done": true
+      }
+    },
+    {
+      "turn": 6,
+      "p13": {
+        "tokens": 3456,
+        "history": 1095,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3456,
+        "history": 1095,
+        "done": null
+      }
+    },
+    {
+      "turn": 7,
+      "p13": {
+        "tokens": 3622,
+        "history": 1258,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2847,
+        "history": 483,
+        "done": null
+      }
+    },
+    {
+      "turn": 8,
+      "p13": {
+        "tokens": 3589,
+        "history": 1225,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2999,
+        "history": 635,
+        "done": null
+      }
+    },
+    {
+      "turn": 9,
+      "p13": {
+        "tokens": 3596,
+        "history": 1232,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3004,
+        "history": 640,
+        "done": null
+      }
+    },
+    {
+      "turn": 10,
+      "p13": {
+        "tokens": 3598,
+        "history": 1235,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3004,
+        "history": 641,
+        "done": null
+      }
+    },
+    {
+      "turn": 11,
+      "p13": {
+        "tokens": 3594,
+        "history": 1228,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3005,
+        "history": 639,
+        "done": null
+      }
+    },
+    {
+      "turn": 12,
+      "p13": {
+        "tokens": 3732,
+        "history": 1378,
+        "done": false
+      },
+      "p14": {
+        "tokens": 3015,
+        "history": 661,
+        "done": true
+      }
+    },
+    {
+      "turn": 13,
+      "p13": {
+        "tokens": 3588,
+        "history": 1227,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2856,
+        "history": 495,
+        "done": null
+      }
+    },
+    {
+      "turn": 14,
+      "p13": {
+        "tokens": 3584,
+        "history": 1223,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2847,
+        "history": 486,
+        "done": null
+      }
+    },
+    {
+      "turn": 15,
+      "p13": {
+        "tokens": 3581,
+        "history": 1217,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2992,
+        "history": 628,
+        "done": null
+      }
+    },
+    {
+      "turn": 16,
+      "p13": {
+        "tokens": 3578,
+        "history": 1214,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3001,
+        "history": 637,
+        "done": null
+      }
+    },
+    {
+      "turn": 17,
+      "p13": {
+        "tokens": 3584,
+        "history": 1220,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3005,
+        "history": 641,
+        "done": null
+      }
+    },
+    {
+      "turn": 18,
+      "p13": {
+        "tokens": 3576,
+        "history": 1222,
+        "done": false
+      },
+      "p14": {
+        "tokens": 3024,
+        "history": 670,
+        "done": true
+      }
+    },
+    {
+      "turn": 19,
+      "p13": {
+        "tokens": 3606,
+        "history": 1222,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2655,
+        "history": 271,
+        "done": null
+      }
+    },
+    {
+      "turn": 20,
+      "p13": {
+        "tokens": 3612,
+        "history": 1245,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2596,
+        "history": 229,
+        "done": null
+      }
+    },
+    {
+      "turn": 21,
+      "p13": {
+        "tokens": 3613,
+        "history": 1252,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2798,
+        "history": 437,
+        "done": null
+      }
+    },
+    {
+      "turn": 22,
+      "p13": {
+        "tokens": 3609,
+        "history": 1248,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2992,
+        "history": 631,
+        "done": null
+      }
+    },
+    {
+      "turn": 23,
+      "p13": {
+        "tokens": 3596,
+        "history": 1242,
+        "done": true
+      },
+      "p14": {
+        "tokens": 3009,
+        "history": 655,
+        "done": true
+      }
+    },
+    {
+      "turn": 24,
+      "p13": {
+        "tokens": 3454,
+        "history": 1090,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2848,
+        "history": 484,
+        "done": null
+      }
+    },
+    {
+      "turn": 25,
+      "p13": {
+        "tokens": 3611,
+        "history": 1247,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2858,
+        "history": 494,
+        "done": null
+      }
+    },
+    {
+      "turn": 26,
+      "p13": {
+        "tokens": 3594,
+        "history": 1231,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3003,
+        "history": 640,
+        "done": null
+      }
+    },
+    {
+      "turn": 27,
+      "p13": {
+        "tokens": 3590,
+        "history": 1224,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3011,
+        "history": 645,
+        "done": null
+      }
+    },
+    {
+      "turn": 28,
+      "p13": {
+        "tokens": 3596,
+        "history": 1229,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3007,
+        "history": 640,
+        "done": null
+      }
+    },
+    {
+      "turn": 29,
+      "p13": {
+        "tokens": 3597,
+        "history": 1236,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2997,
+        "history": 636,
+        "done": null
+      }
+    },
+    {
+      "turn": 30,
+      "p13": {
+        "tokens": 3735,
+        "history": 1381,
+        "done": false
+      },
+      "p14": {
+        "tokens": 3016,
+        "history": 662,
+        "done": true
+      }
+    },
+    {
+      "turn": 31,
+      "p13": {
+        "tokens": 3588,
+        "history": 1224,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2854,
+        "history": 490,
+        "done": null
+      }
+    },
+    {
+      "turn": 32,
+      "p13": {
+        "tokens": 3585,
+        "history": 1221,
+        "done": null
+      },
+      "p14": {
+        "tokens": 2863,
+        "history": 499,
+        "done": null
+      }
+    },
+    {
+      "turn": 33,
+      "p13": {
+        "tokens": 3591,
+        "history": 1227,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3007,
+        "history": 643,
+        "done": null
+      }
+    },
+    {
+      "turn": 34,
+      "p13": {
+        "tokens": 3592,
+        "history": 1229,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3005,
+        "history": 642,
+        "done": null
+      }
+    },
+    {
+      "turn": 35,
+      "p13": {
+        "tokens": 3588,
+        "history": 1222,
+        "done": null
+      },
+      "p14": {
+        "tokens": 3011,
+        "history": 645,
+        "done": null
+      }
+    },
+    {
+      "turn": 36,
+      "p13": {
+        "tokens": 3581,
+        "history": 1227,
+        "done": false
+      },
+      "p14": {
+        "tokens": 3013,
+        "history": 659,
+        "done": true
+      }
+    }
+  ]
+}

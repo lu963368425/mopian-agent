@@ -1,0 +1,228 @@
+{
+  "prompt": "请为这款头戴式耳机做一套电商展示图。先看看其他品牌店铺是怎么拍的，从它们的展示图归纳构图、打光与文案写法，再用自然光影风格设计。海报标题用「听见松弛感」，卖点是柔和配色、弧形头梁。",
+  "external_attempts": [
+    {
+      "started": "2026-12-23T20:05:36.603238+08:00",
+      "chat": "deepseek-flash",
+      "image": "glm-image",
+      "success": false,
+      "chat_calls": 3,
+      "image_calls": 1,
+      "tokens": [
+        1111,
+        738,
+        1203
+      ],
+      "decisions": [
+        {
+          "available": [
+            "search_products",
+            "create_product_set"
+          ],
+          "selected": "search_products"
+        },
+        {
+          "available": [
+            "analyze_references"
+          ],
+          "selected": "analyze_references"
+        },
+        {
+          "available": [
+            "create_product_set"
+          ],
+          "selected": "create_product_set"
+        }
+      ],
+      "results": [
+        {
+          "seq": 3,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "1",
+          "name": "inspect_product",
+          "label": "识别商品底图",
+          "status": "done",
+          "detail": "头戴式耳机 · 绿色 · 894 × 1224 px",
+          "elapsed_ms": 534
+        },
+        {
+          "seq": 6,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "3",
+          "name": "search_products",
+          "label": "搜索同类商品",
+          "status": "done",
+          "detail": "品牌店铺 · 17 件候选商品，8 张候选图",
+          "elapsed_ms": 784
+        },
+        {
+          "seq": 10,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "6",
+          "name": "analyze_references",
+          "label": "分析参考图",
+          "status": "done",
+          "detail": "选中 3 张 · 主体居中 · 明亮白底 · 功能卖点",
+          "elapsed_ms": 2284
+        },
+        {
+          "seq": 14,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "10",
+          "name": "create_product_set",
+          "label": "生成商品套图",
+          "status": "failed",
+          "detail": "模型和图片服务必须使用公网地址，模型接口也可以指定本机网关。",
+          "elapsed_ms": 52729
+        }
+      ]
+    },
+    {
+      "started": "2026-12-23T20:08:35.585500+08:00",
+      "chat": "deepseek-flash",
+      "image": "glm-image",
+      "success": false,
+      "chat_calls": 3,
+      "image_calls": 1,
+      "tokens": [
+        1068,
+        754,
+        1196
+      ],
+      "decisions": [
+        {
+          "available": [
+            "search_products",
+            "create_product_set"
+          ],
+          "selected": "search_products"
+        },
+        {
+          "available": [
+            "analyze_references"
+          ],
+          "selected": "analyze_references"
+        },
+        {
+          "available": [
+            "create_product_set"
+          ],
+          "selected": "create_product_set"
+        }
+      ],
+      "results": [
+        {
+          "seq": 3,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "1",
+          "name": "inspect_product",
+          "label": "识别商品底图",
+          "status": "done",
+          "detail": "头戴式耳机 · 绿色 · 894 × 1224 px",
+          "elapsed_ms": 559
+        },
+        {
+          "seq": 6,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "3",
+          "name": "search_products",
+          "label": "搜索同类商品",
+          "status": "done",
+          "detail": "品牌店铺 · 17 件候选商品，8 张候选图",
+          "elapsed_ms": 811
+        },
+        {
+          "seq": 10,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "6",
+          "name": "analyze_references",
+          "label": "分析参考图",
+          "status": "done",
+          "detail": "选中 3 张 · 主体居中 · 明亮白底 · 功能卖点",
+          "elapsed_ms": 2107
+        },
+        {
+          "seq": 14,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "10",
+          "name": "create_product_set",
+          "label": "生成商品套图",
+          "status": "failed",
+          "detail": "背景模型请求超时，请检查网络或稍后重试。",
+          "elapsed_ms": 150153
+        }
+      ]
+    }
+  ],
+  "offline_verification": {
+    "local_run": {
+      "mode": "local",
+      "started": "2026-12-23T20:15:37.879243+08:00",
+      "prompt": "请为这款头戴式耳机做一套电商展示图。先看看其他品牌店铺是怎么拍的，从它们的展示图归纳构图、打光与文案写法，再用自然光影风格设计。海报标题用「听见松弛感」，卖点是柔和配色、弧形头梁。",
+      "chat": "",
+      "image": "",
+      "success": true,
+      "steps": [
+        {
+          "seq": 3,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "1",
+          "name": "inspect_product",
+          "label": "识别商品底图",
+          "status": "done",
+          "detail": "头戴式耳机 · 绿色 · 894 × 1224 px",
+          "elapsed_ms": 525
+        },
+        {
+          "seq": 11,
+          "type": "TOOL_CALL_RESULT",
+          "call_id": "3",
+          "name": "create_product_set",
+          "label": "生成商品套图",
+          "status": "done",
+          "detail": "4 张商品图 · 1600 × 1600 px",
+          "elapsed_ms": 703
+        }
+      ],
+      "analysis": null,
+      "images": [
+        "01-场景海报.jpg",
+        "02-白底主图.jpg",
+        "03-卖点展示.jpg",
+        "04-细节特写.jpg"
+      ],
+      "job_id": "4a062a5d74ef45b4b673063158d58ea9",
+      "chat_calls": 0,
+      "image_calls": 0,
+      "tokens": [],
+      "requests": [],
+      "decisions": []
+    },
+    "reference_layout": {
+      "source": "第二次实测的工具调用结果和三张入选缩略图，本地恢复汇总信息并重新合成",
+      "completed": true,
+      "background": "自然光影 · 本地",
+      "analysis": {
+        "status": "ready",
+        "category": "头戴式耳机",
+        "message": "离线合成，采用第二轮品牌检索与参考图分析的汇总记录。品牌店铺 · 17 件候选商品，8 张候选图。选中 3 张 · 主体居中 · 明亮白底 · 功能卖点。本包不包含第三方图片及商品链接。",
+        "candidates": 17,
+        "samples": [],
+        "layout": "center",
+        "close_up": true,
+        "lighting": "明亮白底",
+        "copy_type": "功能卖点",
+        "composition": "沿用参考分析的主体居中构图，标题上置。对三张留存缩略图重新测量，主体跨度中位数约 82%。",
+        "visual": "参考图以明亮白底为主。沿用指定的自然光影。",
+        "writing": "常见写法为功能卖点。卖点图优先使用你提供的短句。",
+        "visual_ranked": false,
+        "ocr": false,
+        "platforms": []
+      },
+      "image_calls": 0,
+      "chat_calls": 0,
+      "archive": "headphones-reference-local.zip",
+      "sha256": "8aa54fe1cc9b90eed298c9761fe4f9d476603e0dd6c71a99516b46a5434a4faf"
+    }
+  }
+}
